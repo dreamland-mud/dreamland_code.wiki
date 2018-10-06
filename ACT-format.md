@@ -184,7 +184,5 @@ DLString fmt(Character *to, const char *fmt, ...);
    fmt(0, "%^C1 стукается лбом о %N4.", ch, doorname);
    "Руфина стукается лбом о дверь."
 ```
-```
 
-```
 
