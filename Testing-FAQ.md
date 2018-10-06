@@ -46,6 +46,23 @@ eval get_char_world("gosha").race=.Race("human")
 ```
 Список всех рас: [dreamland_world/races](https://github.com/dreamland-mud/dreamland_world/tree/master/races) или /home/dreamland/runtime/share/DL/races, искать файлы с типом DefaultPCRace в корневой ноде XML.
 
+### Как менять другие параметры мобов, персонажей и предметов
+Есть божественная команда set, можно получить краткую справку по ее подкомандам:
+```
+set char
+set obj
+```
+Помимо этого, многие поля можно изменить из Фени, однако не каждое поле будет доступно для записи.
+Список полей и методов для разных сущностей можно быстро посмотреть, вызвав метод api() и отпечатав его игроку (ptc означает print to char):
+```
+eval ptc(api())                                # игрок (this, т.к. Кадм)
+eval ptc(get_char_world("valkyr").api())       # моб, в данном случае Валькирия
+eval ptc(.get_mob_index(3000).api())           # прототип моба
+eval ptc(get_obj_world("barrel").api())        # предмет, в данном случае какой-то бочонок
+eval ptc(.get_obj_index(3000).api())           # прототип предмета
+eval ptc("some string".api())                  # строка
+eval ptc(.api())                               # корневой объект
+```
 ### Как заставить моба или персонажа выполнить команду
 Можно воспользоваться божественной командой force или же Феней:
 ```
