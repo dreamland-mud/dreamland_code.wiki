@@ -1,0 +1,49 @@
+Вопросы, которые часто возникают при локальном тестировании изменений в коде.
+Напомним, в локальной версии есть персонаж Кадм, с правами имплементора, а также доступом к Фене и OLC.
+Можно пользоваться всем этим для тестирования.
+
+### Как создать нового персонажа?
+Больно пинать Руфину, пока она не выложит нормальную феневую корку со сценарием Архивариуса (ответственным за создание новых персонажей). Пока же можно попросить прислать какой-то профайл по почте. Или же скопировать профайл Кадма, поменяв всюду имена и ID.
+
+### Как добавить нового персонажа в мир без ребута
+Пусть профайлы нового персонажа называются gosha.player и gosha.xml:
+```bash
+cd /home/dreamland/runtime
+cp gosha.player var/db/oldstyle/backup
+cp gosha.xml var/db/backup
+```
+Изнутри мира восстановим профайл и проверим, правильно ли создался персонаж:
+```
+recover gosha
+finger gosha
+```
+
+### Как поменять профессию 
+Установить профессию Кадму и выставить все умения на 100%:
+```
+eval profession=.Profession("warlock")
+set skill kadm all 100
+```
+Установить профессию кому-то еще (из-под Кадма):
+```
+eval get_char_world("gosha").profession=.Profession("ninja")
+set skill gosha all 100
+```
+Список всех профессий смотреть в: dreamland_world/professions или /home/dreamland/runtime/share/DL/professions
+
+### Как поменять родной город (hometown)
+Аналогично, себе или кому-то:
+```
+eval hometown=.Hometown("solace")
+eval get_char_world("gosha").hometown=.Hometown("midgaard_neutral")
+```
+Список всех городов смотреть в: dreamland_world/hometowns или /home/dreamland/runtime/share/DL/hometowns
+
+### Как поменять расу
+```
+eval race=.Race("satyr")
+eval get_char_world("gosha").race=.Race("human")
+```
+Список всех рас: dreamland_world/races, искать файлы с типом DefaultPCRace в корневой ноде XML.
+
+
