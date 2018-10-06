@@ -29,7 +29,7 @@ set skill kadm all 100
 eval get_char_world("gosha").profession=.Profession("ninja")
 set skill gosha all 100
 ```
-Список всех профессий смотреть в: dreamland_world/professions или /home/dreamland/runtime/share/DL/professions
+Список всех профессий смотреть в: [dreamland_world/professions](https://github.com/dreamland-mud/dreamland_world/tree/master/professions) или /home/dreamland/runtime/share/DL/professions
 
 ### Как поменять родной город (hometown)
 Аналогично, себе или кому-то:
@@ -37,13 +37,18 @@ set skill gosha all 100
 eval hometown=.Hometown("solace")
 eval get_char_world("gosha").hometown=.Hometown("midgaard_neutral")
 ```
-Список всех городов смотреть в: dreamland_world/hometowns или /home/dreamland/runtime/share/DL/hometowns
+Список всех городов смотреть в: [dreamland_world/hometowns](https://github.com/dreamland-mud/dreamland_world/tree/master/hometowns) или /home/dreamland/runtime/share/DL/hometowns
 
 ### Как поменять расу
 ```
 eval race=.Race("satyr")
 eval get_char_world("gosha").race=.Race("human")
 ```
-Список всех рас: dreamland_world/races, искать файлы с типом DefaultPCRace в корневой ноде XML.
+Список всех рас: [dreamland_world/races](https://github.com/dreamland-mud/dreamland_world/tree/master/races) или /home/dreamland/runtime/share/DL/races, искать файлы с типом DefaultPCRace в корневой ноде XML.
 
-
+### Как заставить моба или персонажа выполнить команду
+Можно воспользоваться божественной командой force или же Феней:
+```
+force valkyr smile
+eval get_char_room("valkyr").interpret("smile")
+```
