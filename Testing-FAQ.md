@@ -52,3 +52,22 @@ eval get_char_world("gosha").race=.Race("human")
 force valkyr smile
 eval get_char_room("valkyr").interpret("smile")
 ```
+
+### Как посмотреть списки всех доступных команд, умений, заклинаний
+Божественные команды с краткой подсказкой:
+```
+wizhelp
+```
+Все игровые команды, умения и заклинания (для текущей профессии):
+```
+commands hints
+skills all
+spells all
+```
+
+### Как узнать русский синоним для английской команды и наоборот
+Например, для команды look:
+```
+command show look
+команды показ смотреть
+```
