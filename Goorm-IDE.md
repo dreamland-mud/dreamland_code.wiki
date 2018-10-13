@@ -50,5 +50,20 @@
 cd admin/goorm
 ./init.sh && ./config.sh && ./build.sh
 ```
+* Запустить сервер дримленд можно с помощью скрипта **run.sh**:
+
+![run.sh](https://dreamland.rocks/downloads/goorm16.png)
+
+* Зайти в мир можно, запустив еще один терминал (меню Window -> New Terminal Window или Alt+Shift+T) и набрав там 
+```bash
+telnet localhost 9000
+```
+Кодировка UTF-8, имя персонажа Kadm, пароль KadmKadm.
+
+* Для более удобной работы можно использовать обычный муд-клиент. Нажмите на кнопку Port Forwarding и задайте forwarding для портов 9000 и/или 9001:
+
+![Port Forwarding](https://dreamland.rocks/downloads/goorm13.png)
+
+Теперь можно соединяться с муд-сервером по адресу ```52.78.43.69 53802```.
 
 
