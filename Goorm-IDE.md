@@ -22,10 +22,15 @@
 (их всех можно переопределить по нажатию на меню Goorm IDE -> Properties или Alt+P)
 
 * Иконка Find: поиск внутри файла
+
 ![Icons](https://dreamland.rocks/downloads/goorm15.png)
+
 * Иконка Search: поиск по всему проекту с подсветкой результатов и быстрому переходу по клику на результат
+
 ![Search query](https://dreamland.rocks/downloads/goorm12.png)
 ![Search result](https://dreamland.rocks/downloads/goorm11.png)
+
 * Быстрый переход к нужному файлу по имени: Alt+Shift+F
+
 ![Navigation](https://dreamland.rocks/downloads/goorm14.png)
 
