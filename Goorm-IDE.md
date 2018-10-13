@@ -13,9 +13,19 @@
 
 0. Убедиться, что у вас уже есть учетная запись на гитхабе и создан форк репозитория [dreamland_code](https://github.com/dreamland-mud/dreamland_code) как описано в [инструкции](https://github.com/dreamland-mud/dreamland_code/#git).
 1. Создать новый аккаунт на https://goorm.io, перейти на https://ide.goorm.io, кликнуть на Dashboard
-2. Там вы увидите сводную инфу по бесплатному аккаунту и кнопку Create a New Container
-3. Введите там свой логин/пароль на Github, выберите нужный репозиторий из списка, тип контейнера - C/C++, template - C/C++ Console Project:
+2. Там вы увидите сводную инфу по бесплатному аккаунту и кнопку Create a New Container, нажмите на нее.
+3. В появившейся форме введите свой логин/пароль на Github, выберите нужный репозиторий из списка, тип контейнера - C/C++, template - C/C++ Console Project:
 
 ![Create new container](https://dreamland.rocks/downloads/goorm05.png)
 
+4. С этого момента можно начинать бродить по исходникам. Полезные сочетания горячих клавиш
+(их всех можно переопределить по нажатию на меню Goorm IDE -> Properties или Alt+P)
+
+* Иконка Find: поиск внутри файла
+![Icons](https://dreamland.rocks/downloads/goorm15.png)
+* Иконка Search: поиск по всему проекту с подсветкой результатов и быстрому переходу по клику на результат
+![Search query](https://dreamland.rocks/downloads/goorm12.png)
+![Search result](https://dreamland.rocks/downloads/goorm11.png)
+* Быстрый переход к нужному файлу по имени: Alt+Shift+F
+![Navigation](https://dreamland.rocks/downloads/goorm14.png)
 
