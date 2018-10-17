@@ -13,7 +13,7 @@
 * обновите description, nameRus, shortDescr и help согласно задумке
 
 
-Добавьте эту религию в общую таблицу в [help religion](https://github.com/dreamland-mud/dreamland_world/tree/master/help/religion.xml).
+Добавьте эту религию в общую таблицу в [help religion](https://github.com/dreamland-mud/dreamland_world/blob/master/helps/religion.xml).
 
 После этого в мире наберите:
 ```
