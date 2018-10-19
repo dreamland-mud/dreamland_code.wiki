@@ -1,3 +1,7 @@
+#### Игра
+
+* [Часто задаваемые вопросы](https://github.com/dreamland-mud/dreamland_code/wiki/Game-FAQ)
+
 #### Команды и администрирование
 
 * [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
