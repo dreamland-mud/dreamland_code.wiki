@@ -1,6 +1,6 @@
 #### Игра
 
-* [Часто задаваемые вопросы](https://github.com/dreamland-mud/dreamland_code/wiki/Game-FAQ)
+* [Часто задаваемые вопросы](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
 
 ---
 
