@@ -1,3 +1,2 @@
 
-***
-[Сайт DreamLand](https://dreamland.rocks) | [Начать игру](https://dreamland.rocks/mudjs) | [Участие в проекте](https://dreamland.rocks/index.html#why-us)
+[Сайт DreamLand](https://dreamland.rocks) | [Клиент для игры](https://dreamland.rocks/mudjs) | [Участие в проекте](https://dreamland.rocks/index.html#why-us) | [Ресурсы для строителей](https://dreamland.rocks/dev)
