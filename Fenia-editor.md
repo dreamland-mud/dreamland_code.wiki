@@ -37,7 +37,15 @@ Runtime fields:
 onCantTrain
 ```
 
-Наконец, по команде ```cs web номер``` можно открыть и редактировать уже существующий сценарий.
+Наконец, по команде ```cs web номер``` можно открыть и редактировать уже существующий сценарий:
+```
+cs list
+```
+![cs list again](https://dreamland.rocks/downloads/csweb04.png)
+```
+cs web 12
+```
+![cs web](https://dreamland.rocks/downloads/csweb03.png)
 
 
 
