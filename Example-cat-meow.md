@@ -111,9 +111,10 @@ get_obj_type: (type) поиск объекта в комнате по его т�
 load obj 9822
 Ты создаешь диван!
 ```
-А затем найдем мебель в комнате и отпечатаем ее имя:
+А затем найдем эту мебель рядом с нами в комнате и отпечатаем ее имя:
 ```javascript
-eval ptc(in_room.get_obj_type(.tables.item_table.furniture).name)
+eval sofa=in_room.get_obj_type(.tables.item_table.furniture)
+eval ptc(sofa.name)
 sofa диван
 ```
 
