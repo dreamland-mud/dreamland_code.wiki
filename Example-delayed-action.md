@@ -156,9 +156,9 @@ librarian = function() {
     };
     
     .get_mob_index(28800).postSpeech = function (ch, vict, msg) {
-	if (!msg.match("кофе|coffe"))
+	if (!msg.match("кофе|coffee"))
 	    return;
-	if (!msg.match("пожалуй*ста|please"))
+	if (!msg.match("пожалуй*ста|please|pls"))
 	    return;
 
         delay(ch, "эмоц снимает с печки чайник.");
