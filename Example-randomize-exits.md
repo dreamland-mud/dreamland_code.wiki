@@ -1,8 +1,10 @@
 # Пример: перемешивать выходы из комнаты ночью
 
-**Задача**
+## Задача
 
 В зоне есть несколько комнат "зловещей рощи", в дневное время там обычные выходы, а ночью в роще можно заблудиться - идешь в одном направлении, а попадаешь совсем в другое.
+
+## Подход к решению
 
 ### 1. Как определить время суток
 
@@ -87,4 +89,30 @@ myfunc = function(walker, targetRoom, door) {
         };
     }
 };
+```
+
+## Готовый сценарий
+Подробнее о работе со сценариями читайте в [этой статье](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor).
+
+```javascript
+randomRooms = function() {
+    .List().add(4208, 4216, 4207, 4215).forEach(function() {
+       .get_room_index(this).onExitLocation = function(walker,targetRoom,door) {
+           if (.sunlight == 0) 
+              return getRoom(exits(walker).random()).vnum;
+       };
+    });
+}
+```
+Не забудьте вызвать функцию ```randomRooms()```:
+```
+eval randomRooms()
+```
+
+Посмотреть, успешно ли присвоился триггер какой-то комнате, можно так:
+```javascript
+eval ptc(.get_room_index(4215).rtapi())
+
+Runtime fields:
+onExitLocation
 ```
