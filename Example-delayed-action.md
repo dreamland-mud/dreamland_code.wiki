@@ -161,7 +161,6 @@ librarian = function() {
 	if (!msg.match("пожалуй*ста|please"))
 	    return;
 
-        .scheduler.sleep(2);
         delay(ch, "эмоц снимает с печки чайник.");
 	delay(ch, "эмоц наливает чашку {Dкофе{x.");
 
