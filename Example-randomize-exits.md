@@ -55,7 +55,7 @@ Oбычно комнаты со случайными выходами задаю
 onEntryLocation(walker,sourceRoom,door)
 onExitLocation(walker,targetRoom,door)
 ```
-Они подробно описаны в [списке триггеров комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers).
+Они подробно описаны в [списке триггеров комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers#%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5).
 
 Таким образом, чтобы в ночное время возвращать для персонажа случайную целевую комнату, понадобится такой код:
 ```javascript
