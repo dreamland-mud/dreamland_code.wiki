@@ -106,7 +106,45 @@ eval ptc(in_room.api())
 ...
 get_obj_type: (type) поиск объекта в комнате по его типу, item type
 ```
-Для отладки создадим и
+Для отладки создадим рядом с котенком какую-то мебель (на локальном мире можно поискать мебель командой ```vnum type furniture```).
+```javascript
+load obj 9822
+Ты создаешь диван!
+```
+А затем найдем мебель в комнате и отпечатаем ее имя:
+```javascript
+eval ptc(in_room.get_obj_type(.tables.item_table.furniture).name)
+sofa диван
+```
+
+Для того, чтобы вывести сообщение о действии, выполняемом с предметом, воспользуемся методом персонажа ```recho``` - вывести строку всем в комнате. Подробнее о формате сообщений смотреть [в этой статье](https://github.com/dreamland-mud/dreamland_code/wiki/ACT-format#%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F-fmt).
+
+Вот как теперь выглядит сценарий. Дабы избежать вытягивания кода в "спагетти", сделаны некоторые изменения:
+
+```javascript
+catInit = function() {
+    .get_mob_index(3090).onSpec = function(mob) {
+        if (!.chance(20))
+            return;
+
+        if (.chanceOneOf(4)) 
+            mob.interpret("эмоц громко и протяжно мяукает.");
+        else if (.chanceOneOf(3))
+            mob.interpret("эмоц зевает и грациозно потягивается.");
+        else if (.chanceOneOf(2))
+            mob.interpret("эмоц гоняется за собственным хвостом.");
+        else {
+            var furniture;
+                
+            furniture = mob.in_room.get_obj_type(.tables.item_table.furniture);
+            if (furniture == null)
+                return;
+            
+            mob.recho("%^C1 дерет когтями %O4.", mob, furniture);
+        }
+    };
+}
+```
 
 
 
