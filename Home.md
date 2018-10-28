@@ -19,12 +19,12 @@
 
 * [Goorm Online IDE: кодить и запускать мир в браузере](https://github.com/dreamland-mud/dreamland_code/wiki/Goorm-IDE)
 
-#### Скриптовый язык Феня:
+#### Скриптовый язык Феня: документация
 * [Феня: работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
-
 * [Триггера мобов и персонажей](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-char-triggers)
 * [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
 
+#### Скриптовый язык Феня: подробно разобранные примеры
 * [Пример: перемешивать выходы из комнаты ночью](https://github.com/dreamland-mud/dreamland_code/wiki/Example-randomize-exits)
 * [Пример: мяукающий кот](https://github.com/dreamland-mud/dreamland_code/wiki/Example-cat-meow)
