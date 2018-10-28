@@ -126,7 +126,7 @@ sofa диван
 ```javascript
 catInit = function() {
     .get_mob_index(3090).onSpec = function(mob) {
-        if (!.chance(20))
+        if (!.chance(1))
             return;
 
         if (.chanceOneOf(4)) 
