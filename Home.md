@@ -7,7 +7,9 @@
 #### Команды и администрирование
 
 * [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
-* [Редактирование многострочных описаний](https://github.com/dreamland-mud/dreamland_code/wiki/Description-editing)
+* [Редактирование многострочных описаний](https://github.com/dreamland-mud/dreamland_code/wiki/Description-
+editing)
+* [Редактирование предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Item-flags)
 
 #### Код DreamLand:
 
