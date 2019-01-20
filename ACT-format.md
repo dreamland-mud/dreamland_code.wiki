@@ -1,7 +1,16 @@
-Есть несколько функций для организации вывода сообщений игрокам. Они объявлены в плагине [output](https://github.com/dreamland-mud/dreamland_code/tree/master/plug-ins/output).
+Есть несколько функций и методов для организации вывода сообщений игрокам. Они объявлены в плагине [output](https://github.com/dreamland-mud/dreamland_code/tree/master/plug-ins/output).
 Здесь вкратце описывается их формат.
 
-## Функция act_p
+**Оглавление:**
+
+* [Функция act_p](#act_p)
+* [Функция fmt](#fmt)
+* [Метод send_to у класса Character](#send_to)
+* [Метод println у класса Character](#println)
+* [Метод printf у класса Character](#printf)
+* [Функция page_to_char](#page_to_char)
+
+## <a name="act_p">Функция act_p</a>
 Это классическая функция, встречается в том или ином виде во многих движках-потомках ROM.
 #### Формат: 
 ```c++
@@ -101,7 +110,7 @@ NoFate увидит:
    Leo дает меч NoFate.
 ```
    
-## Функция fmt
+## <a name="fmt">Функция fmt</a>
 Это более гибкая функция, позволяющая передавать позиционные параметры и форматировать вывод по ширине (как printf). Она не производит непосредственный вывод персонажу, а форматирует строку и возвращает ее. Формат:
 ```c++
 DLString fmt(Character *to, const char *fmt, ...);
@@ -184,5 +193,14 @@ DLString fmt(Character *to, const char *fmt, ...);
    fmt(0, "%^C1 стукается лбом о %N4.", ch, doorname);
    "Руфина стукается лбом о дверь."
 ```
+
+## <a name="send_to">Метод send_to у класса Character</a>
+
+## <a name="println">Метод println у класса Character</a>
+
+## <a name="printf">Метод printf у класса Character</a>
+
+## <a name="page_to_char">Функция page_to_char</a>
+
 
 
