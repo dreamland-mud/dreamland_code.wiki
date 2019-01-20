@@ -183,16 +183,16 @@ DLString fmt(Character *to, const char *fmt, ...);
 
 #### Примеры
 ```c++
-   fmt(0, "%2$^C1 отравле%2$Gно|н|на ядом от %3$O2 %1$C2.",  ch, victim, weapon);
-   "Злобный волколак отравлен ядом от кинжала Григория."
+fmt(0, "%2$^C1 отравле%2$Gно|н|на ядом от %3$O2 %1$C2.",  ch, victim, weapon);
+"Злобный волколак отравлен ядом от кинжала Григория."
 ```
 ```c++
-   fmt(0, "У тебя %1$d практи%1$Iка|ки|к и %2$d тренировочн%2$Iая|ые|ых сесси%2$Iя|и|й.", prac, train);
-   "У тебя 18 практик и 2 тренировочные сессии."
+fmt(0, "У тебя %1$d практи%1$Iка|ки|к и %2$d тренировочн%2$Iая|ые|ых сесси%2$Iя|и|й.", prac, train);
+"У тебя 18 практик и 2 тренировочные сессии."
 ```
 ```c++
-   fmt(0, "%^C1 стукается лбом о %N4.", ch, doorname);
-   "Руфина стукается лбом о дверь."
+fmt(0, "%^C1 стукается лбом о %N4.", ch, doorname);
+"Руфина стукается лбом о дверь."
 ```
 
 ## <a name="send_to">Метод send_to у класса Character</a>
@@ -226,8 +226,8 @@ DLString fmt(Character *to, const char *fmt, ...);
 
 Пример:
 ```c++
-    ch->printf("Персонажу %s установлен основной дом в комнате [%d] %s.\r\n",
-                pci->getName().c_str(), vnum, target->name );
+ch->printf("Персонажу %s установлен основной дом в комнате [%d] %s.\r\n",
+            pci->getName().c_str(), vnum, target->name );
 ```
 
 ## <a name="echo">Методы *echo у класса Character</a>
@@ -244,9 +244,9 @@ DLString fmt(Character *to, const char *fmt, ...);
 
 Примеры:
 ```c++
-    ch->echo(POS_RESTING, TO_NOTVICT, vict, "Эту строку увидят все неспящие, кроме меня и %C2.", vict);
-    ch->echo(POS_RESTING, TO_ROOM, NULL, "А эту увидят все, кроме меня.");
-    ch->echo(POS_RESTING, TO_CHAR, NULL, "Это сообщение увижу только я.");
+ch->echo(POS_RESTING, TO_NOTVICT, vict, "Эту строку увидят все неспящие, кроме меня и %C2.", vict);
+ch->echo(POS_RESTING, TO_ROOM, NULL, "А эту увидят все, кроме меня.");
+ch->echo(POS_RESTING, TO_CHAR, NULL, "Это сообщение увижу только я.");
 ```
 
 ### void Character::pecho( const char *f, ... ) и void Character::pecho( int pos, const char *f, ... )
@@ -255,8 +255,8 @@ DLString fmt(Character *to, const char *fmt, ...);
 Примеры:
 
 ```c++
-    client->pecho( "Твой кошелек стал легче на %1$d золот%1$Iую|ые|ых моне%1$Iту|ты|т.", cost );
-    ch->pecho( "%1$^O1 плотно закупоре%1$Gно|н|на пробкой, поищи штопор.", obj );
+client->pecho( "Твой кошелек стал легче на %1$d золот%1$Iую|ые|ых моне%1$Iту|ты|т.", cost );
+ch->pecho( "%1$^O1 плотно закупоре%1$Gно|н|на пробкой, поищи штопор.", obj );
 ```
 
 ### void Character::recho( Character *vch, const char *f, ... )
