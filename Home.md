@@ -7,6 +7,7 @@
 #### Команды и администрирование
 
 * [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
+* [Запуск глобальных квестов](https://github.com/dreamland-mud/dreamland_code/wiki/Global-quest-admin)
 * [Редактирование многострочных описаний](https://github.com/dreamland-mud/dreamland_code/wiki/Description-editing)
 * [Редактирование предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Item-flags)
 
