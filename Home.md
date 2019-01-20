@@ -16,6 +16,7 @@
 * [Описание функций вывода сообщений act_p и fmt](https://github.com/dreamland-mud/dreamland_code/wiki/ACT-format)
 * [Функции для работы с темнотой](https://github.com/dreamland-mud/dreamland_code/wiki/Dark-rooms)
 * [Как добавить новую религию](https://github.com/dreamland-mud/dreamland_code/wiki/New-religion)
+* [Как добавить новую дополнительную профессию](https://github.com/dreamland-mud/dreamland_code/wiki/New-craft-profession)
 
 #### Среды разработки:
 
