@@ -30,6 +30,7 @@
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
 
 #### Скриптовый язык Феня: подробно разобранные примеры
-* [Пример: перемешивать выходы из комнаты ночью](https://github.com/dreamland-mud/dreamland_code/wiki/Example-randomize-exits)
 * [Пример: мяукающий кот](https://github.com/dreamland-mud/dreamland_code/wiki/Example-cat-meow)
 * [Пример: реакция на реплику с задержками](https://github.com/dreamland-mud/dreamland_code/wiki/Example-delayed-action)
+* [Пример: перемешивать выходы из комнаты ночью](https://github.com/dreamland-mud/dreamland_code/wiki/Example-randomize-exits)
+* [Пример: трансформация предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Example-bouquet)
