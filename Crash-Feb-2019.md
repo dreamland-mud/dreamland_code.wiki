@@ -51,3 +51,5 @@ Aborted (core dumped)
 #12 0x00007fca6dacc3c8 in do_look_into (arg2=0x7fff8b973580 "pit", ch=0x7fca5c001940) at ../../../dreamland_code/plug-ins/anatolia/act_look.cpp:1205
 #13 CommandTemplate<dummyCmd_look_TypeName>::run (this=<optimized out>, ch=0x7fca5c001940, argument=<optimized out>) at ../../../dreamland_code/plug-ins/anatolia/act_look.cpp:1413
 ```
+## Команды
+> printf "%s", ch->desc->outbuf
