@@ -53,3 +53,30 @@ Aborted (core dumped)
 ```
 ## Команды
 > printf "%s", ch->desc->outbuf
+> x/gx 0x0000000004af0960 -0x40 - содержимое outbuf
+
+outtop 4009
+outsize 4000
+noiac=false notelnet=false
+
+Local crash after outputting 10000 "я" to cp1251 player with notelnet=no, noiac=no.
+```bash
+*** Error in `./bin/dreamland': free(): invalid next size (normal): 0x0000000002cbbef0 ***
+======= Backtrace: =========
+/lib/x86_64-linux-gnu/libc.so.6(+0x777e5)[0x7f26181697e5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x8037a)[0x7f261817237a]
+/lib/x86_64-linux-gnu/libc.so.6(cfree+0x4c)[0x7f261817653c]
+./libexec/plugins/libiomanager.so(_ZN20DefaultBufferHandler5writeEP10DescriptorPKc+0x116)[0x7f2615650f26]
+./libexec/plugins/libiomanager.so(_ZN16InterpretHandler6promptEP10Descriptor+0x9f)[0x7f261564954f]
+./libexec/plugins/libiomanager.so(_Z14process_outputP10Descriptorb+0x44)[0x7f2615640e94]
+./libexec/plugins/libiomanager.so(_ZN9IOManager7ioWriteEv+0x79)[0x7f261563fe59]
+/home/margo/cpp/dreamland/tmp/DL/lib/libdreamland.so.0(_ZN13SchedulerList4tickEv+0x42)[0x7f2618b32cd2]
+/home/margo/cpp/dreamland/tmp/DL/lib/libdreamland.so.0(_ZN20SchedulerPriorityMap4tickEv+0x27)[0x7f2618b332e7]
+/home/margo/cpp/dreamland/tmp/DL/lib/libdreamland.so.0(_ZN9Scheduler4tickEv+0x8e)[0x7f2618b3269e]
+/home/margo/cpp/dreamland/tmp/DL/lib/libdreamland_impl.so.0(_ZN9DreamLand3runEv+0x15a)[0x7f2618e1464a]
+./bin/dreamland[0x400f27]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0xf0)[0x7f2618112830]
+./bin/dreamland[0x401059]
+```
+
+
