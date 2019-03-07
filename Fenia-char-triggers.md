@@ -74,14 +74,6 @@
 
 ```onSpell(ch, spell, before)``` - ch скастовал на нас заклинание spell. вызывается дважды, причем before будет равно true перед кастом, и false - после каста.
 
-```onCast(arg, spell, before)``` - мы кастуем заклинание spell со строковым аргументом arg
-
-```onCast(obj, spell, before)``` - мы кастуем заклинание spell на предмет obj
-
-```onCast(ch, spell, before)``` - мы кастуем заклинание spell на жертву ch
-
-```onCast(room, spell, before)``` - мы кастуем заклинание spell на комнату room
-
 ## Триггера для спецмобов
 
 ```onSell(ch, obj, cost, number)``` - мы продали чару ch предмет obj, по цене cost и в количестве number штук. вызывается только для мобов-продавцов
