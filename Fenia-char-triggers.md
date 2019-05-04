@@ -32,6 +32,8 @@
 
 ```onStealMoney(thief, gold, silver)``` - у моба успешно украли деньги в размере gold золотых и silver серебряных монет.
 
+```onPourOut(ch, container, liqname, amount) - персонаж ch облил нас жидкостью под названием liqname, вылив ее из сосуда container в количестве amount.
+
 ## Эмоции, общение
 
 ```onSpeech(ch, msg)``` - ch произнес рядом с нами реплику msg
