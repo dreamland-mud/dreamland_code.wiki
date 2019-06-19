@@ -4,6 +4,20 @@
 
 ---
 
+#### Скриптовый язык Феня: документация
+* [Феня: работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
+* [Феневое API](https://dreamland.rocks/feniaapi.html)
+* [Триггера мобов и персонажей](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-char-triggers)
+* [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
+* [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
+
+#### Скриптовый язык Феня: подробно разобранные примеры
+* [Пример: мяукающий кот](https://github.com/dreamland-mud/dreamland_code/wiki/Example-cat-meow)
+* [Пример: реакция на реплику с задержками](https://github.com/dreamland-mud/dreamland_code/wiki/Example-delayed-action)
+* [Пример: перемешивать выходы из комнаты ночью](https://github.com/dreamland-mud/dreamland_code/wiki/Example-randomize-exits)
+
+---
+
 #### Команды и администрирование
 
 * [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
@@ -23,14 +37,3 @@
 
 * [Goorm Online IDE: кодить и запускать мир в браузере](https://github.com/dreamland-mud/dreamland_code/wiki/Goorm-IDE)
 
-#### Скриптовый язык Феня: документация
-* [Феня: работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
-* [Феневое API](https://dreamland.rocks/feniaapi.html)
-* [Триггера мобов и персонажей](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-char-triggers)
-* [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
-* [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
-
-#### Скриптовый язык Феня: подробно разобранные примеры
-* [Пример: мяукающий кот](https://github.com/dreamland-mud/dreamland_code/wiki/Example-cat-meow)
-* [Пример: реакция на реплику с задержками](https://github.com/dreamland-mud/dreamland_code/wiki/Example-delayed-action)
-* [Пример: перемешивать выходы из комнаты ночью](https://github.com/dreamland-mud/dreamland_code/wiki/Example-randomize-exits)
