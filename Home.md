@@ -18,7 +18,7 @@
 
 ---
 
-#### Команды и администрирование
+#### Администрирование
 
 * [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
 * [Запуск глобальных квестов](https://github.com/dreamland-mud/dreamland_code/wiki/Global-quest-admin)
