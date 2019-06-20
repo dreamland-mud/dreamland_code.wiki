@@ -25,6 +25,7 @@
 * [Глобальные квесты](https://github.com/dreamland-mud/dreamland_code/wiki/Global-quest-admin)
 * [Редактирование описаний](https://github.com/dreamland-mud/dreamland_code/wiki/Description-editing)
 * [Редактирование предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Item-flags)
+* [Услуги](https://github.com/dreamland-mud/dreamland_code/wiki/%D0%91%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8)
 
 #### Разработка
 
