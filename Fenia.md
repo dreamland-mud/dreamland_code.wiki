@@ -16,7 +16,7 @@
 ## Примеры скриптов
 Много рабочих примеров можно найти в каталоге `fenia.local` репозитория [dreamland_world](https://github.com/dreamland-mud/dreamland_world/tree/master/fenia.local). Некоторые из них снабжены комментариями. Файлы могут быть в кодировке KOI8-R.
 
-* [Кубики из казино](https://dreamland.rocks/dev/example/casinoCubes.html) - простой пример триггера `onDrop`
+* [Кубики из казино](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/(Kind)%20casino%20cubes%20v1.0.f%2B%2B) - простой пример триггера `onDrop`
 * [Чертик из коробочки](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/(Kind)%20devil-in-the-box%20v1.0.f%2B%2B) - простой пример триггера `onOpen` и `onClose`
 * [Школьный учитель и тренер](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/School%20adepts.f%2B%2B) - пример триггера на мобе, препятствующий выполнению команды
 * [Учитель профессии татуировщик](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/tattoo%20practicer.f%2B%2B) - пример триггеров моба `onGreet` и `onSpeech`
