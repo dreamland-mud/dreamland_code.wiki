@@ -1,6 +1,6 @@
 # Разработка 
 
-<img src="https://raw.githubusercontent.com/wiki/dreamland-mud/dreamland_code/images/code01.png" height="400">
+<img src="https://raw.githubusercontent.com/wiki/dreamland-mud/dreamland_code/images/code02.png" height="400">
 
 ***
 
