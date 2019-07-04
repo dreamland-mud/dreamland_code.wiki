@@ -1,36 +1,34 @@
 
 [[/images/dl.png]]
 
-#### Игра
+#### [[Игра|Game]]
 
-* [Часто задаваемые вопросы](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
+* [Начать игру](https://dreamland.rocks/mudjs)
+* [ЧАВО](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
+* [Карты](https://dreamland.rocks/maps.html)
+* [Поисковик](https://dreamland.rocks/searcher.html)
+* [Справка](https://dreamland.rocks/help)
+* [[Клиенты|Game#Клиенты]]
+* [Контакты](https://dreamland.rocks/index.html#contact)
 
 ---
-
-#### Феня: документация
+#### [[Разработка|Coding]]
+* [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
+* [Инструкция по сборке](https://github.com/dreamland-mud/dreamland_code/blob/master/README.md)
+* [FAQ по тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
+* [[Прочие руководства|Coding]]
+---
+#### [[Строительство|Building]]
+* [Стройплощадка](https://dreamland.rocks/mudjs/build.html)
+* [OLC](https://dreamland.rocks/dev/olc.html)
+* [[Прочие руководства|Building]]
+---
+#### [[Скриптовый язык|Fenia]]
 * [Феневое API](https://dreamland.rocks/feniaapi.html)
 * [Триггера мобов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-char-triggers)
 * [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
-
+* [[Уроки и примеры|Fenia]]
 ---
-
-#### Администрирование
-
-* [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
-* [Глобальные квесты](https://github.com/dreamland-mud/dreamland_code/wiki/Global-quest-admin)
-* [Редактирование описаний](https://github.com/dreamland-mud/dreamland_code/wiki/Description-editing)
-* [Редактирование предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Item-flags)
-* [Услуги](https://github.com/dreamland-mud/dreamland_code/wiki/%D0%91%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8)
-
-#### Разработка
-
-* [Новое умение](https://github.com/dreamland-mud/dreamland_code/wiki/New-skill)
-* [Новая религия](https://github.com/dreamland-mud/dreamland_code/wiki/New-religion)
-* [Новая профессия](https://github.com/dreamland-mud/dreamland_code/wiki/New-craft-profession)
-* [Вывод сообщений](https://github.com/dreamland-mud/dreamland_code/wiki/ACT-format)
-
-#### Среды разработки
-
-* [Goorm Online IDE](https://github.com/dreamland-mud/dreamland_code/wiki/Goorm-IDE)
+#### [[Администрирование|Admin]]
 
