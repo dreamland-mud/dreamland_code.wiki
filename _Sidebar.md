@@ -1,6 +1,7 @@
 
 [[/images/dl.png]]
 
+#### [[Главная|Home]]
 #### [[Игра|Game]]
 
 * [Начать игру](https://dreamland.rocks/mudjs)
