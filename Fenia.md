@@ -13,8 +13,22 @@
 * [Реакция на реплику с задержками](https://github.com/dreamland-mud/dreamland_code/wiki/Example-delayed-action)
 * [Перемешивать выходы из комнаты ночью](https://github.com/dreamland-mud/dreamland_code/wiki/Example-randomize-exits)
 
+## Документация
+* [Феневое API](https://dreamland.rocks/feniaapi.html) - все поля и методы, доступные из скриптов
+* [Триггера мобов и персонажей](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-char-triggers)
+* [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
+* [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
+* [Формальное описание грамматики](https://dreamland.rocks/dev/fenia-syntax.html)
+
+## Полезные статьи
+* [Работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
+* [Беседа Филдса с Кинд](https://dreamland.rocks/dev/log001.html) - старинные логи, где Филдс объясняет с азов, как пользоваться Феней. Может быть интересно как дополнение к урокам.
+* [Беседа Филдса с Анцифером](https://dreamland.rocks/dev/log002.html) - еще один старинный лог, где Филдс объясняет, что такое потоки в Фене
+
 ## Примеры скриптов
-Много рабочих примеров можно найти в каталоге `fenia.local` репозитория [dreamland_world](https://github.com/dreamland-mud/dreamland_world/tree/master/fenia.local). Некоторые из них снабжены комментариями. Файлы могут быть в кодировке KOI8-R.
+Много рабочих примеров можно найти в каталоге `fenia.local` репозитория [dreamland_world](https://github.com/dreamland-mud/dreamland_world/tree/master/fenia.local). Некоторые из них снабжены комментариями. 
+
+> **Осторожно**: Файлы могут быть в кодировке KOI8-R. Откройте их в сыром виде (кнопка `Raw`) и выберите нужную кодировку в браузере. 
 
 * [Кубики из казино](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/(Kind)%20casino%20cubes%20v1.0.f%2B%2B) - простой пример триггера `onDrop`
 * [Чертик из коробочки](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/(Kind)%20devil-in-the-box%20v1.0.f%2B%2B) - простой пример триггера `onOpen` и `onClose`
