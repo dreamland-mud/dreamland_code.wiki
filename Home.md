@@ -1,7 +1,4 @@
 
-<img src="https://raw.githubusercontent.com/wiki/dreamland-mud/dreamland_code/images/dl02.png" height="200">
-<img src="https://raw.githubusercontent.com/wiki/dreamland-mud/dreamland_code/images/dl03.png" height="200">
-
 ***
 
 Добро пожаловать на wiki, посвященную миру [Dream Land](https://dreamland.rocks). Здесь можно найти ресурсы для игроков, кодеров, строителей и бессмертных.
