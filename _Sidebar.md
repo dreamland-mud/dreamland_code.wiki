@@ -6,16 +6,10 @@
 ---
 
 #### Феня: документация
-* [Редактор сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
 * [Феневое API](https://dreamland.rocks/feniaapi.html)
 * [Триггера мобов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-char-triggers)
 * [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
-
-#### Феня: примеры
-* [Пример 1](https://github.com/dreamland-mud/dreamland_code/wiki/Example-randomize-exits)
-* [Пример 2](https://github.com/dreamland-mud/dreamland_code/wiki/Example-cat-meow)
-* [Пример 3](https://github.com/dreamland-mud/dreamland_code/wiki/Example-delayed-action)
 
 ---
 
