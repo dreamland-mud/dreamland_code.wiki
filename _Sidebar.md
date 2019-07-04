@@ -4,7 +4,7 @@
 #### [[Главная|Home]]
 #### [[Игра|Game]]
 
-* [Начать игру](https://dreamland.rocks/mudjs)
+* [Войти в мир](https://dreamland.rocks/mudjs)
 * [ЧАВО](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
 * [Карты](https://dreamland.rocks/maps.html)
 * [Поисковик](https://dreamland.rocks/searcher.html)
