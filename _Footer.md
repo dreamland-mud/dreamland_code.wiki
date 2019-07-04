@@ -1,2 +1,2 @@
 
-[Сайт DreamLand](https://dreamland.rocks) | [Клиент для игры](https://dreamland.rocks/mudjs) | [Участие в проекте](https://dreamland.rocks/index.html#why-us) | [Контакты](https://dreamland.rocks/index.html#contact)
+[Сайт DreamLand](https://dreamland.rocks) | [Клиент для игры](https://dreamland.rocks/mudjs) | [[Участие в проекте|Contribute]] | [Контакты](https://dreamland.rocks/index.html#contact)
