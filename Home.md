@@ -24,7 +24,7 @@
 
 #### [[Строительство|Building]]
 * [Войти на стройплощадку](https://dreamland.rocks/mudjs/build.html)
-* [Справочник по редактору зон OLC](https://dreamland.rocks/dev/olc.html)
+* [[Справочник по редактору зон OLC|OLC]]
 * [[Прочие руководства|Building]]
 
 #### [[Скриптовый язык|Fenia]]
