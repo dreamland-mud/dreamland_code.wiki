@@ -20,7 +20,7 @@
 * [Чертик из коробочки](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/(Kind)%20devil-in-the-box%20v1.0.f%2B%2B) - простой пример триггера `onOpen` и `onClose`
 * [Школьный учитель и тренер](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/School%20adepts.f%2B%2B) - пример триггера на мобе, препятствующий выполнению команды
 * [Учитель профессии татуировщик](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/tattoo%20practicer.f%2B%2B) - пример триггеров моба `onGreet` и `onSpeech`
-* [Татуировочный нож](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/tattoo%20knife.f%2B%2B) - очень детальное, но почти линейное поведение ножа для татуажа, пример триггера `onUse` (`postUse`)
+* [Татуировочный нож](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/tattoo%20knife.f%2B%2B) - очень детальное, но почти линейное поведение ножа для татуажа, пример триггера `onUse` (`postUse`) и потоков
 * [Поезд](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/Train%201.0.f%2B%2B) - поезд, ездящий по расписанию между несколькими станциями; это более сложный пример периодических действий с предметом, заданных через триггера `onSpec` и `onArea`
 * [Еврей из Конторы Рестрингов в Мидгаарде](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/jew%20v1.5.f%2B%2B) - хороший пример сложного поведения моба, с ветвлениями диалогов и потоками
 * [Архивариус: создание новых персонажей и вход старых](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/nanny%20v2.30.f%2B%2B) - еще один пример сложного диалогового поведения
