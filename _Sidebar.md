@@ -11,6 +11,8 @@
 * [[Клиенты|Game#Клиенты]]
 * [Контакты](https://dreamland.rocks/index.html#contact)
 
+#### [[Участие в проекте|Contribute]]
+
 #### [[Разработка|Coding]]
 * [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
 * [Инструкция по сборке](https://github.com/dreamland-mud/dreamland_code/blob/master/README.md)
