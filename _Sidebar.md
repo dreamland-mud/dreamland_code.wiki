@@ -22,7 +22,7 @@
 
 #### [[Строительство|Building]]
 * [Стройплощадка](https://dreamland.rocks/mudjs/build.html)
-* [OLC](https://dreamland.rocks/dev/olc.html)
+* [[OLC|OLC]]
 * [[Прочие руководства|Building]]
 
 #### [[Скриптовый язык|Fenia]]
