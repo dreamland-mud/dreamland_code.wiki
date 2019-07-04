@@ -1,4 +1,6 @@
-### Оглавление
+
+[[/images/dl.png]]
+
 #### Игра
 
 * [Часто задаваемые вопросы](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
