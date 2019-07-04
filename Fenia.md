@@ -18,7 +18,7 @@
 * [Триггера мобов и персонажей](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-char-triggers)
 * [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
-* [Формальное описание грамматики](https://dreamland.rocks/dev/fenia-syntax.html)
+* [[Формальное описание грамматики|Fenia Grammar]]
 
 ## Полезные статьи
 * [Работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
