@@ -31,6 +31,7 @@
 * [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
 * [[Уроки и примеры|Fenia]]
+* [[Грамматика языка|Fenia-Grammar]]
 
 #### [[Администрирование|Admin]]
 
