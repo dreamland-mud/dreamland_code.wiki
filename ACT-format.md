@@ -205,7 +205,7 @@ fmt(0, "%^C1 стукается лбом о %N4.", ch, doorname);
     ch->send_to("Ты не можешь избавиться от этого.\r\n");
 ```
 ```c++
-    ch->send_to(fmt(0, "У тебя %1$d очк%1$Iо|а|ов опыта.\r\n", ch->exp.getValue());
+    ch->send_to(fmt(0, "У тебя %1$d очк%1$Iо|а|ов опыта.\r\n", ch->exp.getValue() ));
 ```
 ```c++
     ostringstream buf;
