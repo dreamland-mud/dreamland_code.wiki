@@ -93,7 +93,7 @@ OLC устроено так, что нарушить границы выделе
 <a name="XreFstring"></a> 
 <h2><a name="Редактор строк."></a> Редактор строк. </h2>
 <p />
-Рекдактор строк похож на юниксовую команду ed. Хелп <a href="ed.html">тут</a>.
+Рекдактор строк похож на юниксовую команду ed. Хелп <a href="https://github.com/dreamland-mud/dreamland_code/wiki/ED">тут</a>.
 <p />
 <p />
 <a name="XreFsecurity"></a> 
