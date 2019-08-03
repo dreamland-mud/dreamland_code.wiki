@@ -31,6 +31,29 @@ set skill gosha all 100
 ```
 Список всех профессий смотреть в: [dreamland_world/professions](https://github.com/dreamland-mud/dreamland_world/tree/master/professions) или /home/dreamland/runtime/share/DL/professions
 
+### Как поменять расу
+Себе:
+```
+eval race=.Race("satyr")
+```
+Или кому-то:
+```
+eval get_char_world("gosha").race=.Race("satyr")
+```
+
+### Как поменять уровень
+Себе, через феню (при этом здоровье и прочее пересчитываться не будет):
+```
+eval level=99
+```
+
+Будучи кодером на локальном мире:
+```
+advance self 100
+advance gosha 100
+```
+Параметры пересчитываются, но как-то криво, особенно при уменьшении уровня.
+
 ### Как поменять родной город (hometown)
 Аналогично, себе или кому-то:
 ```
