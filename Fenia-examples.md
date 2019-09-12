@@ -96,6 +96,7 @@ if (obj.hasWeaponFlag("flaming shocking frost"))
 ```javascript
 var af;
 
+af = .Affect();
 af.type = "backguard";
 af.level = ch.modifyLevel;
 af.duration = 2;
