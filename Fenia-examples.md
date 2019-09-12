@@ -1,5 +1,34 @@
 Свалка примеров, как выполнить ту или иную задачу на Фене.
 
+## Проверить, есть ли у персонажа какое-то оружие
+```javascript
+if (ch.get_eq_char("wield") != null) {
+    // ...
+}
+
+```
+
+## Выяснить параметры оружия персонажа
+Для этого найдем предмет в локации `wield`, проверим, что это оружие, и проанализируем его параметры.
+```javascript
+var w, damtype, ave;
+
+w = ch.get_eq_char("wield");
+if (w != null && w.item_type == .tables.item_table.weapon) {
+    ch.act("%^O1 имеет тип удара %s и среднее повреждение %d.",
+                     w,
+                     .tables.weapon_flags.name(w.value3),
+                     w.ave);
+
+    if (w.value3 == .tables.weapon_flags.pierce
+        || w.value3 == .tables.weapon_flags.stab)
+    {
+        ch.act("Это оружие отлично подходит для удара в спину.");
+    }
+}
+
+```
+
 ## Повесить аффект, изменяющий особенности оружия, например, winters touch
 Этот аффект сделает оружие обмораживающим на 10 тиков.
 
