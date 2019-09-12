@@ -1,5 +1,43 @@
 Свалка примеров, как выполнить ту или иную задачу на Фене.
 
+## Как проверить погоду и флаги помещения
+Пусть у нас есть персонаж ch, и ему надо вывести сводку о погоде, если он снаружи помещения.
+
+```javascript
+if (.isset_bit(ch.in_room.room_flags, .tables.room_flags.indoors))
+    ch.act("Сперва выйди на улицу.");
+else if (.sky == 0) 
+    ch.act("Над тобой ясное синее небо.");
+else if (.sky == 1)
+    ch.act("Небо затянуто тучами.");
+else if (.sky == 2)
+    ch.act("Идёт дождь.");
+else
+    ch.act("Гремит гром и сверкают молнии, лучше поищи укрытие!");
+```
+
+## Работа с типами местности комнаты
+С полем комнаты `sector_type` можно работать как численно, так и превратив его в строку для наглядности.
+```javascript
+if (ch.in_room.sector_type == .tables.sector_table.forest)
+    ch.act("Наконец-то ты в лесу!");
+```
+
+```javascript
+var s;
+
+s = .tables.sector_table.name(
+            ch.in_room.sector_type);
+
+if (s == "forest")
+    ch.act("Вокруг тебя лес.");
+else if (s == "field");
+    ch.act("Степь да степь кругом.");
+else if (s == "city")
+    ch.act("Ты в городской местности.");
+```
+
+
 ## Проверить, есть ли у персонажа какое-то оружие
 ```javascript
 if (ch.get_eq_char("wield") != null) {
