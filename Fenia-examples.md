@@ -109,3 +109,17 @@ ch.affectAdd(af);
 ch.affectAdd(
          .Affect("backguard", ch.modifyLevel, 2));
 ```
+## Как нанести зависящие от уровня повреждения и выдать сообщение
+
+```javascript
+var dam, vict;
+
+vict = ch.fighting;
+ch.act("Ты бьешь по %C3 со страшной силой.", vict);
+ch.rvecho(vict, "%^C1 бьет по %C3 со страшной силой.", ch, vict);
+vict.act("%^C1 бьет по тебе со страшной силой.", ch);
+
+dam = .dice(ch.modifyLevel, 18);
+// Повреждение с сообщением "Твое землятрясение" и типом повреждений 'none'.
+ch.damage(vict, dam, "earthquake", "none");
+```
