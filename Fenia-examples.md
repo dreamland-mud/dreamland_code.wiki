@@ -73,6 +73,7 @@ if (w != null && w.item_type == .tables.item_table.weapon) {
 ```javascript
 var af;
 
+af = .Affect();
 af.type = "winters touch";
 af.where = .tables.affwhere_flags.weapon;
 af.level = 50;
