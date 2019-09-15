@@ -20,10 +20,10 @@
 * [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
 * [[Формальное описание грамматики|Fenia Grammar]]
-* [[Работа с умениями и аффектами умений|Fenia-skills]]
 
 ## Полезные статьи
 * [Работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
+* [[Работа с умениями и аффектами умений|Fenia-skills]]
 * [[Беседа Филдса с Кинд|Fenia Log 01]] - старинные логи, где Филдс объясняет с азов, как пользоваться Феней. Может быть интересно как дополнение к урокам.
 * [[Беседа Филдса с Анцифером|Fenia Log 02]] - еще один старинный лог, где Филдс объясняет, что такое потоки в Фене
 
