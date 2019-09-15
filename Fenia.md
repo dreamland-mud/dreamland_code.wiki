@@ -20,6 +20,7 @@
 * [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
 * [[Формальное описание грамматики|Fenia Grammar]]
+* [[Работа с умениями и аффектами умений|Fenia-skills]]
 
 ## Полезные статьи
 * [Работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
