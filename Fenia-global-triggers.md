@@ -50,4 +50,71 @@ fenia del onReset show_limits        - удаляем его
 
 Команда `fenia` и `.tmp.trigger_handler` реализованы в [этом сценарии](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/fenia%20command.f%2B%2B), хотя не исключено, что они будут разнесены по разным сценариям в будущем.
 
+## Пример триггера onDeath
        
+```javascript
+.tmp.gtrig["onDeath"]["example"] = function(vict, killer) {
+	// Пример того, как с некоторой вероятностью при смерти
+	// моба у него в трупе появляется случайная драгоценность.
+	// А также пример "предсмертного хрипа".
+	
+	// Ничего не делать, если умер персонаж игрока.
+	if (!vict.is_npc())
+		return;
+	
+	// Ничего не делать, если умерли от яда или еще как-то странно
+	if (killer == null || vict == killer)
+		return;
+	
+	// При желании, можно сделать чтоб не реагировала на убийства от мобов.
+	if (killer.is_npc())
+		return;
+		
+	// Шанс можно сильно уменьшить.
+	//if (.chance(10))
+	//    return;
+		
+	// Генерировать драгоценность только для гномов.
+	// На локальной версии нету мобов-гномов, их придется создать или
+	// изменить это условие.
+	if (vict.race.name == "gnome") {
+		var gem_vnum, gem;
+		
+		// Один из драгоценных камней в Мидгаарде.
+		gem_vnum = .number_range(3374, 3377);
+		gem = .get_obj_index(gem_vnum).create();
+		// Дать жертве в инвентарь, чтобы в итоге оказалось в ее трупе.
+		gem.obj_to_char(vict);
+		return;
+	}
+	
+	// Мобы из арии Долина Титанов перед смертью что-то произносят,
+	// что имено - слышит только убийца, стоЯщий рядом.
+	if (vict.pIndexData.area.filename == "titan.are") {
+		vict.rvecho(killer, "%^C1 хрипит какие-то слова на древнем наречии.", vict);
+		
+		if (killer.in_room == vict.in_room) {
+			var phrase;
+			
+			// Quote some Edda at them.
+			phrase = .List().add(
+				"Ask veit ek standa, heitir Yggdrasill", 
+				"Sol varm sunnan, sinni mana",
+				"Hljoths bith ek allar, helgar kindir"
+				).random();
+				
+			killer.act("%^C1 хрипит, указывая на тебя: {c%s...{x", vict, phrase);
+			killer.act("Ты чувствуешь древнюю силу, заключенную в этих словах.");
+		}   
+		return;
+	}
+}
+```
+
+
+
+
+
+
+
+
