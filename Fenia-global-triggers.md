@@ -52,7 +52,7 @@ fenia del onReset show_limits        - удаляем его
 
 ## Пример триггера onDeath
 
-Для работы с этим примером, наберите `fenia add onDeath example` и скопируйте тело примера в окно редактора, заменив его содержимое.
+Для работы с этим примером наберите `fenia add onDeath example` и скопируйте тело примера в окно редактора, заменив его содержимое.
        
 ```javascript
 .tmp.gtrig["onDeath"]["example"] = function(vict, killer) {
