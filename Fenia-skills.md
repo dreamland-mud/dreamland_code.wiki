@@ -40,14 +40,14 @@ eval ptc(.Skill("none").api())
 var af;
 
 af = .Affect();
-af.type = "clumsiness"; 
-af.location = .tables.apply_flags.learned     // на что оказываем влияние (разученность)
+af.type = "clumsiness";                       // (заменить на реально существующее умение)
+af.location = .tables.apply_flags.learned;    // на что оказываем влияние (разученность)
 af.modifier = -50;                            // нету у тебя больше парирования
 af.where = .tables.affwhere_flags.skills;     // что именно меняем - умения или группу умений
 af.global = "dodge parry 'enhanced damage'";  // действует на несколько умений сразу
 af.duration = 10;                             // на 10 минут (тиков)
 af.level = ch.level;
-ch.addAffect(af);
+ch.affectAdd(af);
 ```
 
 Пример аффекта, влияющего на знание группы умений:
