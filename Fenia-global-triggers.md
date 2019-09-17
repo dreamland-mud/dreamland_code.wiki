@@ -31,8 +31,14 @@ fenia list                  - перечислить все объявленны
 fenia add onReset show_limits        - добавляем новый обработчик события onReset с меткой show_limits
 fenia add onReset update_counters    - добавляем новый обработчик события onReset с меткой update_counters
 fenia list                           - смотрим, какие обработчики и для каких событий уже объявлены
+
 fenia add onReset show_limits        - редактируем существующий обработчик с этой меткой
-fenia del onReset show_limits        - удаляем его
+
+...синтаксическая ошибка, надо снова отредактировать и исправить ее...
+
+cs web                               - для повторного редактирования триггера, который еще не успел установиться из-за ошибки, можно использовать как cs web, так и fenia add, сделав Ctrl+z внутри редактора
+
+fenia del onReset show_limits        - удаляем этот обработчик
 ```
 
 ## Системные заметки
