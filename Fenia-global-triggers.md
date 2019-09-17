@@ -51,6 +51,8 @@ fenia del onReset show_limits        - удаляем его
 Команда `fenia` и `.tmp.trigger_handler` реализованы в [этом сценарии](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/fenia%20command.f%2B%2B), хотя не исключено, что они будут разнесены по разным сценариям в будущем.
 
 ## Пример триггера onDeath
+
+Для работы с этим примером, наберите `fenia add onDeath example` и скопируйте тело примера в окно редактора, заменив его содержимое.
        
 ```javascript
 .tmp.gtrig["onDeath"]["example"] = function(vict, killer) {
