@@ -113,7 +113,61 @@ fenia del onReset show_limits        - удаляем его
 }
 ```
 
+## Пример триггера onSpeech
 
+```javascript
+.tmp.gtrig["onSpeech"]["example"] = function(ch, msg) {
+	// В этом триггере описаны реакции на реплики, произнесенные где угодно
+	// в мире. Некоторые слова, сказанные вслух, обладают особыми свойствами.
+	// Но чтобы слова сработали, они должны быть "известны" персонажу, т.е.
+	// запомнены в его поле phrases. К примеру, персонаж должен был услышать
+	// это слово от убитого им моба.
+	
+	// Для тестирования выполните:
+	// eval phrases=.List().add("ellisande")
+	// eval get_char_room("vasya").phrases = .List().add("carai", "ellisande")
+	
+	var phrase;
+	
+	// Не реагировать на реплики мобов.
+	if (ch.is_npc())
+		return;
+		
+	// Этот блок должен быть в другом сценарии, но для простоты отладки объявлен
+	// здесь. .tmp.phrases - глобальное хранилище слов и их спецэффектов.
+	if (.tmp.phrases == null) {
+		.tmp.phrases = .Array();
+		.tmp.phrases["carai"] = function(ch) {
+			if (ch.fighting != null)
+				ch.spell("fireball", 100, ch.fighting);
+			else
+				ch.spell("bless", 100, ch);
+		};
+		.tmp.phrases["ellisande"] = function(ch) {
+			ch.spell("healing light", 100);
+		};
+	}
+	
+	// Пытаемся найти сказанную фразу в хранилище слов. Если фраза найдена,
+	// переменная phrase будет содержать соответствующую функцию.
+	phrase = .tmp.phrases[msg.toLower()];
+	if (phrase == null)
+		return;
+	
+	// Пытаемся найти фразу среди тех, что известны этому персонажу.
+	if (ch.phrases == null || !ch.phrases.has(msg.toLower())) {
+		ch.act("...и ничего не происходит.");
+		return;
+	}
+	
+	// Всё хорошо, вызываем функцию со спецэффектом.
+	ch.act("Ты чувствуешь древнюю силу произнесенных слов.");
+	phrase(ch);
+	
+	// Здесь можно "забыть" фразу или уменьшить ее силу (если хранить на персонаже
+	// не список, а например массив.
+}
+```
 
 
 
