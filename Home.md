@@ -34,6 +34,7 @@
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
 * [Глобальные триггера](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-global-triggers)
 * [[Уроки и примеры|Fenia]]
+* [[Грамматика языка|Fenia-Grammar]]
 
 #### [[Администрирование|Admin]]
 * [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
