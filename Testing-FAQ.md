@@ -31,16 +31,6 @@ set skill gosha all 100
 ```
 Список всех профессий смотреть в: [dreamland_world/professions](https://github.com/dreamland-mud/dreamland_world/tree/master/professions) или /home/dreamland/runtime/share/DL/professions
 
-### Как поменять расу
-Себе:
-```
-eval race=.Race("satyr")
-```
-Или кому-то:
-```
-eval get_char_world("gosha").race=.Race("satyr")
-```
-
 ### Как поменять уровень
 Себе, через феню (при этом здоровье и прочее пересчитываться не будет):
 ```
@@ -63,6 +53,7 @@ eval get_char_world("gosha").hometown=.Hometown("midgaard_neutral")
 Список всех городов смотреть в: [dreamland_world/hometowns](https://github.com/dreamland-mud/dreamland_world/tree/master/hometowns) или /home/dreamland/runtime/share/DL/hometowns
 
 ### Как поменять расу
+Аналогично, себе или кому-то:
 ```
 eval race=.Race("satyr")
 eval get_char_world("gosha").race=.Race("human")
