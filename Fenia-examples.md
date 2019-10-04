@@ -9,6 +9,18 @@ if (.isset_bit(ch.affected_by, .tables.affect_flags.sanctuary)) {
 }
 ```
 
+## Проверить, что предмет находится внутри данного контейнера
+```javascript
+if (item.in_obj == container) {
+    item.getRoom().echo("%^O1 находится внутри %O2.", item, container);
+} else if (item.carried_by != null) {
+    item.getRoom().echo("%^O4 несёт %C1.", item, item.carried_by);
+} else if (item.in_room != null) {
+    item.getRoom().echo("%^O1 просто лежит на полу в комнате '%s'.", item, item.in_room.name);
+}
+
+```
+
 ## Выбор случайного персонажа в комнате
 
 Поле комнаты `ppl` хранит список (List) всех персонажей в этой комнате. Поэтому для работы с ним доступны все методы списка, в том числе `random`:
