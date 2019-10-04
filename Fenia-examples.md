@@ -8,6 +8,25 @@ if (.isset_bit(ch.affected_by, .tables.affect_flags.sanctuary)) {
 
 }
 ```
+Также можно воспользоваться битовым оператором `и`, `&`:
+```javascript
+// Типичный набор сопротивляемостей у сатира:
+eval ptc(.tables.res_flags.names(res_flags))
+disease wood
+
+// Проверяем что битовая маска не нулевая
+eval ptc(res_flags & .tables.res_flags.wood)
+8388608
+
+// А в этом случае - нулевая.
+eval ptc(res_flags & .tables.res_flags.holy)
+0
+
+// Поэтому в сценарии можно писать:
+if (ch.res_flags & .tables.res_flags.wood) {
+    ch.act("Палки тебе не страшны!");
+}
+```
 
 ## Проверить, что предмет находится внутри данного контейнера
 ```javascript
