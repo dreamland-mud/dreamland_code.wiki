@@ -226,3 +226,30 @@ ch.damage(vict, dam, "earthquake", "none");
         mob.say(reply.matchAndReplace(pattern, message));        
 };
 ```
+
+## Как проверить религию персонажа
+Поле `religion` у персонажа ссылается на структуру Religion, которую также можно получить через конструктор `.Religion("god name")`. 
+
+Вывод всех полей и методов религии:
+```
+eval ptc(.Religion("ares").api())
+```
+
+Проверка доступности религии персонажу `this`:
+```
+eval ptc(.Religion("enki").isAllowed(this))
+```
+
+Пример `onGreet` тригера, где моб по-разному приветствует входящего в зависимости от религии:
+```
+.get_mob_index(xxxx).onGreet = function(mob, ch) {
+    if (ch.is_npc())
+        return;
+
+    if (ch.religion.name == "none")
+       mob.say("Приветствую тебя, безбожн%Gик|ик|ица.", ch);
+    else
+       mob.say("Приветствую тебя, идущ%Gее|ий|ая по пути %N2.", ch, ch.religion.nameRus);
+};
+```
+
