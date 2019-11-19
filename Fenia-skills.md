@@ -37,7 +37,7 @@ eval ptc(.Skill("none").api())
 Для удобства введем `.tmp.skills` как хранилище всех феневых умений, но это не обязательно, это может быть любое поле.
 
 Зарегистрировать новое умение и прописать ему имена:
-```
+```javascript
 if (.tmp.skills == null)
     .tmp.skills = .Map();
 
@@ -48,17 +48,17 @@ if (.tmp.skills == null)
 ```
 
 Повесить на себя вечный аффект трусости с правильным русским именем:
-```
+```javascript
 eval affectAdd(.Affect("cowardice", 100, -1))
 ```
 
 Нанести себе 10 очков повреждений, 'Твоя трусость царапает тебя.':
-```
+```javascript
 eval damage(this, 10, "cowardice", "none")
 ```
 
 Посмотреть все поля:
-```
+```javascript
 eval ptc(.tmp.skills.cowardice.api())
 ```
 
