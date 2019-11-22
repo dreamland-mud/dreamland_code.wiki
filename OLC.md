@@ -499,7 +499,7 @@ dir ::= &lt;east|north|south|west|up|down&gt;
 Команда для редактирования экстравыходов. Доступна исключительно из состояния
 редактирования комнаты.
 <p /> <ul>
-<li> eexit &lt;keyword&gt; delete   удаляет экстравыход &lt;keyword&gt;.
+<li> eexit delete &lt;keyword&gt;   удаляет экстравыход &lt;keyword&gt;.
 </li> <li> eexit &lt;keyword&gt; add      добавляет экстравыход &lt;keyword&gt;. Эта команда переводит                         редактор в состояние редактирования экстравыхода.
 </li> <li> eexit &lt;keyword&gt;          редактирует экстравыход &lt;keyword&gt;. Эта команда                         переводит редактор в состояние редактирования                         экстравыхода.
 </li></ul> 
