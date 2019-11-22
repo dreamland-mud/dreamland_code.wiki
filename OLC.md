@@ -491,8 +491,8 @@ dir ::= &lt;east|north|south|west|up|down&gt;
 <h2><a name="Команда eexit."></a> Команда eexit. </h2>
 <p />
 Синтаксис: <ul>
-<li> eexit &lt;keyword&gt; delete
-</li> <li> eexit &lt;keyword&gt; add
+<li> eexit delete &lt;keyword&gt;
+</li> <li> eexit set &lt;keyword&gt;
 </li> <li> eexit &lt;keyword&gt;
 </li></ul> 
 <p />
@@ -500,7 +500,7 @@ dir ::= &lt;east|north|south|west|up|down&gt;
 редактирования комнаты.
 <p /> <ul>
 <li> eexit delete &lt;keyword&gt;   удаляет экстравыход &lt;keyword&gt;.
-</li> <li> eexit &lt;keyword&gt; add      добавляет экстравыход &lt;keyword&gt;. Эта команда переводит                         редактор в состояние редактирования экстравыхода.
+</li> <li> eexit set &lt;keyword&gt;      добавляет экстравыход &lt;keyword&gt;. Эта команда переводит                         редактор в состояние редактирования экстравыхода.
 </li> <li> eexit &lt;keyword&gt;          редактирует экстравыход &lt;keyword&gt;. Эта команда                         переводит редактор в состояние редактирования                         экстравыхода.
 </li></ul> 
 <p />
