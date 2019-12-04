@@ -237,7 +237,7 @@ eval ptc(.Religion("ares").api())
 
 Проверка доступности религии персонажу `this`:
 ```
-eval ptc(.Religion("enki").isAllowed(this))
+eval ptc(.Religion("enki").available(this))
 ```
 
 Пример `onGreet` тригера, где моб по-разному приветствует входящего в зависимости от религии:
@@ -253,3 +253,21 @@ eval ptc(.Religion("enki").isAllowed(this))
 };
 ```
 
+## Проверка иммунитета к заклинаниям
+Предположим, мы хотим отравить противника, но не хотим зря тратить "заряды" - если у него иммунитет к яду или заклинаниям в целом, то пытаться бесполезно. Вот как выглядит эта проверка: 
+```javascript
+if (!victim.isImmune(.tables.damage_table.poison, .tables.damage_flags.magic)) {
+    if (!victim.isAffected("poison")) {
+        ch.spell("poison", ch.modifyLevel, victim);
+        return;
+    }
+}
+
+// Альтернативная запись, через строки.
+if (!victim.isImmune("disease", "magic")) {
+    if (!victim.isAffected("plague")) {
+        ch.spell("plague", ch.modifyLevel, victim);
+        return;
+    }
+}
+```
