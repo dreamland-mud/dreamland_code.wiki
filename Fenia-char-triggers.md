@@ -8,7 +8,7 @@
 ```onArea()``` - вызывается каждую минуту.
 
 ## Действия с предметами и деньгами
-```onBribe(ch, amount)``` - ch дал нам amount серебра
+```onBribe(ch, gold, silver)``` - ch дал нам gold золота и silver серебра
 
 ```onGive(ch, obj)``` - ch дал нам предмет obj
 
