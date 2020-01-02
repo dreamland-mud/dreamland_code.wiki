@@ -24,6 +24,7 @@
 * [Как добавить новую дополнительную профессию](https://github.com/dreamland-mud/dreamland_code/wiki/New-craft-profession)
 * [Функции и методы вывода сообщений персонажу](https://github.com/dreamland-mud/dreamland_code/wiki/ACT-format)
 * [Функции для работы с темнотой](https://github.com/dreamland-mud/dreamland_code/wiki/Dark-rooms)
+* [Задержки на персонаже](https://github.com/dreamland-mud/dreamland_code/wiki/Daze-and-wait-states)
 
 ## Администрирование
 * [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
