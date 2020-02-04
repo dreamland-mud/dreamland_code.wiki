@@ -17,6 +17,7 @@
 #### [[Разработка|Coding]]
 * [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
 * [Инструкция по сборке](https://github.com/dreamland-mud/dreamland_code/blob/master/README.md)
+* [Инструкция под Windows](https://github.com/dreamland-mud/dreamland_code/wiki/WSL-and-VS-Code)
 * [FAQ по тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
 * [[Прочие руководства|Coding]]
 
