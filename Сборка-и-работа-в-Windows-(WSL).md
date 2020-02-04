@@ -28,9 +28,18 @@ Add-AppxPackage C:\Ubuntu18.04onWindows.appx
 * Скачать последнюю версию [Visual Studio Code для Windows](https://code.visualstudio.com/updates), версия System.
 * Запустить Visual Studio Code.
 * Согласиться с предложением установить расширение "The Remote - WSL" 
+![](https://dreamland.rocks/img/wsl1.png)
+
 * Нажать на кнопку "Open a remote window" в нижнем левом углу.
 * Выбрать Remote-WSL: New Window using Distro...
+![](https://dreamland.rocks/img/wsl2.png)
+
 * Выбрать Ubuntu-18.04 (default distro)
+![](https://dreamland.rocks/img/wsl3.png)
+
 * Открыть меню File и выбрать Open Folder...
+![](https://dreamland.rocks/img/wsl4.png)
+
 * Ввести путь до папки с кодом, в нашем случае /home/dreamland/dreamland_code/
 * Установить все рекомендуемые расширения.
+![](https://dreamland.rocks/img/wsl5.png)
