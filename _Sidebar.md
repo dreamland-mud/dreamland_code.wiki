@@ -3,28 +3,15 @@
 
 #### [[Главная|Home]]
 #### [[Игра|Game]]
-
-* [Войти в мир](https://dreamland.rocks/mudjs)
-* [ЧАВО](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
-* [Карты](https://dreamland.rocks/maps.html)
-* [Поисковик](https://dreamland.rocks/searcher.html)
-* [Справка](https://dreamland.rocks/help)
-* [[Клиенты|Game#Клиенты]]
-* [Контакты](https://dreamland.rocks/index.html#contact)
-
 #### [[Участие в проекте|Contribute]]
-
 #### [[Разработка|Coding]]
 * [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
 * [Инструкция по сборке](https://github.com/dreamland-mud/dreamland_code/blob/master/README.md)
 * [Инструкция под Windows](https://github.com/dreamland-mud/dreamland_code/wiki/WSL-and-VS-Code)
-* [FAQ по тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
-* [[Прочие руководства|Coding]]
 
 #### [[Строительство|Building]]
 * [Стройплощадка](https://dreamland.rocks/mudjs/build.html)
 * [[OLC|OLC]]
-* [[Прочие руководства|Building]]
 
 #### [[Скриптовый язык|Fenia]]
 * [Феневое API](https://dreamland.rocks/feniaapi.html)
