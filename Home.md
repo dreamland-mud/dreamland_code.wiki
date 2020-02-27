@@ -7,6 +7,7 @@
 #### [[Игра|Game]]
 
 * [Войти в мир](https://dreamland.rocks/mudjs)
+* [Команды](https://github.com/dreamland-mud/dreamland_code/wiki/Commands)
 * [ЧАВО](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
 * [Карты на сайте](https://dreamland.rocks/maps.html)
 * [Поисковик на сайте](https://dreamland.rocks/searcher.html)
