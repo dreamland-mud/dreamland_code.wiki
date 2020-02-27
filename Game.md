@@ -5,6 +5,7 @@
 Встроенная система справки также содержит много полезного (команда `справка`). Список всех доступных команд видно, если набрать `команды`.
 
 ## Ресурсы
+* [Главные команды](https://github.com/dreamland-mud/dreamland_code/wiki/Commands)
 * [Часто задаваемые вопросы](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
 * [Карты всех зон и пути до них](https://dreamland.rocks/maps.html)
 * [Поисковик по броне, оружию, магическим вещам и питомцам](https://dreamland.rocks/searcher.html)
