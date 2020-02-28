@@ -18,12 +18,13 @@
 * [Goorm Online IDE](https://github.com/dreamland-mud/dreamland_code/wiki/Goorm-IDE) позволяет кодить и запускать мир в браузере
 * [gitpod.io](https://gitpod.io/) также заслуживает внимания как онлайн-среда разработки
 
-## Работа с кодом
+## Работа с кодом и игровые понятия
 * [Время и пульсы](https://github.com/dreamland-mud/dreamland_code/wiki/Time)
 * [Как добавить новое умение](https://github.com/dreamland-mud/dreamland_code/wiki/New-skill)
 * [Как добавить новую дополнительную профессию](https://github.com/dreamland-mud/dreamland_code/wiki/New-craft-profession)
 * [Функции и методы вывода сообщений персонажу](https://github.com/dreamland-mud/dreamland_code/wiki/ACT-format)
 * [Функции для работы с темнотой](https://github.com/dreamland-mud/dreamland_code/wiki/Dark-rooms)
+* [Уровни заклинаний](https://github.com/dreamland-mud/dreamland_code/wiki/Spell-level)
 * [Задержки на персонаже](https://github.com/dreamland-mud/dreamland_code/wiki/Daze-and-wait-states)
 * [Чармисы и приказы](https://github.com/dreamland-mud/dreamland_code/wiki/Charm)
 
