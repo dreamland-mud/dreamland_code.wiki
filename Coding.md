@@ -19,6 +19,7 @@
 * [gitpod.io](https://gitpod.io/) также заслуживает внимания как онлайн-среда разработки
 
 ## Работа с кодом
+* [Время и пульсы](https://github.com/dreamland-mud/dreamland_code/wiki/Time)
 * [Как добавить новое умение](https://github.com/dreamland-mud/dreamland_code/wiki/New-skill)
 * [Как добавить новую дополнительную профессию](https://github.com/dreamland-mud/dreamland_code/wiki/New-craft-profession)
 * [Функции и методы вывода сообщений персонажу](https://github.com/dreamland-mud/dreamland_code/wiki/ACT-format)
