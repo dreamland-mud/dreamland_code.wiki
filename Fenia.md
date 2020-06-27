@@ -40,7 +40,7 @@
 * [Татуировочный нож](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/tattoo%20knife.f%2B%2B) - очень детальное, но почти линейное поведение ножа для татуажа, пример триггера `onUse` (`postUse`) и потоков
 * [Поезд](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/Train%201.0.f%2B%2B) - поезд, ездящий по расписанию между несколькими станциями; это более сложный пример периодических действий с предметом, заданных через триггера `onSpec` и `onArea`
 * [Еврей из Конторы Рестрингов в Мидгаарде](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/jew%20v1.5.f%2B%2B) - хороший пример сложного поведения моба, с ветвлениями диалогов и потоками
-* [Архивариус: создание новых персонажей и вход старых](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/nanny%20v2.30.f%2B%2B) - еще один пример сложного диалогового поведения
+* [Архивариус: создание новых персонажей и вход старых](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/nanny.f%2B%2B) - еще один пример сложного диалогового поведения
 * [Ария 'Машинные мечты'](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/area:%20machine%20dreams.f%2B%2B) - сбор комплекта брони, спецэффекты. Примеры триггера комнаты `onDescr`, реакции моба на социалы и эмоции (`postSocial`, `postEmote`)
 * [Игры с огнем](https://github.com/dreamland-mud/dreamland_world/blob/master/fenia.local/(Cotton)%20fire%20v3.6.f%2B%2B) - реализованная с нуля поддержка костров и спичек. Примеры `onUse` для предметов, а также триггера для контейнеров.
 
