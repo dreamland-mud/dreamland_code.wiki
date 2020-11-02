@@ -22,6 +22,8 @@
 
 ```onPourOut(ch, container, liqname, amount)``` - персонаж ch облил нас жидкостью под названием liqname, вылив ее из сосуда container в количестве amount.
 
+```onDrinkNear(drink, ch, liqName, amount)``` - персонаж ch, стоящий рядом с нами, выпил жидкость liqName из контейнера drink в размере глотка amount. При питье из бочонков amount равен полю sip_size у жидкости, а из фонтанов - в три раза больше.
+
 ## Разное
 ```onWake(ch)``` - ch разбудил нас
 
