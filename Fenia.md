@@ -20,6 +20,7 @@
 * [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
 * [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
 * [[Глобальные триггера|Fenia-global-triggers]]
+* [[Заклинания|Fenia-spells]]
 * [[Формальное описание грамматики|Fenia Grammar]]
 
 ## Полезные статьи
