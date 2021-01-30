@@ -13,7 +13,7 @@
 Для перекрытия логики заклинания достаточно в сценарии выполнить такое присваивание:
 ```javascript
 .Spell("bless").runObj = function() { 
-	ch.act("Заклинание {g%s{x вызвано для {W%O2{x на уровне {C%d{x.", spell.rname, obj, level); 
+    ch.act("Заклинание {g%s{x вызвано для {W%O2{x на уровне {C%d{x.", spell.rname, obj, level); 
 }
 ```
 После этого исходный метод из С++ вызываться не будет, даже если внутри `runObj` пустота, будьте осторожны.
@@ -21,6 +21,18 @@
 Самый простой способ перекрыть заклинание из фени -- воспользоваться редактором умений `skedit` и его командой `fenia runObj`, `fenia runVict`. При этом тема сценария будет автоматически установлена в `spell/bless/runObj`, что позволит легко искать все такие методы командой `cs list <фильтр>`, а в будущем и сохранять сценарии автоматически на диск.
 
 ## Поля и методы, доступные изнутри методов run
+
+Для краткости записи в методы run* ничего не передается в параметры, вместо этого все необходимые поля и методы доступны изнутри run* (так называемый контекст вызова заклинания, который становится полем `this`).
+Полный список доступных полей и методов можно найти [на сайте во вкладке Умения](https://dreamland.rocks/feniaapi.html#skillspell).
+Вот несколько примеров:
+
+* `vict` - цель заклинания для метода `runVict`, в других методах равна `null`. Это поле можно переприсвоить, тогда поменяется и цель заклинания. Вспомогательные методы наподобие `damage()`, `savesSpell` всегда работают с текущим `vict`.
+* `obj` - цель заклинания для метода `runObj`, в других методах равна `null`.
+* `arg` - цель заклинания для метода `runArg`, в других методах равна `null`.
+* `room` - цель заклинания для метода `runRoom`, в других методах равна `null`.
+* `dam` - текущие повреждения. Устанавливаются как напрямую: `dam = dam + 30;`  так и через вызов методов `calcDamage()`. 
+
+
 
 ## Примеры заклинаний
 
@@ -67,9 +79,39 @@
     }
 }
 
-
 ```
+
 ### Метод runRoom c нестандартным вычислением повреждений
 
+```javascript
+.Spell("earthquake").runRoom = function() {
+    msgChar("Земля дрожит под твоими ногами!");
+    msgRoom("%1$^C1 вызывает ураган и землетрясение.");
+    msgArea("Земля слегка дрожит под твоими ногами.");
+
+    damageRoom(function() { // not ch, not safe, 50% chance for mirrors
+        if (vict.flying)
+            return;
+
+        calcDamage();
+
+        if (vict.in_room.sector_type == .tables.sector_table.mountain)
+            dam = dam * 4;
+        else if (vict.in_room.sector_type == .tables.sector_table.city)
+            dam = dam * 3;
+        else if (vict.in_room.sector_type == .tables.sector_table.inside)
+            dam = dam * 2;
+
+        damage();
+
+        if (.chance(skill.effective(ch) / 2)) {
+            vict.wait = 2 * 12;
+            vict.position = .tables.position_table.rest;
+        }
+    });
+
+    // TODO find grave item and destroy it
+}
+```
 
 
