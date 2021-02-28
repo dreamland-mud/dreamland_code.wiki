@@ -148,3 +148,67 @@
 	});  
 }
 ```
+
+### Метод runObj с наложением аффекта на предмет
+
+```javascript
+.Spell("hunger weapon").runObj = function() {
+    var chance;
+
+    if (obj.item_type != .tables.item_table.weapon) {
+        msgChar("%2$^O1 не оружие.");
+        return;
+    }
+
+    if (obj.value4 & .tables.weapon_type2.vampiric) {
+        msgChar("%2$^O1 уже жажд%2$nет|ят чужой крови.");
+        return;
+    }
+
+    if (obj.value4 & .tables.weapon_type2.holy
+        || obj.extra_flags & .tables.extra_flags.anti_evil
+        || obj.extra_flags & .tables.extra_flags.bless)
+    {
+        msgChar("Боги Света наказывают тебя за попытку осквернения священного оружия!");
+        msgRoom("Боги Света наказывают %1$C4 за попытку осквернения священного оружия!");
+        dam = .min(ch.hit - 1, 1000);
+        ch.rawdamage(ch, dam, "holy");
+        return;
+    }
+        
+    chance = skill.effective(ch);
+    if (obj.value4 & .tables.weapon_type2.flaming)
+        chance = chance / 2;
+    if (obj.value4 & .tables.weapon_type2.frost)
+        chance = chance / 2; 
+    if (obj.value4 & .tables.weapon_type2.sharp)
+        chance = chance / 2;
+    if (obj.value4 & .tables.weapon_type2.vorpal)
+        chance = chance / 2;
+    if (obj.value4 & .tables.weapon_type2.shocking)
+        chance = chance / 2;
+    if (obj.value4 & .tables.weapon_type2.fading)
+        chance = chance / 2;
+
+    if (.number_percent() >= chance) {
+        msgAll("%2$^O1 на миг ярко вспыхива%2$nет|ют багровым... но затем угаса%2$nет|ют.");
+        return;
+    }
+       
+    var af;
+    af = .Affect();
+    af.type = skill.name;
+    af.level = level / 2;
+    af.duration = level / 4;
+    af.where = .tables.affwhere_flags.weapon;
+    af.bitvector = .tables.weapon_type2.vampiric;
+    obj.affectAdd(af);
+
+    af.where = .tables.affwhere_flags.object;
+    af.bitvector = .tables.extra_flags.anti_good | .tables.extra_flags.anti_neutral;
+    obj.affectAdd(af);
+
+    msgChar("Ты передаешь %2$O3 свою жажду крови.");
+    msgRoom("%1$^C1 внимательно смотрит на %2$O4, %1$P2 глаза вспыхивают {rкрасным{x.");
+}
+```
