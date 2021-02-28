@@ -18,7 +18,7 @@
 ```
 После этого исходный метод из С++ вызываться не будет, даже если внутри `runObj` пустота, будьте осторожны.
 
-Самый простой способ перекрыть заклинание из фени -- воспользоваться редактором умений `skedit` и его командой `fenia runObj`, `fenia runVict`. При этом тема сценария будет автоматически установлена в `spell/bless/runObj`, что позволит легко искать все такие методы командой `cs list <фильтр>`, а в будущем и сохранять сценарии автоматически на диск.
+Самый простой способ перекрыть заклинание из фени -- воспользоваться редактором умений `skedit` и его командой `fenia runObj`, `fenia runVict`. При этом тема сценария будет автоматически установлена в `spell/bless/runObj`, что позволит легко искать все такие методы командой `cs list <фильтр>`. Сценарии заклинаний автоматически сохраняются на диск в каталоге `fenia/spell/...`.
 
 ## Поля и методы, доступные изнутри методов run
 
@@ -30,7 +30,7 @@
 * `obj` - цель заклинания для метода `runObj`, в других методах равна `null`.
 * `arg` - цель заклинания для метода `runArg`, в других методах равна `null`.
 * `room` - цель заклинания для метода `runRoom`, в других методах равна `null`.
-* `dam` - текущие повреждения. Устанавливаются как напрямую: `dam = dam + 30;`  так и через вызов методов `calcDamage()`. 
+* `dam` - текущие повреждения. Устанавливаются как напрямую: `dam = dam + 30;`  так и через вызов методов `calcDamage()`. Метод `calcDamage` автоматически вызовется для каждого витка цикла у функции `damageRoom` или в самом начале метода `runVict`.
 
 
 
@@ -44,8 +44,6 @@
         vict = ch;
         msgChar("Твой {CГолубой огонь{x оборачивается против тебя!");
     }
-
-    calcDamage();
 
     if (.chance(50)) {
         savesSpell(.tables.damage_table.fire);
@@ -93,8 +91,6 @@
         if (vict.flying)
             return;
 
-        calcDamage();
-
         if (vict.in_room.sector_type == .tables.sector_table.mountain)
             dam = dam * 4;
         else if (vict.in_room.sector_type == .tables.sector_table.city)
@@ -114,4 +110,41 @@
 }
 ```
 
+### Метод runRoom с применением эффектов на комнату и на окружающих
 
+```javascript
+.Spell("scream").runRoom = function() {
+
+	if (ch.isAffected("scream")) {
+		ch.act("Ты сдавленно хрипишь.");
+		return;
+	}
+	
+	msgChar("Ты пронзительно кричишь, сотрясая все вокруг!");
+	msgRoom("%1$^C1 пронзительно кричит, сотрясая все вокруг!");  
+	msgArea("До тебя доносятся пронзительные вопли.");
+	
+	dam = .dice(level, 20); // TODO calc damage from caster's hp
+	effectScream(); // called for the whole room
+	
+	// Remember original level and damage.
+	state.level = level;
+	state.dam = dam;
+	
+	damageRoom(function() { // called for all unsafe victims in the room
+	
+		// Reset level and damage back to original for every victim.
+		level = state.level; 
+		dam = state.dam;
+		
+		if (!savesSpell())
+			vict.wait = 2 * 12; // 2 battle ticks
+		else {
+			dam = dam / 2; // divide by 2 again to get dam/4.
+			level = level / 2;
+		}
+		
+		effectScream(); // called for the current victim
+	});  
+}
+```
