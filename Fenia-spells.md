@@ -58,7 +58,7 @@
         }
 
         damage(.tables.damage_table.fire);
-        effectFire(vict);
+        effectFire();
 
     } else {
         savesSpell(.tables.damage_table.cold);
@@ -73,7 +73,7 @@
         }
 
         damage(.tables.damage_table.cold);
-        effectCold(vict);
+        effectCold();
     }
 }
 
@@ -106,7 +106,10 @@
         }
     });
 
-    // TODO find grave item and destroy it
+    // Destroy grave belonging to a vampire in owr PK range.
+    if (graveFind() != null && .chance(skill.effective(ch) / 2)) {
+	graveDestroy();
+    }
 }
 ```
 
@@ -211,4 +214,29 @@
     msgChar("Ты передаешь %2$O3 свою жажду крови.");
     msgRoom("%1$^C1 внимательно смотрит на %2$O4, %1$P2 глаза вспыхивают {rкрасным{x.");
 }
+```
+
+### Метод runObj, заставляет вампира выбраться из могилы
+
+```javascript
+.Spell("entangle").runObj = function() {
+	if (obj != graveFind()) {
+		// Either obj is not a grave at all, or vampire is safe from ch.
+		msgChar("%2$^O1 неподходящая цель.", obj);
+		return;
+	}
+	
+	// TODO: saves check or chance check
+	
+	// Success:
+	vict = graveOwner(); // assign vict field so that damage() and msgVict() work
+	msgVict("Корни терновника проникают в могилу, тревожа твой покой.");
+	msgAll("Колючий терновник опутывает могилу, проникая корнями глубоко под землю!");
+	graveDestroy();
+	
+	// Vampire is now here, do some damage.
+	dam = .number_range(level, level * 4);
+	damage("pierce");
+}
+
 ```
