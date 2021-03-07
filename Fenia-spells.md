@@ -222,7 +222,7 @@
 .Spell("entangle").runObj = function() {
 	if (obj != graveFind()) {
 		// Either obj is not a grave at all, or vampire is safe from ch.
-		msgChar("%2$^O1 неподходящая цель.", obj);
+		msgChar("%2$^O1 неподходящая цель.");
 		return;
 	}
 	
