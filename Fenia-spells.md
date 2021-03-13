@@ -290,7 +290,7 @@
                 if (obj.item_type == .tables.item_table.weapon)
                     vict.act("%1$^O1 обжига%1$nет|ют тебя!", obj);
                 else
-                    vict("%1$^O1 обжига%1$nет|ют твою кожу!", obj);
+                    vict.act("%1$^O1 обжига%1$nет|ют твою кожу!", obj);
 
                 return;
             }
@@ -322,7 +322,7 @@
             if (obj.item_type == .tables.item_table.weapon)
                 vict.act("Раскаленное оружие обжигает твои руки!");
             else
-                vict("%1$^O1 обжига%1$nет|ют твою кожу!", obj);
+                vict.act("%1$^O1 обжига%1$nет|ют твою кожу!", obj);
         });
 
     if (state.success) {
