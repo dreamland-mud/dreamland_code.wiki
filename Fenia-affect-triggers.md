@@ -49,7 +49,43 @@
 
 `onDescr(room, ch, af)` - вызовется для аффекта af, висящего на комнате room, когда ее описание выводится персонажу ch (строка, которую возвращают из этого триггера, добавится в конец описания комнаты).
 
+## Примеры
 
+### `onUpdateChar`: нанести повреждения каждую минуту
+
+Типичные аффекты, которым нужен такой триггер, это яд, чума и другие болезни.
+
+```javascript
+.AffectHandler("poison").onUpdateChar = function(ch, af) {
+    var poison_damage, modifier;
+
+    if (!(ch.affected_by & .tables.affect_flags.poison))
+        return;
+
+    if (ch.slow)
+        return;
+
+    ch.recho("%^C1 дрожит и испытывает боль.", ch);
+    ch.act("Ты дрожишь и испытываешь боль.");
+
+    if (ch.level < 20)
+        poison_damage = af.level * .number_range(1, 2);
+    else if (ch.level < 40)
+        poison_damage = af.level * .number_range(1, 4);
+    else
+        poison_damage = af.level * .number_range(1, 5);
+
+    modifier = .interpolate(ch.modifyLevel, 1, 103, 5, 20);
+
+    poison_damage = .max(3, poison_damage * modifier / 10);
+
+    ch.act("[debug] poison_damage=%d, modifier=%d", poison_damage, modifier);
+    
+    af.damage(ch, poison_damage, af.type, "poison", "spell");
+
+    return true;
+}
+```
 
 
 
