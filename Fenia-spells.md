@@ -240,3 +240,101 @@
 }
 
 ```
+
+### Метод runVict, наносящий повреждение всем предметам жертвы 
+```javascript
+.Spell("heat metal").runVict = function() {
+
+    dam = 0;
+    state.success = false; // Track successful heat attempts, false by default.
+
+    if (!savesSpell())
+        damageItems(function () {
+            if (.number_range(1, 2 * level) <= obj.level)
+                return;
+
+            if (!obj.madeOfMetal())
+                return;
+
+            if (obj.extra_flags & .tables.extra_flags.burn_proof)
+                return;
+
+            if (obj.item_type == .tables.item_table.weapon
+                && obj.value4 & .tables.weapon_type2.flaming)
+                return;
+
+            if (savesSpell())
+                return;
+
+            state.success = true;
+
+            // Drop from inventory or burn.
+            if (obj.wear_loc == "none") {
+                dam = dam + .number_range(1, obj.level) / 2;
+
+                if (vict.can_drop_obj(obj)) {
+                    // TODO: do we really need different msgs for weapon and non-weapon
+                    if (obj.item_type == .tables.item_table.weapon) {
+                        vict.act("%1$^O1 раскаля%1$nется|ются, и ты бросаешь %1$P2 на землю.", obj);
+                        vict.recho("%1$^O1 раскаля%1$nется|ются, и %2$C1 бросает %1$P2 на землю.", obj, vict);
+                    } else {
+                        vict.recho("%1$^C1 кричит от боли и бросает %2$O4 на землю!", vict, obj);
+                        vict.act("Ты кричишь от боли и бросаешь %O4 на землю!", obj);
+                    }
+
+                    obj.obj_to_room(vict.in_room);
+                    return;
+                }
+
+                // Stuck in inventory.
+                if (obj.item_type == .tables.item_table.weapon)
+                    vict.act("%1$^O1 обжига%1$nет|ют тебя!", obj);
+                else
+                    vict("%1$^O1 обжига%1$nет|ют твою кожу!", obj);
+
+                return;
+            }
+
+            // TODO: calculate chance to drop an equipped item.
+            // if ((obj.weight / 10) > number_range(1, 2 * vict.cur_dex))
+            // TODO: item weight should affect dam.
+            // TODO: first should try to remove() and put in inventory, then try to drop.
+
+            // Worn or wielded item: remove & drop or burn.
+            if (vict.can_drop_obj(obj) && obj.remove()) {
+                dam = dam + .number_range(1, obj.level) / 2;
+
+                if (obj.item_type == .tables.item_table.weapon) {
+                    vict.recho("%1$^O1 выпада%1$nет|ют из обожженных рук %2$C2.", obj, vict);
+                    vict.act("Оружие выпадает из твоих обожженных рук!");
+                } else {
+                    vict.recho("%1$^C1 кричит от боли и бросает %2$O4 на землю!", vict, obj);
+                    vict.act("Ты кричишь от боли и бросаешь %O4 на землю!", obj);
+                }
+
+                obj.obj_to_room(vict.in_room);
+                return;
+            }
+
+            // Stuck on the body!
+            dam = dam + .number_range(1, obj.level);
+
+            if (obj.item_type == .tables.item_table.weapon)
+                vict.act("Раскаленное оружие обжигает твои руки!");
+            else
+                vict("%1$^O1 обжига%1$nет|ют твою кожу!", obj);
+        });
+
+    if (state.success) {
+        // Inflict accumulated damage. Set 'damtype fire' in skedit.
+        dam = dam * 2 / 3;
+        damage();
+    } else {
+        // Oops nothing happened.
+        msgChar("Твоя попытка нагревания закончилась неудачей.");
+        msgVict("Ты чувствуешь легкое прикосновение тепла.");
+    }
+}
+
+
+```
