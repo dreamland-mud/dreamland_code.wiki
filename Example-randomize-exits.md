@@ -95,20 +95,15 @@ myfunc = function(walker, targetRoom, door) {
 Подробнее о работе со сценариями читайте в [этой статье](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor).
 
 ```javascript
-randomRooms = function() {
+.apply(function() {
     .List().add(4208, 4216, 4207, 4215).forEach(function() {
        .get_room_index(this).onExitLocation = function(walker,targetRoom,door) {
            if (.sunlight == 0) 
               return getRoom(exits(walker).random()).vnum;
        };
     });
-}
+})
 ```
-Не забудьте вызвать функцию ```randomRooms()```:
-```
-eval randomRooms()
-```
-
 Посмотреть, успешно ли присвоился триггер какой-то комнате, можно так:
 ```javascript
 eval ptc(.get_room_index(4215).rtapi())
