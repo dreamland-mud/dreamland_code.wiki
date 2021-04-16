@@ -14,16 +14,19 @@
 
 Так как триггер ```onSpeech``` вешается на прототип моба, первым параметром ему передастся конкретный экземпляр библиотекарши, которая услышала реплику. В нашем примере это переменная ```ch```. Параметр ```vict``` - тот, кто произнес реплику.
 
-Вот как может начинаться такой сценарий:
+Вот как может начинаться такой сценарий, который можно создать, используя редактор мобов medit:
+```
+medit 28800
+fenia onSpeech
+```
+Откроется редактор сценариев с уже готовым шаблоном для onSpeech:
 ```javascript
-librarian = function () {
-    .get_mob_index(28800).onSpeech = function (ch, vict, msg) {
+.get_mob_index(28800).onSpeech = function (ch, vict, msg) {
         if (msg != "кофе пожалуйста")
             return;
 
 	ch.interpret("emote снимает с печки чайник.");
 	ch.interpret("emote наливает чашку {Dкофе{x.");
-    };
 }
 ```
 
@@ -41,8 +44,7 @@ coffee.obj_to_char(ch);
 
 Вот полный сценарий без задержек между действиями:
 ```javascript
-librarian = function () {
-    .get_mob_index(28800).onSpeech = function (ch, vict, msg) {
+.get_mob_index(28800).onSpeech = function (ch, vict, msg) {
         if (msg != "кофе пожалуйста")
             return;
 
@@ -51,7 +53,6 @@ librarian = function () {
         .get_obj_index(3101).create().obj_to_char(ch);
 	ch.interpret("дать чашка " + vict.getName());
 	ch.interpret("эмоц тепло улыбается.");
-    };
 }
 ```
 Конечно, тут не все идеально: библиотекарша может не видеть говорящего, у того может быть слишком много всего в инвентаре и дать чашку не получится. Сценарий можно усложнить проверкой, оказалась ли чашка в итоге в инвентаре у говорящего, но мы для простоты примера этого делать не будем. Проверка, например, может выглядеть так:
@@ -73,12 +74,10 @@ if (coffee.carried_by != vict) {
 
 В этом примере библиотекарша отреагирует на фразу не мгновенно, а в следующий "пульс" (четверть секунды), и это будет заметно:
 ```javascript
-librarian = function () {
-    .get_mob_index(28800).postSpeech = function (ch, vict, msg) {
+.get_mob_index(28800).postSpeech = function (ch, vict, msg) {
         if (msg != "кофе пожалуйста")
             return;
 	ch.interpret("emote снимает с печки чайник.");
-    };
 }
 ```
 Не забудем обнулить триггер ```onSpeech```, иначе они выполнятся оба:
@@ -92,8 +91,7 @@ eval .get_mob_index(28800).onSpeech = null;
 
 Теперь можно вызвать задержки перед каждым действием библиотекарши, добившись более-менее реалистичной реакции:
 ```javascript
-librarian = function () {
-    .get_mob_index(28800).postSpeech = function (ch, vict, msg) {
+.get_mob_index(28800).postSpeech = function (ch, vict, msg) {
         if (msg != "кофе пожалуйста")
             return;
 
@@ -109,22 +107,10 @@ librarian = function () {
 	.scheduler.sleep(4);
 	    
 	ch.interpret("эмоц тепло улыбается.");
-    };
 }
 ```
 
-### 4. Улучшаем код: вспомогательная функция
-
-Если приведенный выше код режет глаза, его можно немного улучшить, вынеся понятие "действие с задержкой" в отдельную функцию. Видно, что чаще всего нужно подождать 1 секунду и выполнить ```interpret```. Для удобства эту новую функцию присвоим тому же прототипу моба. Тогда она сразу станет доступной изнутри ```postSpeech```:
-```javascript
-    .get_mob_index(28800).delay = function (ch, action) {
-        .scheduler.sleep(4);
-        ch.interpret(action);
-    };
-```
-Полный сценарий с использованием этой функции см. в конце статьи.
-
-### 5. Улучшаем код: как гибче реагировать на реплики
+### 4. Улучшаем код: как гибче реагировать на реплики
 
 Библиотекарше должно быть все равно, произнесли рядом с ней фразу ```кофе пожалуйста``` или ```кофе, пожалуйста```, или даже ```пожалуйста, кофе мне```. Однако наш код позволяет ей реагировать на одну жестко заданную фразу. Для более гибкой реакции воспользуемся регулярными выражениями и методом строки ```match```.
 По сути нас интересует наличе во фразе слова ```кофе``` и волшебного слова ```пожалуйста```, пусть даже написанного с ошибками:
@@ -149,25 +135,23 @@ eval ptc("".api())
 
 ## Готовый сценарий
 ```javascript
-librarian = function() {
-    .get_mob_index(28800).delay = function (ch, action) {
-        .scheduler.sleep(4);
-        ch.interpret(action);
-    };
-    
-    .get_mob_index(28800).postSpeech = function (ch, vict, msg) {
+.get_mob_index(28800).postSpeech = function (ch, vict, msg) {
 	if (!msg.match("кофе|coffee"))
 	    return;
 	if (!msg.match("пожалуй*ста|please|pls"))
 	    return;
 
-        delay(ch, "эмоц снимает с печки чайник.");
-	delay(ch, "эмоц наливает чашку {Dкофе{x.");
+        .scheduler.sleep(2);
+	ch.interpret("эмоц снимает с печки чайник.");
+	.scheduler.sleep(4);	    
+	ch.interpret("эмоц наливает чашку {Dкофе{x.");
+	.scheduler.sleep(4);
 
         .get_obj_index(3101).create().obj_to_char(ch);
-	delay(ch, "дать чашка " + vict.getName());
-	delay(ch, "эмоц тепло улыбается.");
-    };
+
+	ch.interpret("дать чашка " + vict.getName());
+	.scheduler.sleep(4);	    
+	ch.interpret("эмоц тепло улыбается.");
 }
 ```
 
