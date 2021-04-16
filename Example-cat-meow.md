@@ -13,19 +13,19 @@
 Триггер ```onSpec``` мы повесим на прототип котенка с внумом 3090 - он есть и в локальной версии.
 Все экземпляры котенка, созданные, например, с помощью команды ```load mob 3090```, также будут иметь этот триггер. Все триггеры, висящие на прототипах, всегда первым параметром имеют конкретный экземпляр моба. В нашем примере этот параметр называется ```mob``` и содержит, соответственно, котенка, от которого сейчас вызвался тригер ```onSpec```.
 
-С помощью [веб-редактора](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor) вобъем такой сценарий:
+С помощью встроенного редактора мобов `medit` можно присвоить отдельный триггер для прототипа моба.
 ```
-cs web
+medit 3090
+fenia onSpec 
 ```
+По этой команде откроется веб-редактор сценариев с уже готовым шаблоном для onSpec. Останется только дописать туда наш код и нажать на кнопку Run:
 ```javascript
-catInit = function() {
-    .get_mob_index(3090).onSpec = function(mob) {
-        mob.interpret("эмоц громко и протяжно мяукает.");
-    };
+.get_mob_index(3090).onSpec = function(mob) {
+    mob.interpret("эмоц громко и протяжно мяукает.");
 }
 ```
+
 ```
-eval catInit()
 load mob 3090
 см
 
@@ -58,11 +58,9 @@ dice: (x, y) x раз кинуть кубик с y гранями
 
 Перепишем сценарий:
 ```javascript
-catInit = function() {
-    .get_mob_index(3090).onSpec = function(mob) {
-        if (.chance(20))
-            mob.interpret("эмоц громко и протяжно мяукает.");
-    };
+.get_mob_index(3090).onSpec = function(mob) {
+    if (.chance(20))
+        mob.interpret("эмоц громко и протяжно мяукает.");
 }
 ```
 
@@ -72,17 +70,15 @@ catInit = function() {
 
 Предположим, мы хотим добавить ему еще какие-то действия с равной вероятностью. Для этого пригодится метод ```.chanceOneOf```. Вот как будет выглядеть новый сценарий с тремя случайными действиями котенка:
 ```javascript
-catInit = function() {
-    .get_mob_index(3090).onSpec = function(mob) {
-        if (.chance(20)) {
-            if (.chanceOneOf(3)) 
-                mob.interpret("эмоц громко и протяжно мяукает.");
-            else if (.chanceOneOf(2))
-                mob.interpret("эмоц зевает и грациозно потягивается.");
-            else
-                mob.interpret("эмоц гоняется за собственным хвостом.");
-        }
-    };
+.get_mob_index(3090).onSpec = function(mob) {
+    if (.chance(20)) {
+        if (.chanceOneOf(3)) 
+            mob.interpret("эмоц громко и протяжно мяукает.");
+        else if (.chanceOneOf(2))
+            mob.interpret("эмоц зевает и грациозно потягивается.");
+        else
+            mob.interpret("эмоц гоняется за собственным хвостом.");
+    }
 }
 ```
 
@@ -125,8 +121,7 @@ sofa диван
 Вот как теперь выглядит сценарий. Дабы избежать вытягивания кода в "спагетти", сделаны некоторые изменения:
 
 ```javascript
-catInit = function() {
-    .get_mob_index(3090).onSpec = function(mob) {
+.get_mob_index(3090).onSpec = function(mob) {
         if (!.chance(1))
             return;
 
@@ -145,7 +140,6 @@ catInit = function() {
             
             mob.recho("%^C1 дерет когтями %O4.", mob, furniture);
         }
-    };
 }
 ```
 
