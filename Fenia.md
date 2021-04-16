@@ -22,13 +22,9 @@
 * [Триггера аффектов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-affect-triggers)
 * [[Глобальные триггера|Fenia-global-triggers]]
 * [[Заклинания|Fenia-spells]]
-* [[Формальное описание грамматики|Fenia Grammar]]
-
-## Полезные статьи
-* [Работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
 * [[Работа с умениями и аффектами умений|Fenia-skills]]
-* [[Беседа Филдса с Кинд|Fenia Log 01]] - старинные логи, где Филдс объясняет с азов, как пользоваться Феней. Может быть интересно как дополнение к урокам.
-* [[Беседа Филдса с Анцифером|Fenia Log 02]] - еще один старинный лог, где Филдс объясняет, что такое потоки в Фене
+* [Работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
+* [[Формальное описание грамматики|Fenia Grammar]]
 
 ## Примеры скриптов
 Много рабочих примеров можно найти в каталоге `fenia.local` репозитория [dreamland_world](https://github.com/dreamland-mud/dreamland_world/tree/master/fenia.local). Некоторые из них снабжены комментариями. 
