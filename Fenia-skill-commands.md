@@ -31,6 +31,56 @@
 
 ## Примеры команд
 
+Команда без аргументов, вешает аффект на комнату.
 
+```javascript
+.SkillCommand("settraps").run = function() {
+
+	if (!skill.usable(ch)) {
+		ch.act("Ты абсолютно не в курсе, как это делается.");
+		return;
+	}
+	
+	if (ch.in_room.room_flags & .tables.room_flags.law) {
+		ch.act("Мистическая сила защищает комнату.");
+		return;
+	}
+
+	if (ch.in_room.isAffected(skill.name)) {
+		ch.act("В этой комнате уже есть ловушка.");
+		return;
+	}
+	
+	if (ch.isAffected(skill.name)) {
+		ch.act("Ты не сможешь уследить за двумя ловушками.");
+		return;
+	}
+
+	ch.wait = skill.beats(ch);
+
+	if (.chance(7 * skill.effective(ch) / 10)) {
+		var af;
+		
+		af = .Affect();
+		af.type = skill.name;
+		af.level = skill.level(ch);
+		af.duration = af.level / 40;
+		af.where = .tables.affwhere_flags.room_affects;
+		af.bitvector = .tables.raffect_flags.thief_trap;
+		ch.in_room.affectJoin(af);
+		
+		cooldown(af.duration);
+
+		ch.act("Ты устраиваешь ловушку в комнате.");
+		ch.recho("%^C1 устраивает ловушку в комнате.", ch);
+				
+		skill.improve(ch, true);
+		
+	} else {
+		ch.act("Твоя попытка устроить ловушку провалилась.");
+		skill.improve(ch, false);
+	}
+}
+```
 
 
