@@ -22,6 +22,7 @@
 * [Триггера аффектов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-affect-triggers)
 * [[Глобальные триггера|Fenia-global-triggers]]
 * [[Заклинания|Fenia-spells]]
+* [[Команды умений|Fenia-skill-commands]]
 * [[Работа с умениями и аффектами умений|Fenia-skills]]
 * [Работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
 * [[Формальное описание грамматики|Fenia Grammar]]
