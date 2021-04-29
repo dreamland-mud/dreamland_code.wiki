@@ -203,12 +203,10 @@
     af.type = skill.name;
     af.level = level / 2;
     af.duration = level / 4;
-    af.where = .tables.affwhere_flags.weapon;
-    af.bitvector = .tables.weapon_type2.vampiric;
+    af.bitvector("weapon_type2", "vampiric");
     obj.affectAdd(af);
 
-    af.where = .tables.affwhere_flags.object;
-    af.bitvector = .tables.extra_flags.anti_good | .tables.extra_flags.anti_neutral;
+    af.bitvector("extra_flags", "anti_good anti_neutral");
     obj.affectAdd(af);
 
     msgChar("Ты передаешь %2$O3 свою жажду крови.");
