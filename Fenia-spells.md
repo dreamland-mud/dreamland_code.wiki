@@ -355,6 +355,6 @@
 	af.modifier  = .tables.sector_table.field;
 	room.affectJoin(af);
 	
-	ch.in_room.echo("Деревья вокруг тебя исчезают и местность превращается в поле.");
+	ch.in_room.echo("Деревья вокруг тебя исчезают, и местность превращается в поле.");
 }
 ```
