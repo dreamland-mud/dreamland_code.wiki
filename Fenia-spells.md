@@ -336,3 +336,25 @@
 
 
 ```
+### Метод runRoom, меняющий тип местности в комнате
+```javascript
+.Spell("deforestation").runRoom = function() {
+	var af;
+	
+	if (sect != "forest") {
+		ch.act("Вокруг тебя нет леса, который можно уничтожить.");
+		return;
+	}
+
+	af = .Affect();
+	af.type      = skill.name;
+	af.level     = level;
+	af.duration  = level/25 + 1;
+	ch.affectAdd(af); 	
+	af.location  = .tables.apply_flags.sector_type;
+	af.modifier  = .tables.sector_table.field;
+	room.affectJoin(af);
+	
+	ch.in_room.echo("Деревья вокруг тебя исчезают и местность превращается в поле.");
+}
+```
