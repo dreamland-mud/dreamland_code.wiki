@@ -287,3 +287,30 @@ telescope.onExtraDescr = function(obj, char, keyword) {
     }
 };
 ```
+
+## Доступ к аттрибутам персонажа
+
+Из фени легко получить значение аттрибутов, которые представляют из себя строку или число.
+
+```javascript
+    var warcry;
+
+    warcry = ch.attribute("warcry");
+    if (warcry != null)
+        ch.interpret_raw("yell", warcry);
+    else {
+        ch.pecho("Ты издаешь боевой клич и чувствуешь, что теперь тебе все по плечу!");
+        ch.recho("%^C1 издает боевой клич!", ch);
+    }
+```
+
+Также доступны некоторые более сложные аттрибуты, представляющие из себя ассоциативный массив. 
+```javascript
+   var restrings;
+
+   restrings = ch.attribute("create food");
+   if (restrings != null && restrings["default"] != null) {
+       ch.act("Созданная тобой еда получит имя %s и шорт %s.", restrings["default"].name, restrings["default"].shortDescr);
+   }
+```
+
