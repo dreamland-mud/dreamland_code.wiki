@@ -14,9 +14,7 @@
 <p />
 <div class="twikiToc"> <ul>
 <li> <a href="#Введение"> Введение</a> </li>
-<li> <a href="#Команда vnumck."> Команда vnumck.</a>
-</li> <li> <a href="#Команда trap."> Команда trap.</a>
-</li> <li> <a href="#Редактор строк."> Редактор строк.</a>
+<li> <a href="#Редактор строк."> Редактор строк.</a>
 </li> <li> <a href="#Команда security."> Команда security.</a>
 </li> <li> <a href="#Команда olcvnum."> Команда olcvnum.</a>
 </li> <li> <a href="#Команда edit room.      (redit)"> Команда edit room.      (redit)</a>
@@ -51,7 +49,6 @@ OLC реализует следующие команды доступные в �
 </li> <li> alist    (см. <a href="#XreFalist" class="twikiCurrentTopicLink twikiAnchorLink">alist</a>)
 </li> <li> security (см. <a href="#XreFsecurity" class="twikiCurrentTopicLink twikiAnchorLink">security</a>)
 </li> <li> olcvnum  (см. <a href="#XreFolcvnum" class="twikiCurrentTopicLink twikiAnchorLink">olcvnum</a>)
-</li> <li> vnumck   (см. <a href="#XreFvnumck" class="twikiCurrentTopicLink twikiAnchorLink">vnumck</a>)
 </li> <li> olchelp  (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
 </li> <li> asave    (см. <a href="#XreFasave" class="twikiCurrentTopicLink twikiAnchorLink">asave</a>)
 </li></ul> 
@@ -61,33 +58,6 @@ OLC реализует следующие команды доступные в �
 К примеру, не завершив редактирования комнаты, можно начать редактировать
 объект. После завершения завершения редактирования объекта, продолжится
 редактирование комнаты.
-<p />
-<p />
-<a name="XreFvnumck"></a> 
-<h2><a name="Команда vnumck."></a> Команда vnumck. </h2>
-<p />
-Синтаксис: <ul>
-<li> vnumck
-</li></ul> 
-<p />
-Проверить диапазон выделеных/используемых vnumов.
-<p />
-Формат вывода: <ul>
-<li> <code>&lt;min_vnum&gt;-&lt;max_vnum&gt;: gap (&lt;gap_size&gt;)</code> свободный промежуток между эриями
-</li> <li> <code>&lt;min_vnum&gt;-&lt;max_vnum&gt;: &lt;area_credits&gt;: used: &lt;used_min&gt;-&lt;used_max&gt;</code> выделеный блок vnumов с <code>&lt;min_vnum&gt;</code> по <code>&lt;max_vnum&gt;</code>, из которых 
-</li></ul> 
-эрией <code>&lt;area_credits&gt;</code> занято только с <code>&lt;used_min&gt;</code> по <code>&lt;used_max&gt;</code>. 
-<p />
-OLC устроено так, что нарушить границы выделения не удастся.
-Данная команда предназначена для проверки целостности диапазонов в случае,
-если эрия добавляется ввиде файла.
-<p />
-<p />
-<a name="XreFtraps"></a> 
-<h2><a name="Команда trap."></a> Команда trap. </h2>
-<p />
-Комада более не поддерживается.
-Все ловушки описываются с помощью <a href="about:blank">Fenia</a>.
 <p />
 <p />
 <a name="XreFstring"></a> 
@@ -225,22 +195,6 @@ NB: поле <code>&lt;security level&gt;</code> обязательно, но п
 		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
 			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> eexit ...          </pre> </td>
 			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> см. <a href="#XreFeexits" class="twikiCurrentTopicLink twikiAnchorLink">eexits</a> </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> trap ...           </pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> см. <a href="#XreFtraps" class="twikiCurrentTopicLink twikiAnchorLink">traps</a> </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> mroom add &lt;level&gt; &lt;vnum&gt;</pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> добавить мультирум.                               чары с левелом ниже <code>&lt;level&gt;</code> будут попадать в комнату <code>&lt;vnum&gt;</code> </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> mroom delete &lt;level&gt;</pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> удалить мультирум. </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> mlist &lt;all/имя&gt;     </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> список мобов в этой эрии (all - всех, имя - с заданым именем) </td>
 		</tr>
 		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
 			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> olist &lt;all/тип/имя&gt; </pre> </td>
