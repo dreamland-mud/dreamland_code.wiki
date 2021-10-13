@@ -2,29 +2,16 @@
 
 [[/images/fenia01.png]]
 
-В мире Дримленд есть свой собственный скриптовый язык для описания сложных моделей поведения. Язык событийно-ориентированный, нетипизированный, с поддержкой многопоточности. Синтаксис его отдаленно напоминает JavaScript.
+В Мире Сечты есть свой собственный скриптовый язык для описания сложных моделей поведения. Язык событийно-ориентированный, нетипизированный, с поддержкой многопоточности. Синтаксис его отдаленно напоминает JavaScript.
 
-В Дримленд на этом языке написаны как простые сценарии (различные триггера на предметах и мобах), так и сложные: глобальные квесты, новые профессии, арийные квесты, и даже процедура создания нового персонажа.
-
-Проще всего начать знакомство с феней, изучив собранные здесь уроки и примеры. 
-
-## Уроки
-* [Мяукающий кот](https://github.com/dreamland-mud/dreamland_code/wiki/Example-cat-meow)
-* [Реакция на реплику с задержками](https://github.com/dreamland-mud/dreamland_code/wiki/Example-delayed-action)
-* [Перемешивать выходы из комнаты ночью](https://github.com/dreamland-mud/dreamland_code/wiki/Example-randomize-exits)
-* [Коллекция мелких задач](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-examples)
+На этом языке у нас написаны как простые сценарии (различные триггера на предметах и мобах), так и сложные: большинство умений, глобальные квесты, новые профессии, арийные квесты, и даже процедура создания нового персонажа.
 
 ## Документация
-* [Феневое API](https://dreamland.rocks/feniaapi.html) - все поля и методы, доступные из скриптов
-* [Триггера мобов и персонажей](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-char-triggers)
-* [Триггера предметов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-obj-triggers)
-* [Триггера комнат](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-room-triggers)
-* [Триггера аффектов](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-affect-triggers)
-* [[Глобальные триггера|Fenia-global-triggers]]
-* [[Заклинания|Fenia-spells]]
-* [[Команды умений|Fenia-skill-commands]]
-* [[Работа с умениями и аффектами умений|Fenia-skills]]
-* [Работа с редактором сценариев](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia-editor)
+* [Много примеров и образцов кода](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Examples)
+* [Логи обучающих бесед о Фене](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Tutorials)
+* [Феневое API](https://dreamland.rocks/feniaapi.html) — все поля и методы, доступные из скриптов
+* [Триггеры всех событий](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Triggers)
+* [Работа с умениями и навыками](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Skills-and-spells)
 * [[Формальное описание грамматики|Fenia Grammar]]
 
 ***
