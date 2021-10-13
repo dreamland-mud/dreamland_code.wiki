@@ -1,483 +1,118 @@
 # Поваренная книга, или справочник по OLC
 (оригинал этой книги находится в мире в библиотеке на Улице Вязов)
 
-<div class="twikiToc"> <ul>
-<li> <a href="#Введение">Введение</a> </li>
-<li> <a href="#Редактор строк."> Редактор строк.</a>
-</li> <li> <a href="#Команда security."> Команда security.</a>
-</li> <li> <a href="#Команда olcvnum."> Команда olcvnum.</a>
-</li> <li> <a href="#Команда edit room.      (redit)"> Команда edit room.      (redit)</a>
-</li> <li> <a href="#Команда resets."> Команда resets.</a>
-</li> <li> <a href="#Команда olchelp."> Команда olchelp.</a>
-</li> <li> <a href="#Команда edit object."> Команда edit object.            (oedit)</a>
-</li> <li> <a href="#Команда edit mobile."> Команда edit mobile.            (medit)</a>
-</li> <li> <a href="#Команда ed."> Команда ed.</a>
-</li> <li> <a href="#Команды east, north, south, west"> Команды east, north, south, west, up, down.</a>
-</li> <li> <a href="#Команда eexit."> Команда eexit.</a>
-</li> <li> <a href="#Команда edit."> Команда edit.</a>
-</li> <li> <a href="#Команда asave."> Команда asave.</a>
-</li> <li> <a href="#Команда edit area.      (aedit)"> Команда edit area.      (aedit)</a>
-</li> <li> <a href="#Команда alist."> Команда alist.</a>
-</li></ul> 
-</li></ul> 
-</div>
+## Введение
 
+OLC -- это плагин, реализующий набор команд, предназначенных для редактирования арий. В различных состояниях набор команд отличается: например, состояние редактирования комнаты, редактирование моба или предмета. Обычно командный интерпретатор находится в начальном состоянии. В этом состоянии доступны все стандартные команды.
 
-## <a name="#Введение">Введение</a> 
+При переходе из одного состояния в другое, предыдущее запоминается. В каждом из состояний предусмотрена возможность вернуться к предыдущему.
+К примеру, не завершив редактирования комнаты, можно начать редактировать объект. После завершения завершения редактирования объекта, продолжится редактирование комнаты.
 
-OLC -- это плагин, реализующий набор команд, предназначенных для редактирования арий. В различных состояниях набор команд отличается.
-Обычно командный интерпретатор находится в начальном состоянии. В этом состоянии доступны все стандартные команды.
-OLC реализует следующие команды доступные в начальном состоянии: <ul>
-<li> edit     (см. <a href="#XreFedit" class="twikiCurrentTopicLink twikiAnchorLink">edit</a>)
-</li> <li> resets   (см. <a href="#XreFresets" class="twikiCurrentTopicLink twikiAnchorLink">resets</a>)
-</li> <li> alist    (см. <a href="#XreFalist" class="twikiCurrentTopicLink twikiAnchorLink">alist</a>)
-</li> <li> security (см. <a href="#XreFsecurity" class="twikiCurrentTopicLink twikiAnchorLink">security</a>)
-</li> <li> olcvnum  (см. <a href="#XreFolcvnum" class="twikiCurrentTopicLink twikiAnchorLink">olcvnum</a>)
-</li> <li> olchelp  (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> asave    (см. <a href="#XreFasave" class="twikiCurrentTopicLink twikiAnchorLink">asave</a>)
-</li></ul> 
-<p />
-При переходе из одного состояния в другое, предыдущее запоминается.
-В каждом из состояний предусмотрена возможность вернуться к предыдущему.
-К примеру, не завершив редактирования комнаты, можно начать редактировать
-объект. После завершения завершения редактирования объекта, продолжится
-редактирование комнаты.
-<p />
-<p />
-<a name="XreFstring"></a> 
-<h2><a name="Редактор строк."></a> Редактор строк. </h2>
-<p />
-Рекдактор строк похож на юниксовую команду ed. Хелп <a href="https://github.com/dreamland-mud/dreamland_code/wiki/ED">тут</a>.
-<p />
-<p />
-<a name="XreFsecurity"></a> 
-<h2><a name="Команда security."></a> Команда security. </h2>
-<p />
-Синтаксис: <ul>
-<li> security &lt;player&gt; &lt;число&gt;
-</li></ul> 
-<p />
-Устанавливает уровень привелегии чара в <code>&lt;число&gt;</code>.
-Чару необходимо иметь уровень привелегий больше 100, чтоб иметь право
-устанавливать привелегии другим.
-<p />
-<p />
-<a name="XreFolcvnum"></a> 
-<h2><a name="Команда olcvnum."></a> Команда olcvnum. </h2>
-<p />
-Синтаксис: <ul>
-<li> olcvnum &lt;player&gt; show
-</li> <li> olcvnum &lt;player&gt; set &lt;min_vnum&gt; &lt;max_vnum&gt; &lt;security level&gt;
-</li> <li> olcvnum &lt;player&gt; del &lt;min_vnum&gt; &lt;max_vnum&gt;
-</li></ul> 
-<p />
-Устанавливает диапазоны внумов, которые может редактировать игрок.
-Для этих внумов ему будут разрешены medit, oedit, redit, asave area.
-Команда доступна чарам с уровнем привилегий больше 100.
-NB: поле <code>&lt;security level&gt;</code> обязательно, но пока нигде не используется.
-<p />
-<a name="XreFroom"></a> 
-<h2><a name="Команда edit room.      (redit)"></a> Команда edit room.      (redit) </h2>
-<p />
-Синтаксис: <ul>
-<li> edit room
-</li> <li> edit room &lt;vnum&gt;
-</li> <li> edit room create &lt;vnum&gt;
-</li> <li> edit room reset
-</li> <li> edit room show &lt;vnum&gt;
-</li></ul> 
-<p />
-Команда для редактирования комнат.
-<p />
-<table cellspacing="0" id="table1" cellpadding="0" class="twikiTable" rules="rows" border="1">
-	<tbody>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <code>edit room</code> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> переводит редактор в состояние редактирования комнаты в которой находится чар. </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <code>edit room &lt;vnum&gt;</code> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> переводит редактор в состояние редактирования комнаты с номером <code>&lt;vnum&gt;</code>. </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <code>edit room create &lt;vnum&gt;</code> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> создает новую комнату с номером <code>&lt;vnum&gt;</code> и переводит редактор в состояние редактирования новосозданной комнаты. </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <code>edit room create next</code> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> создает новую комнату со следующим свободным внумом </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <code>edit room reset</code> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> обновляет редактируемую комнату. </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol twikiLast"> <code>edit room show &lt;vnum&gt;</code> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol twikiLast"> показывает информацию о комнате <code>&lt;vnum&gt;</code> </td>
-		</tr>
-	</tbody></table>
-<p />
+## alist: список зон
+Посмотреть полный список зон и их диапазоны внумов.
+
+## aedit: редактор зон
+Синтаксис:
+* edit area — редактировать текущую зону
+* edit area <номер> — редактировать зону с номером <номер>. Номер существующий эрии можно узнать с помощью команд alist. (см. alist)
+* edit area create — создает новую эрию со следующим свободным номером и переводит редактор в состояние редактирования новосозданной эрии.
+
+Следующие команды доступны только из состояния редактирования эрии:
+* age <число> — установить возраст эрии.
+* builder <чар1 чар2 ...> — установить список редакторов. (*)
+* create — синоним edit area create.
+* filename <строка> — установить имя файла эрии.
+* name <строка> — установить имя эрии.
+* reset — обновить эрию (repop).
+* security <число> — установить необходимый уровень приврлегий. (*)
+* show — показать текущую ин-ю о редактируемой эрии.
+* vnum <число> <число> — установить диапазон vnum'ов.
+* lvnum <число> — установить нижнюю границу диапазона vnum'ов.
+* uvnum <число> — установить верхнюю границу диапазона vnum'ов.
+* levels <число> <число> — установить рекомендуемый диапазон левелов.
+* credits <строка> — установить строку описания.
+* resetmsg <строка> — установить reset message.
+* flag <area_flags> — установить флаги (см. olchelp)
+(*): не поддерживается из-за совместимости со старым форматом эрий.
+
+## asave: сохранение зон
+Команда для сохранения эрий на диск.
+* asave <vnum> — сохранить одну эрию с номером <vnum>. номер можно узнать из alist
+* asave list — сохранить только список эрий
+* asave area — сохранить эрию в которой находится чар
+* asave changed — сохранить измененные эрии
+* asave world — сохранить все эрии
+
+## redit: редактор комнат
+* edit room — переводит редактор в состояние редактирования комнаты в которой находится чар.
+* edit room <vnum> — переводит редактор в состояние редактирования комнаты с номером <vnum>.
+* edit room create <vnum> — создает новую комнату с номером <vnum> и переводит редактор в состояние редактирования новосозданной комнаты.
+* edit room create next	— создает новую комнату со следующим свободным внумом
+* edit room reset — обновляет редактируемую комнату.
+* edit room show <vnum>	— показывает информацию о комнате <vnum>
+
 Следующие команды доступны только из состояния редактирования комнаты:
-<table cellspacing="0" id="table2" cellpadding="0" class="twikiTable" rules="rows" border="1">
-	<tbody>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> create &lt;vnum&gt;  </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> синоним edit room create <code>&lt;vnum&gt;</code> </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> create next        </pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> синоним edit room create next </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> desc               </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> устанавливает описание, переводит редактор в состояние редактирования строки (см. <a href="#XreFstring" class="twikiCurrentTopicLink twikiAnchorLink">string</a>) </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> ed ...             </pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> см. <a href="#XreFextradescr" class="twikiCurrentTopicLink twikiAnchorLink">extradescr</a> </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> format             </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> форматировать описание </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> name &lt;строка&gt;</pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> установить имя комнаты </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> show               </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> показать инф-ю о редактируемой комнате </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> '' (пустая строка) </pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> синоним show </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> heal &lt;число&gt; </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> скорость восстанавления hp.  100 - нормальная скорость </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> mana &lt;число&gt; </pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> скорость восстанавления mana.  100 - нормальная скорость </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> north, south, ...  </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> см. <a href="#XreFexits" class="twikiCurrentTopicLink twikiAnchorLink">exits</a> </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> owner &lt;строка&gt;</pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> установить владельца </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> clan &lt;строка&gt;</pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> установить клан </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> pstore &lt;vnum&gt;</pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> установить vnum хранилища животных (если не следующий) </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> eexit ...          </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> см. <a href="#XreFeexits" class="twikiCurrentTopicLink twikiAnchorLink">eexits</a> </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> olist &lt;all/тип/имя&gt; </pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> список объектов в этой эрии (                               <code>all</code> - всех,                               <code>тип</code> - с заданым типом (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>),                               <code>имя</code> - с заданым именем) </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> rlist               </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> список комнат в этой эрии </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> &lt;room_flags&gt;  </pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a> </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> &lt;sector_type&gt; </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a> </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> mreset &lt;vnum&gt; &lt;mr&gt; &lt;mw&gt;</pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> добавить ресет моба в редактируемой комнате.                         <code>&lt;vnum&gt;</code> - номер моба,                          <code>&lt;mr&gt;</code> - максимум мобов в комнате,                         <code>&lt;mw&gt;</code> - максимум мобов в мире. (*) </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> oreset &lt;vnum&gt;  </pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol"> добавить ресет объекта в редактируемой комнате.                         <code>&lt;vnum&gt;</code> - номер объекта. объект будет ресетиться                         на полу. (*) </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> <pre> oreset &lt;vnum&gt; &lt;строка&gt;</pre> </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1 twikiLastCol"> добавить ресет объекта в редактируемой комнате.                         <code>&lt;vnum&gt;</code> - номер объекта.                         <code>&lt;строка&gt;</code> - имя объекта, в котором должен ресетиться                         добавляемы. (*) </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol twikiLast"> <pre> oreset &lt;vnum&gt; &lt;строка&gt; &lt;wear-loc&gt;</pre> </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLastCol twikiLast"> добавить ресет объекта в редактируемой                         комнате. объект с номером <code>&lt;vnum&gt;</code> будет надет на                          моба с именем <code>&lt;строка&gt;</code> на wear location                         <code>&lt;wear-loc&gt;</code>. (*) (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>) </td>
-		</tr>
-	</tbody></table>
-<p />
-Команды отмеченые как (*) детально не отлаживались т.к. существует аналог
-с более широкой функциональностью (см. <a href="#XreFresets" class="twikiCurrentTopicLink twikiAnchorLink">resets</a>).
-<p />
-<p />
-<a name="XreFresets"></a> 
-<h2><a name="Команда resets."></a> Команда resets. </h2>
-<p />
-Синтаксис: <ul>
-<li> resets
-</li> <li> resets &lt;index&gt; obj &lt;vnum&gt; &lt;wear-loc&gt;
-</li> <li> resets &lt;index&gt; obj &lt;vnum&gt; inside &lt;vnum&gt; [limit] [count]
-</li> <li> resets &lt;index&gt; obj &lt;vnum&gt; room
-</li> <li> resets &lt;index&gt; mob &lt;vnum&gt; [max_world] [max_room]
-</li> <li> resets &lt;index&gt; delete
-</li></ul> 
-<p />
-Команда редактирования списка ресетов комнаты.
-Порядок ресетов имеет значение: если один объект должен попасть в другой,
-или в инвентарь к мобу, то моб, или контейнер должен быть описан первым.
-Порядок определяется индексом &lt;index&gt;.
-<p /> <ul>
-<li> resets &lt;index&gt; obj &lt;vnum&gt; &lt;wear-loc&gt;    добавить объект &lt;vnum&gt; в список ресетов                                        инвентаря последнего моба. &lt;wear-loc&gt;                                        определяе куда должен быть одет объект.
-</li> <li> resets &lt;index&gt; obj &lt;vnum&gt; inside &lt;vnum2&gt; [limit] [count]                                        добавить объект &lt;vnum&gt; в список ресетов                                        внутри объекта &lt;vnum2&gt;. максимальное                                        число объектов в мире - [limit].                                        в контейнере - [count].
-</li> <li> resets &lt;index&gt; obj &lt;vnum&gt; room          добавить объект &lt;vnum&gt; в список ресетов                                        комнаты (на полу).
-</li> <li> resets &lt;index&gt; mob &lt;vnum&gt; [max_world] [max_room]                                        добавить моб &lt;vnum&gt; в список ресетов                                        комнаты. число мобов в мире -                                        [max_world]. в комнате - [max_room]
-</li> <li> resets &lt;index&gt; delete                   удалить ресет с индексом &lt;index&gt;.
-</li></ul> 
-<p />
-<p />
-<p />
-<a name="XreFolchelp"></a> 
-<h2><a name="Команда olchelp."></a> Команда olchelp. </h2>
-<p />
-Синтаксис: <ul>
-<li> olchelp
-</li> <li> olchelp &lt;таблица&gt; [...]
-</li></ul> 
-<p />
-Команда для посмотреть возможные значения флагов и перечислимых типов
-(размер, аффект, пол, спелы, и т.п.)
-<p /> <ul>
-<li> olchelp                 без параметров показывает список названий таблиц и их                        описание.
-</li> <li> olchelp &lt;таблица&gt; [...] показывает возможные значения элементов таблицы.                        некоторые таблицы предполагают возможность ограничить                        вывод дополнительными ограничениями                        (olchelp spells defend).
-</li></ul> 
-<p />
-<p />
-<a name="XreFobject"></a> 
-<h2><a name="Команда edit object."></a><a name="Команда edit object.            "></a> Команда edit object.            (oedit) </h2>
-<p />
-Синтаксис: <ul>
-<li> edit object &lt;vnum&gt;
-</li> <li> edit object create &lt;vnum&gt;
-</li> <li> edit object show &lt;vnum&gt;
-</li> <li> edit object load &lt;vnum&gt;
-</li></ul> 
-<p />
-Команда для редактирования объектов.
-<p /> <ul>
-<li> edit object &lt;vnum&gt;         редактировать объект с номером &lt;vnum&gt;.                           Переводит редактор в состояние редактирования                           объекта.
-</li> <li> edit object create &lt;vnum&gt;  создать нового моба с номером &lt;vnum&gt;. Переводит                           редактор в состояние редактирования объекта.
-</li> <li> edit object show &lt;vnum&gt;    показать информацию об объекте с номером &lt;vnum&gt;.
-</li> <li> edit object load &lt;vnum&gt;    загрузить объект с номером &lt;vnum&gt;. Объект попадет                           к вам в руки, а если у него нет WEAR_TAKE, то в комнату.
-</li></ul> 
-<p />
-В режиме редактирования объекта доступны следующие команды: <ul>
-<li> show                 показать информацию о редактируемом объекте.
-</li> <li> '' (пустая строка)   синоним show
-</li> <li> create &lt;vnum&gt;        синоним edit object create &lt;vnum&gt;
-</li> <li> addaffect &lt;apply&gt; &lt;число&gt; [&lt;affwhere&gt; &lt;флаги&gt;]                            добавить аффект.                            см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>
-</li> <li> delaffect &lt;число&gt;    удалить аффект с индексом &lt;число&gt;
-</li> <li> ed ...               см. <a href="#XreFextradescr" class="twikiCurrentTopicLink twikiAnchorLink">extradescr</a>
-</li> <li> cost &lt;число&gt;         цена
-</li> <li> long &lt;строка&gt;        длинное описание (look  в комнате)
-</li> <li> name &lt;строка&gt;        на что откликается (take &lt;строка)
-</li> <li> short &lt;строка&gt;       короткое описание (Ты вворужешься &lt;строка&gt;)
-</li> <li> v0, v1, v2, v3, v4   значениея, зависящие от типа объекта (*)
-</li> <li> weight &lt;число&gt;       вес
-</li> <li> extra &lt;extra&gt;        экстра-флаги объекта (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> wear &lt;wear-loc&gt;      куда одевается (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> type &lt;type&gt;          тип объекта
-</li> <li> material &lt;строка&gt;    из чего сделано
-</li> <li> level &lt;число&gt;        уровень
-</li> <li> limit &lt;число&gt;        лимит (-1 не лимитный шмот)
-</li> <li> condition &lt;число&gt;    состояние. 100 - превосходное. 0 - ужасное
-</li> <li> list                 в каких комнатах ресетится
-</li></ul> 
-<p />
-(*):
-Для каждого типа объекта. Для того, чтоб узнать какие из v[0-4] что означают,
-можно установить необходимый тип и сделать show.
-<p />
-<p />
-<a name="XreFmobile"></a> 
-<h2><a name="Команда edit mobile."></a><a name="Команда edit mobile.            "></a> Команда edit mobile.            (medit) </h2>
-<p />
-Синтаксис: <ul>
-<li> edit mobile &lt;vnum&gt;
-</li> <li> edit mobile create &lt;vnum&gt;
-</li> <li> edit mobile show &lt;vnum&gt;
-</li> <li> edit mobile load &lt;vnum&gt;
-</li></ul> 
-<p />
-Команда для редактирования мобов.
-<p /> <ul>
-<li> edit mobile &lt;vnum&gt;          редактировать моба с номером &lt;vnum&gt;. Переводит                            редактор в состояние редактирования мобов.
-</li> <li> edit mobile create &lt;vnum&gt;   создать нового моба с номером &lt;vnum&gt;. Переводит                            редактор в состояние редактирования мобов.
-</li> <li> edit mobile show &lt;vnum&gt;     показать информацию о мобе с номером &lt;vnum&gt;.
-</li> <li> edit mobile load &lt;vnum&gt;     загрузить монстра с номером &lt;vnum&gt;. Монстр                            появится рядом с вами.
-</li></ul> 
-<p />
-В режиме редактирования моба доступны следующие команды: <ul>
-<li> alignment &lt;число&gt;                 характер
-</li> <li> create &lt;vnum&gt;                     синоним edit mobile create &lt;vnum&gt;
-</li> <li> desc                              дескр. переводит в состояние                                         редакторирования строки                                         (см. <a href="#XreFstring" class="twikiCurrentTopicLink twikiAnchorLink">string</a>)
-</li> <li> level &lt;число&gt;                     левел
-</li> <li> long &lt;строка&gt;                     длинное описание (look  в комнате)
-</li> <li> name &lt;строка&gt;                     имя (на что отзывается,                                         kill &lt;строка&gt;)
-</li> <li> shop hours &lt;число&gt; &lt;число&gt;        время открытия/закрытия
-</li> <li> shop profit &lt;число&gt; &lt;число&gt;       процент с продажи/покупки
-</li> <li> shop type &lt;число&gt; &lt;строка&gt;        что покупаем (&lt;число&gt; от 0 до 4,                                         &lt;строка&gt; - item type)
-</li> <li> shop delete &lt;число&gt;               удалить что было объявлено в type.                                         (&lt;число&gt; от 0 до 4)
-</li> <li> short &lt;строка&gt;                    короткое описание.                                         (&lt;строка&gt; ушел на север.)
-</li> <li> show                              показать текущую инф-ю о мобе.
-</li> <li> '' (пустая строка)                синоним show
-</li> <li> spec &lt;строка&gt;                     установить спец. процедуру.                                         (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> sex &lt;sex&gt;                         пол (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> act &lt;act&gt;                         экт (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> affect &lt;affect&gt;                   аффекты (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> detection &lt;detection&gt;             детекты (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> armor [ac-pierce [ac-bash [ac-slash [ac-exotic]]]]   защита
-</li> <li> form &lt;form&gt;                       форма (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> part &lt;part&gt;                       части тела (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> imm &lt;immune&gt;                      иммунности (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> res &lt;resist&gt;                      стойкости (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> vuln &lt;vuln&gt;                       уязвимости (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> material &lt;строка&gt;                 материал (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> off &lt;offensive&gt;                   атакующие способности                                         (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> size &lt;size&gt;                       размер (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> hitdice &lt;число&gt;d&lt;число&gt;+&lt;число&gt;   hp
-</li> <li> manadice &lt;число&gt;d&lt;число&gt;+&lt;число&gt;  mana
-</li> <li> damdice &lt;число&gt;d&lt;число&gt;+&lt;число&gt;   damage
-</li> <li> race &lt;race&gt;                       расса (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> position start &lt;position&gt;         стартовая позиция                                         (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> position default &lt;position&gt;       нормальная позиция                                         (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> wealth &lt;число&gt;                    богатство
-</li> <li> group &lt;число&gt;                     группа
-</li> <li> practicer &lt;group&gt;                 может практиковать группу                                         (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> hitroll &lt;число&gt;                   хитролл
-</li> <li> damtype &lt;damtype&gt;                 тип атаки (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> list                              список комнат где ресетится.
-</li></ul> 
-<p />
-<p />
-<p />
-<a name="XreFextradescr"></a> 
-<h2><a name="Команда ed."></a> Команда ed. </h2>
-<p />
-Синтаксис: <ul>
-<li> ed add &lt;строка&gt;
-</li> <li> ed edit &lt;строка&gt;
-</li> <li> ed delete &lt;строка&gt;
-</li> <li> ed format &lt;строка&gt;
-</li></ul> 
-<p />
-Команда для редактирования дополнительных описаний комнат/объектов.
-Достопна исключительно из состояний редактирования комнат и объектов.
-<p /> <ul>
-<li> ed add &lt;строка&gt;      добавить описание с ключом &lt;строка&gt;. переводит редактор                     в состояниередактирования строки (см. <a href="#XreFstring" class="twikiCurrentTopicLink twikiAnchorLink">string</a>)
-</li> <li> ed edit &lt;строка&gt;     изменить описание с ключом &lt;строка&gt;. переводит редактор                     в состояниередактирования строки (см. <a href="#XreFstring" class="twikiCurrentTopicLink twikiAnchorLink">string</a>)
-</li> <li> ed delete &lt;строка&gt;   удаляет описание с ключом &lt;строка&gt;.
-</li> <li> ed format &lt;строка&gt;   форматирует описание с ключом &lt;строка&gt;.
+* create <vnum> — синоним edit room create <vnum>
+* create next — синоним edit room create next
+* desc — устанавливает описание, переводит редактор в состояние редактирования строки (см. string)
+* ed — см. https://github.com/dreamland-mud/dreamland_code/wiki/OLC:-ED-editor-(obsolete)
+* format — форматировать описание
+* name <строка> — установить имя комнаты
+* show или '' (пустая строка) — показать инф-ю о редактируемой комнате
+* heal <число> — скорость восстановления hp. 100 - нормальная скорость
+* mana <число> — скорость восстановления mana. 100 - нормальная скорость
+* north, south, ... — см. exits
+* owner <строка> — установить владельца
+* clan <строка> — установить клан
+* pstore <vnum> — установить vnum хранилища животных (если не следующий)
+* eexit ... — см. eexits
+* olist <all/тип/имя> — список объектов в этой эрии ( all - всех, тип - с заданым типом (см. olchelp), имя - с заданым именем)
+* rlist — список комнат в этой эрии
+* <room_flags> — см. olchelp
+* <sector_type> — см. olchelp
+* mreset <vnum> <mr> <mw> — добавить ресет моба в редактируемой комнате. <vnum> - номер моба, <mr> - максимум мобов в комнате, <mw> - максимум мобов в мире. (*)
+* oreset <vnum> — добавить ресет объекта в редактируемой комнате. <vnum> - номер объекта. объект будет ресетиться на полу. (*)
+* oreset <vnum> <строка> - добавить ресет объекта в редактируемой комнате. <vnum> - номер объекта. <строка> - имя объекта, в котором должен ресетиться добавляемы. (*)
+* oreset <vnum> <строка> <wear-loc> — добавить ресет объекта в редактируемой комнате. объект с номером <vnum> будет надет на моба с именем <строка> на wear location <wear-loc>. (*) (см. olchelp)
 
-Полная справка: https://github.com/dreamland-mud/dreamland_code/wiki/OLC:-ED-editor-(obsolete)
-<p />
-<p />
-<a name="XreFexits"></a> 
-<h2><a name="Команды east, north, south, west"></a> Команды east, north, south, west, up, down. </h2>
-<p />
-dir ::= &lt;east|north|south|west|up|down&gt;
-<p />
-Синтаксис: <ul>
-<li> &lt;dir&gt;
-</li> <li> &lt;dir&gt; &lt;exit_flags&gt;
-</li> <li> &lt;dir&gt; ?
-</li> <li> &lt;dir&gt; delete
-</li> <li> &lt;dir&gt; link &lt;vnum&gt;
-</li> <li> &lt;dir&gt; dig &lt;vnum&gt;
-</li> <li> &lt;dir&gt; dig next 
-</li> <li> &lt;dir&gt; room &lt;vnum&gt;
-</li> <li> &lt;dir&gt; key &lt;vnum&gt;
-</li> <li> &lt;dir&gt; name &lt;строка&gt;
-</li> <li> &lt;dir&gt; descr
-</li></ul> 
-<p />
-Команды предназначеные для редактирования стандартных выходов из комнаты.
-Доступны только из состояния редактирования комнаты. Исключение составляет
-первый вариант команды, который дублируется в стандартном наборе команд.
-<p /> <ul>
-<li> &lt;dir&gt;                 переместить чара в направлении &lt;dir&gt;. Эта команда не                      изменяет состояние редактора. Вместо этого редактирование                      переходит к комнате в которую попал чар.
-</li> <li> &lt;dir&gt; &lt;exit_flags&gt;    изменить флаги выхода (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> &lt;dir&gt; ?               синоним olchelp exit
-</li> <li> &lt;dir&gt; delete          удалить двусторонний проход. если проход односторонний,                      или выход с другой стороны ведет в другую комнату,                      удаляется только односотронний проход.
-</li> <li> &lt;dir&gt; link &lt;vnum&gt;     создать двусторонний проход с существующей комнатой                      &lt;vnum&gt;.
-</li> <li> &lt;dir&gt; dig &lt;vnum&gt;      создать двусторонний проход в новую комнату. созданая                      комната будет иметь номер &lt;vnum&gt;.
-</li> <li> &lt;dir&gt; dig next        создать двусторонний проход в новую комнату. созданая                      комната будет иметь следующий свободный номер.
-</li> <li> &lt;dir&gt; room &lt;vnum&gt;     создать односторонний проход в существующую комнату                      &lt;vnum&gt;.
-</li> <li> &lt;dir&gt; key &lt;vnum&gt;      установить ключ (для двери)
-</li> <li> &lt;dir&gt; name &lt;строка&gt;   установить имя выхода (для open door, lock door)
-</li> <li> &lt;dir&gt; descr           установить описание выхода (для look  north). переводит                      редактор в состояние редактирования строки.                      (см. <a href="#XreFstring" class="twikiCurrentTopicLink twikiAnchorLink">string</a>)
-</li></ul> 
-<p />
-<p />
-<a name="XreFeexits"></a> 
-<h2><a name="Команда eexit."></a> Команда eexit. </h2>
-<p />
-Синтаксис: <ul>
-<li> eexit delete &lt;keyword&gt;
-</li> <li> eexit set &lt;keyword&gt;
-</li> <li> eexit &lt;keyword&gt;
-</li></ul> 
-<p />
-Команда для редактирования экстравыходов. Доступна исключительно из состояния
-редактирования комнаты.
-<p /> <ul>
-<li> eexit delete &lt;keyword&gt;   удаляет экстравыход &lt;keyword&gt;.
-</li> <li> eexit set &lt;keyword&gt;      добавляет экстравыход &lt;keyword&gt;. Эта команда переводит                         редактор в состояние редактирования экстравыхода.
-</li> <li> eexit &lt;keyword&gt;          редактирует экстравыход &lt;keyword&gt;. Эта команда                         переводит редактор в состояние редактирования                         экстравыхода.
-</li></ul> 
-<p />
-Если название экстравыхода (&lt;keyword&gt;) должно состоять из нескольких слов,
-его необходимо брать в кавычки.
-<p />
-В состоянии редактирования экстравыходов доступны следующие команды: <ul>
-<li> show                  показать текущую инф-ю о редактируемом                            экстравыходе.
-</li> <li> '' (пустая строка)    синоним show
-</li> <li> desc                  редактировать описание. (для look  keyword).                            переводит редактор в состояние редактирования                            строки. (см. <a href="#XreFstring" class="twikiCurrentTopicLink twikiAnchorLink">string</a>)
-</li> <li> rdesc                 редактировать описание комнаты. (добавляется                            к описанию комнаты при look, если чар может видеть                            этот экстравыход). переводит редактор в состояние                            редактирования строки. (см. <a href="#XreFstring" class="twikiCurrentTopicLink twikiAnchorLink">string</a>)
-</li> <li> name &lt;строка&gt;         изменить ключевое слово.
-</li> <li> key &lt;vnum&gt;            установить ключ.
-</li> <li> target &lt;vnum&gt;         установить комнату назначения.
-</li> <li> from &lt;число1&gt; &lt;число2&gt; &lt;строка&gt; сообщение тем, кто остался в комнате, из                            которой ушел чар. (*)
-</li> <li> to &lt;число1&gt; &lt;число2&gt; &lt;строка&gt; сообщение тем, кто находился в комнате, в                            которую пришел чар. (*)
-</li> <li> &lt;eexit_flags&gt;         см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>
-</li> <li> &lt;size&gt;                установить максимальный размер чара, способного                            пройти в этот экстравыход. (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li></ul> 
-<p />
-(*):
-Сообщение для from формируется таким образом:
-<pre>
-    &lt;ru&gt; &lt;rt&gt; &lt;short&gt;.
-</pre>
-<p />
-Сообщение для to формируется таким образом:
-<pre>
-    &lt;rp&gt; &lt;rt&gt; &lt;short&gt;.
-</pre>
-<p />
-здесь: <ul>
-<li> &lt;ru&gt; задается &lt;числом1&gt; из команды from,
-</li> <li> &lt;rp&gt; - &lt;числом1&gt; из команды to,
-</li> <li> &lt;rt&gt; - &lt;числом2&gt; одинакого для from и to,
-</li> <li> &lt;short&gt; - &lt;строка&gt; одинакого для from и to.
-</li></ul> 
-<p />
+## dir: редактирование выходов
+Команды east, north, south, west, up, down (dir ::= <east|north|south|west|up|down>) предназначены для редактирования стандартных выходов из комнаты. Доступны только из состояния редактирования комнаты. Исключение составляет первый вариант команды, который дублируется в стандартном наборе команд.
+<dir> — переместить чара в направлении <dir>. Эта команда не изменяет состояние редактора. Вместо этого редактирование переходит к комнате в которую попал чар.
+<dir> <exit_flags> — изменить флаги выхода (см. olchelp)
+<dir> ? — синоним olchelp exit
+<dir> delete — удалить двусторонний проход. если проход односторонний, или выход с другой стороны ведет в другую комнату, удаляется только односотронний проход.
+<dir> link <vnum> — создать двусторонний проход с существующей комнатой <vnum>.
+<dir> dig <vnum> — создать двусторонний проход в новую комнату. созданая комната будет иметь номер <vnum>.
+<dir> dig next — создать двусторонний проход в новую комнату. созданая комната будет иметь следующий свободный номер.
+<dir> room <vnum> — создать односторонний проход в существующую комнату <vnum>.
+<dir> key <vnum> — установить ключ (для двери)
+<dir> name <строка> — установить имя выхода (для open door, lock door)
+<dir> descr — установить описание выхода (для look north). переводит редактор в состояние редактирования строки. (см. string)
+
+### eexit: редактор экстра-выходов
+Команда для редактирования экстра-выходов. Доступна исключительно из состояния редактирования комнаты.
+eexit delete <keyword> — удаляет экстравыход <keyword>.
+eexit set <keyword> — добавляет экстравыход <keyword>. Эта команда переводит редактор в состояние редактирования экстравыхода.
+eexit <keyword> — редактирует экстравыход <keyword>. Эта команда переводит редактор в состояние редактирования экстравыхода.
+
+Если название экстравыхода (<keyword>) должно состоять из нескольких слов, его необходимо брать в кавычки. В состоянии редактирования экстравыходов доступны следующие команды:
+show / '' (пустая строка) — показать текущую инф-ю о редактируемом экстравыходе.
+desc — редактировать описание. (для look keyword). переводит редактор в состояние редактирования строки. (см. string)
+rdesc — редактировать описание комнаты. (добавляется к описанию комнаты при look, если чар может видеть этот экстравыход). переводит редактор в состояние редактирования строки. (см. string)
+name <строка> — изменить ключевое слово.
+key <vnum> — установить ключ.
+target <vnum> — установить комнату назначения.
+from <число1> <число2> <строка> — сообщение тем, кто остался в комнате, из которой ушел чар. (*)
+to <число1> <число2> <строка> — сообщение тем, кто находился в комнате, в которую пришел чар. (*)
+<eexit_flags> — см. olchelp
+<size> — установить максимальный размер чара, способного пройти в этот экстравыход. (см. olchelp)
+(*): Сообщение для from формируется таким образом: <ru> <rt> <short>.
+Сообщение для to формируется таким образом: <rp> <rt> <short>. здесь:
+* <ru> — задается <числом1> из команды from,
+* <rp> - <числом1> из команды to,
+* <rt> - <числом2> одинакого для from и to,
+* <short> - <строка> одинакого для from и to.
+
 <table cellspacing="0" id="table3" cellpadding="0" class="twikiTable" rules="rows" border="1">
 	<tbody>
 		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
@@ -582,100 +217,108 @@ dir ::= &lt;east|north|south|west|up|down&gt;
 			<td bgcolor="#ffffff" valign="top" class="twikiTableCol5 twikiLastCol twikiLast"> по </td>
 		</tr>
 	</tbody></table>
-<p />
-<p />
-Бред какой-то. Это вместо того, чтоб хранить просто строку act_p. \=
-Может рыжая переделает када-то.
-<p />
-<p />
-<a name="XreFedit"></a> 
-<h2><a name="Команда edit."></a> Команда edit. </h2>
-<p />
-Синтаксис: <ul>
-<li> edit area ...           (aedit ...)
-</li> <li> edit room ...           (redit ...)
-</li> <li> edit mobile ...         (medit ...)
-</li> <li> edit object ...         (oedit ...)
-</li></ul> 
-<p />
-Предназначена для смены состояния редактора.
-(переход к редактированию чего либо).
-<p />
-Для краткости, команда edit имеет ряд синонимов (aedit, redit, medit, oedit).
-<p />
-В каждом из состояний будут доступны следующие команды: <ul>
-<li> version   показать версию OLC
-</li> <li> commands  показать список команд доступных в этом состоянии                (кроме обычных команд)
-</li> <li> ?         синоним команды olchelp (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li> <li> done      вернуться в предыдущее состояние.
-</li></ul> 
-<p />
-Для подробностей см. <a href="#XreFarea" class="twikiCurrentTopicLink twikiAnchorLink">area</a>, <a href="#XreFroom" class="twikiCurrentTopicLink twikiAnchorLink">room</a>, <a href="#XreFmobile" class="twikiCurrentTopicLink twikiAnchorLink">mobile</a>, <a href="#XreFobject" class="twikiCurrentTopicLink twikiAnchorLink">object</a>.
-<p />
-<p />
-<a name="XreFasave"></a> 
-<h2><a name="Команда asave."></a> Команда asave. </h2>
-<p />
-Синтаксис: <ul>
-<li> asave &lt;vnum&gt;
-</li> <li> asave list
-</li> <li> asave area
-</li> <li> asave changed
-</li> <li> asave world
-</li></ul> 
-<p />
-Команда для сохранения эрий на диск.
-<p /> <ul>
-<li> asave &lt;vnum&gt;    сохранить одну эрию с номером &lt;vnum&gt;. номер можно узнать                из alist
-</li> <li> asave list      сохранить только список эрий
-</li> <li> asave area      сохранить эрию в которой находится чар
-</li> <li> asave changed   сохранить измененные эрии
-</li> <li> asave world     сохранить все эрии
-</li></ul> 
-<p />
-<p />
-<p />
-<a name="XreFarea"></a> 
-<h2><a name="Команда edit area.      (aedit)"></a> Команда edit area.      (aedit) </h2>
-<p />
-Синтаксис: <ul>
-<li> edit area
-</li> <li> edit area &lt;номер&gt;
-</li> <li> edit area create
-</li></ul> 
-<p /> <ul>
-<li> edit area           без аргументов переводит редактор в состояние                    редактирования эрии в которой находится чар.
-</li> <li> edit area &lt;номер&gt;   переводит редактор в состояние редактирования эрии                    с номером &lt;номер&gt;. Номер существующий эрии можно узнать                    с помощью команд alist. (см. <a href="#XreFalist" class="twikiCurrentTopicLink twikiAnchorLink">alist</a>)
-</li> <li> edit area create    создает новую эрию со следующим свободным номером и                    переводит редактор в состояние редактирования                    новосозданной эрии.
-</li></ul> 
-<p />
-Следующие команды доступны только из состояния редактирования эрии: <ul>
-<li> age &lt;число&gt;               установить возраст эрии.
-</li> <li> builder &lt;чар1 чар2 ...&gt;   установить список редакторов. (*)
-</li> <li> create                    синоним edit area create.
-</li> <li> filename &lt;строка&gt;         установить имя файла эрии.
-</li> <li> name &lt;строка&gt;             установить имя эрии.
-</li> <li> reset                     обновить эрию (repop).
-</li> <li> security &lt;число&gt;          установить необходимый уровень приврлегий. (*)
-</li> <li> show                      показать текущую ин-ю о редактируемой эрии.
-</li> <li> '' (пустая строка)        синоним show.
-</li> <li> vnum &lt;число&gt; &lt;число&gt;      установить диапазон vnum'ов.
-</li> <li> lvnum &lt;число&gt;             установить нижнюю границу диапазона vnum'ов.
-</li> <li> uvnum &lt;число&gt;             установить верхнюю границу диапазона vnum'ов.
-</li> <li> levels &lt;число&gt; &lt;число&gt;    установить рекомендуемый диапазон левелов.
-</li> <li> credits &lt;строка&gt;          установить строку описания.
-</li> <li> resetmsg &lt;строка&gt;         установить reset message.
-</li> <li> flag &lt;area_flags&gt;         установить флаги (см. <a href="#XreFolchelp" class="twikiCurrentTopicLink twikiAnchorLink">olchelp</a>)
-</li></ul> 
-<p />
-(*): не поддерживается из-за совместимости со старым форматом эрий.
-<p />
-<a name="XreFalist"></a> 
-<h2><a name="Команда alist."></a> Команда alist. </h2>
-<p />
-Синтаксис: <ul>
-<li> alist
-</li></ul> 
-<p />
-Команда для посмотреть номера эрий. (см. <a href="#XreFarea" class="twikiCurrentTopicLink twikiAnchorLink">area</a>)
-<p />
+
+## medit: редактор мобов
+Команда для редактирования мобов.
+* edit mobile <vnum> — редактировать моба с номером <vnum>. Переводит редактор в состояние редактирования мобов.
+* edit mobile create <vnum> — создать нового моба с номером <vnum>. Переводит редактор в состояние редактирования мобов.
+* edit mobile show <vnum> — показать информацию о мобе с номером <vnum>.
+* edit mobile load <vnum> — загрузить монстра с номером <vnum>. Монстр появится рядом с вами.
+
+В режиме редактирования моба доступны следующие команды:
+* alignment <число> — характер
+* create <vnum> — синоним edit mobile create <vnum>
+* desc дескр. — переводит в состояние редакторирования строки (см. string)
+* level <число> — левел
+* long <строка> — длинное описание (look в комнате)
+* name <строка> — имя (на что отзывается, kill <строка>)
+* shop hours <число> <число> — время открытия/закрытия
+* shop profit <число> <число> — процент с продажи/покупки
+* shop type <число> <строка> — что покупаем (<число> от 0 до 4, <строка> - item type)
+* shop delete <число> — удалить что было объявлено в type. (<число> от 0 до 4)
+* short <строка> — короткое описание. (<строка> ушел на север.)
+* show / '' (пустая строка) — показать текущую инф-ю о мобе.
+* spec <строка> — установить спец. процедуру. (см. olchelp)
+* sex <sex> — пол (см. olchelp)
+* act <act> — экт (см. olchelp)
+* affect <affect> — аффекты (см. olchelp)
+* detection <detection> — детекты (см. olchelp)
+* armor [ac-pierce [ac-bash [ac-slash [ac-exotic]]]] — защита
+* form <form> — форма (см. olchelp)
+* part <part> — части тела (см. olchelp)
+* imm <immune> — иммунности (см. olchelp)
+* res <resist> — стойкости (см. olchelp)
+* vuln <vuln> — уязвимости (см. olchelp)
+* material <строка> — материал (см. olchelp)
+* off <offensive> — атакующие способности (см. olchelp)
+* size <size> — размер (см. olchelp)
+* hitdice <число>d<число>+<число> — hp
+* manadice <число>d<число>+<число> — mana
+* damdice <число>d<число>+<число> — damage
+* race <race> — раса (см. olchelp)
+* position start <position> — стартовая позиция (см. olchelp)
+* position default <position> — нормальная позиция (см. olchelp)
+* wealth <число> — богатство
+* group <число> — группа
+* practicer <group> — может практиковать группу (см. olchelp)
+* hitroll <число> — хитролл
+* damtype <damtype> — тип атаки (см. olchelp)
+* list — список комнат где ресетится.
+
+## oedit — редактор объектов
+Команда для редактирования объектов.
+* edit object <vnum> — редактировать объект с номером <vnum>. Переводит редактор в состояние редактирования объекта.
+* edit object create <vnum> — создать нового моба с номером <vnum>. Переводит редактор в состояние редактирования объекта.
+* edit object show <vnum> — показать информацию об объекте с номером <vnum>.
+* edit object load <vnum> — загрузить объект с номером <vnum>. Объект попадет к вам в руки, а если у него нет WEAR_TAKE, то в комнату.
+
+В режиме редактирования объекта доступны следующие команды:
+* show или '' (пустая строка) — показать информацию о редактируемом объекте.
+* create <vnum> — синоним edit object create <vnum>
+* addaffect <apply> <число> [<affwhere> <флаги>] — добавить аффект. см. olchelp
+* delaffect <число> — удалить аффект с индексом <число>
+* ed ... — см. extradescr
+* cost <число> — цена
+* long <строка> — длинное описание (look в комнате)
+* name <строка> — на что откликается (take <строка)
+* short <строка> — короткое описание (Ты вворужешься <строка>)
+* v0, v1, v2, v3, v4 — значения, зависящие от типа объекта (*)
+* weight <число> — вес
+* extra <extra> — экстра-флаги объекта (см. olchelp)
+* wear <wear-loc> — куда одевается (см. olchelp)
+* type <type> — тип объекта
+* material <строка> — из чего сделано
+* level <число> — уровень
+* limit <число> — лимит (-1 не лимитный шмот)
+* condition <число> — состояние. 100 - превосходное. 0 - ужасное
+* list — в каких комнатах ресетится
+(*): Для каждого типа объекта. Для того, чтоб узнать какие из v[0-4] что означают, можно установить необходимый тип и сделать show.
+
+## resets: выставление ресетов в комнате
+Команда редактирования списка ресетов комнаты. Порядок ресетов имеет значение: если один объект должен попасть в другой, или в инвентарь к мобу, то моб, или контейнер должен быть описан первым. Порядок определяется индексом <index>.
+* resets <index> obj <vnum> <wear-loc> — добавить объект <vnum> в список ресетов инвентаря последнего моба. <wear-loc> определяе куда должен быть одет объект.
+* resets <index> obj <vnum> inside <vnum2> [limit] [count] — добавить объект <vnum> в список ресетов внутри объекта <vnum2>. максимальное число объектов в мире - [limit]. в контейнере - [count].
+* resets <index> obj <vnum> room — добавить объект <vnum> в список ресетов комнаты (на полу).
+* resets <index> mob <vnum> [max_world] [max_room] — добавить моб <vnum> в список ресетов комнаты. число мобов в мире - [max_world]. в комнате - [max_room]
+* resets <index> delete — удалить ресет с индексом <index>.
+
+## olchelp: справка по таблицам флагов
+Посмотреть возможные значения флагов и перечислимых типов (размер, аффект, пол, спелы, и т.п.)
+* olchelp — без параметров показывает список названий таблиц и их описание.
+* olchelp <таблица> [...] — показывает возможные значения элементов таблицы. некоторые таблицы предполагают возможность ограничить вывод дополнительными ограничениями (olchelp spells defend).
+
+## ed: устаревший редактор длинных описаний
+Команда для редактирования дополнительных описаний комнат/объектов. Доступна исключительно из состояний редактирования комнат и объектов.
+* ed add <строка> — добавить описание с ключом <строка>. переводит редактор в состояние редактирования строки (см. string)
+* ed edit <строка> — изменить описание с ключом <строка>. переводит редактор в состояние редактирования строки (см. string)
+* ed delete <строка> — удаляет описание с ключом <строка>.
+* ed format <строка> — форматирует описание с ключом <строка>.
+Полная справка: https://github.com/dreamland-mud/dreamland_code/wiki/OLC:-ED-editor-(obsolete)
+
+## security
+Устанавливает уровень привелегии чара в <число>. Чару необходимо иметь уровень привелегий больше 100, чтоб иметь право устанавливать привелегии другим.
+
+## olcvnum.
+* olcvnum <player> show
+* olcvnum <player> set <min_vnum> <max_vnum> <security level>
+* olcvnum <player> del <min_vnum> <max_vnum>
