@@ -1,14 +1,13 @@
 Привет! В этой вики собрана документация по [Миру Мечты](https://dreamland.rocks), в первую очередь предназначенная для кодеров, строителей зон и администраторов. Если у тебя есть вопросы по игре, проще всего их задать в нашем [Телеграме](https://t.me/dreamland_rocks), [Дискорде](https://discord.gg/RPaz6ut) или в общих каналах самого мира (команды `болтать` и `треп`). Также, ответы на подавляющее большинство вопросов можно найти в нашей мощной системе [Справки](https://dreamland.rocks/help/). Также см. раздел [Контакты](https://dreamland.rocks/index.html#contact) на главной странице сайта.
 
 ### Ресурсы
-* [Войти в мир](https://dreamland.rocks/mudjs)
+* [Войти в мир](https://dreamland.rocks/mudjs) — прямо из браузера, наш веб-клиент со множеством фишек
 * [Главные команды](https://github.com/dreamland-mud/dreamland_code/wiki/Commands)
 * [Часто задаваемые вопросы](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
 * [Карты всех зон и пути до них](https://dreamland.rocks/maps.html)
 * [Поисковик по броне, оружию, магическим вещам и питомцам](https://dreamland.rocks/searcher.html)
 
-### Клиенты
-* [Браузерный клиент MUDJS](https://dreamland.rocks/mudjs) - наш официальный клиент со множеством фишек
+### Другие клиенты
 * [Кросс-платформенный клиент Mudlet](https://www.mudlet.org/) содержит поддержку для Мира Мечты и автоматически скачает [конфигурационные файлы](https://github.com/dreamland-mud/dreamland_mudlet) при запуске
 * [Консольный клиент TinTin](https://tintin.sourceforge.io/) 
 Во всех клиентах укажи имя хоста `dreamland.rocks` и порт `9000`.
