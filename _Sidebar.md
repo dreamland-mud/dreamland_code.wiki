@@ -1,8 +1,6 @@
-
 [[/images/dl.png]]
 
 #### [[Главная|Home]]
-#### [[Игра|Game]]
 #### [[Участие в проекте|Contribute]]
 #### [[Разработка|Coding]]
 * [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
