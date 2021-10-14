@@ -12,7 +12,7 @@
 * [Феневое API](https://dreamland.rocks/feniaapi.html) — все поля и методы, доступные из скриптов
 * [[Триггеры всех событий|Fenia:-Triggers]]
 * [[Работа с умениями и навыками|Fenia:-Skills-and-spells]]
-* [Формальное описание грамматики|Fenia:-Grammar]]
+* [[Формальное описание грамматики|Fenia:-Grammar]]
 
 ***
 
