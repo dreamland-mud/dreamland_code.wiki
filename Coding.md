@@ -1,40 +1,38 @@
-# Разработка 
+# Разработка и администрирование проекта
 
 <img src="https://raw.githubusercontent.com/wiki/dreamland-mud/dreamland_code/images/code02.png" height="400">
 
-***
-
-Код Дримленда, а также его конфигурация, веб-клиент, сайт и другое - проекты с открытым исходным кодом. 
-Полный список проектов есть на странице организации [DreamLand MUD](https://github.com/dreamland-mud/).
-
-Желающие принять участие в разработке могут начать с [доски на Trello](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again), колонка 'Готово к работе'. Или же предложить что-то свое.
-
+Код Мира Мечты, а также его конфигурация, веб-клиент, сайт и другое — проекты с открытым исходным кодом. Полный список проектов есть на странице организации [DreamLand MUD](https://github.com/dreamland-mud/). Желающие принять участие в разработке могут начать с [доски на Trello](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again), колонка 'Готово к работе'. Или же предложить что-то свое.
 Документации по коду не так много, как хотелось бы. В основном это различные how-to и руководства, а не строгое описание кода.
 
-## Инструкции по созданию локального окружения
+## Документация игровых механик и работа с кодом
+* [[Основные игровые команды|Docs:-Commands]]
+* [[Время и пульсы|Docs:-Time]]
+* [[Уровни заклинаний|Docs:-spell-level]]
+* [[Чармисы и приказы|Docs:-Charmed-creatures,-orders,-overcharmed]]
+* [[Задержки, оглушение|Docs:-waitstate,-daze,-stun,-weak_stun]]
+* [[Тэги, ссылки, форматирование|Docs:-links,-formatting-tags,-colors]]
+* [[Функции и методы вывода сообщений персонажу|Docs:-ACT-format]]
+* [[Функции для работы с темнотой|Docs:-Darkness,-isDark,-infravision,-dark-rooms]]
+
+## Администрирование и модерация
+* [[FAQ по локальному тестированию|Admin:-Local-testing-FAQ]]
+* [[Божественные услуги|Admin:-God-favors]]
+* [[Как обновлять карты зон|Admin:-Maps]]
+* [[Как добавить новую профессию для крафта|Admin:-new-craft-profession]]
+* [[Как запускать глобальные квесты|Admin:-Global-quests]]
+* [[Как редактировать описания игроков|Admin:-Player-description-editing]]
+* [[Краши мира и критические ситуации|Admin:-Crushes,-critical-failures]]
+
+***
+
+# Инструкции по созданию локального окружения
 * [README проекта](https://github.com/dreamland-mud/dreamland_code/blob/master/README.md) содержит инструкцию по сборке и запуску локальной копии
 * [Visual Studio Code](https://code.visualstudio.com/) с установленным плагином `C/C++` от `Microsoft` хорошо зарекомендовал себя как редактор кода.
 * Подробная [инструкция по запуску VS Code из-под Windows (WSL)](https://github.com/dreamland-mud/dreamland_code/wiki/WSL-and-VS-Code)
-* [Goorm Online IDE](https://github.com/dreamland-mud/dreamland_code/wiki/Goorm-IDE) позволяет кодить и запускать мир в браузере
 * [gitpod.io](https://gitpod.io/) также заслуживает внимания как онлайн-среда разработки
 
-## Работа с кодом и игровые понятия
-* [Время и пульсы](https://github.com/dreamland-mud/dreamland_code/wiki/Time)
-* [Как добавить новое умение](https://github.com/dreamland-mud/dreamland_code/wiki/New-skill)
-* [Как добавить новую дополнительную профессию](https://github.com/dreamland-mud/dreamland_code/wiki/New-craft-profession)
-* [Функции и методы вывода сообщений персонажу](https://github.com/dreamland-mud/dreamland_code/wiki/ACT-format)
-* [Функции для работы с темнотой](https://github.com/dreamland-mud/dreamland_code/wiki/Dark-rooms)
-* [Уровни заклинаний](https://github.com/dreamland-mud/dreamland_code/wiki/Spell-level)
-* [Задержки на персонаже](https://github.com/dreamland-mud/dreamland_code/wiki/Daze-and-wait-states)
-* [Чармисы и приказы](https://github.com/dreamland-mud/dreamland_code/wiki/Charm)
-
-## Администрирование
-* [FAQ по локальному тестированию](https://github.com/dreamland-mud/dreamland_code/wiki/Testing-FAQ)
-* [Прочие статьи из раздела Администрирование](https://github.com/dreamland-mud/dreamland_code/wiki/Admin)
-
-# Goorm Online IDE
-
-**Содержание**
+## Goorm Online IDE — позволяет кодить и запускать мир в браузере
 * [Cоздание новой учетной записи](#account)
 * [Работа с проектом дримленд](#browse)
 * [Сборка и запуск своего сервера](#build)
