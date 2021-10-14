@@ -12,5 +12,5 @@
 * [[Работа с умениями и навыками|Fenia:-Skills-and-spells]]
 
 #### [[Разработка и администрирование|Coding]]
-* [[Как тестировать на локалке|Admin%3A-Local-testing-FAQ]]
+* [[Как тестировать на локалке|Admin:-Local-testing-FAQ]]
 * [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
