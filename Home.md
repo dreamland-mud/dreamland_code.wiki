@@ -2,8 +2,8 @@
 
 ### Ресурсы
 * [Войти в мир](https://dreamland.rocks/mudjs) — прямо из браузера, наш веб-клиент со множеством фишек
-* [Главные команды](https://github.com/dreamland-mud/dreamland_code/wiki/Commands)
-* [Часто задаваемые вопросы](https://github.com/dreamland-mud/dreamland_code/wiki/DreamLand-FAQ)
+* [[Основные игровые команды|Docs:-Commands]]
+* [[Часто задаваемые вопросы|DreamLand-FAQ]]
 * [Карты всех зон и пути до них](https://dreamland.rocks/maps.html)
 * [Поисковик по броне, оружию, магическим вещам и питомцам](https://dreamland.rocks/searcher.html)
 
@@ -14,16 +14,16 @@
 
 ***
 
-# [[Участие в проекте|Contribute]]
-## [[Строительство|Building]]
-* [Войти на стройплощадку](https://dreamland.rocks/mudjs/build.html)
-* [[Справочник по редактору зон OLC|OLC]]
+# [[Как поучаствовать|Contribute]]: много способов помочь проекту
+## [[Строительство зон|Building]], редактирование мобов и объектов
+* [Войти на стройплощадку](https://dreamland.rocks/mudjs/build.html) — начать строить свою зону
+* [[Справочник по редактору зон OLC|OLC]] — все команды редактирования из мира
 
-## [[Скриптовый язык|Fenia]]
+## [[Скриптовый язык|Fenia]], уроки, руководства
 * [[Много примеров и образцов кода|Fenia:-Examples]]
 * [Феневое API](https://dreamland.rocks/feniaapi.html) — все поля и методы, доступные из скриптов
 * [[Триггеры всех событий|Fenia:-Triggers]]
 
-## [[Разработка и администрирование, документация игровых механик|Coding]]
+## [[Разработка и администрирование|Coding]], документация игровых механик
 * [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
 * [[FAQ по локальному тестированию|Admin:-Local-testing-FAQ]]
