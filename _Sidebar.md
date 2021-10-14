@@ -8,6 +8,7 @@
 
 #### [[Скриптовый язык|Fenia]]
 * [Феневое API](https://dreamland.rocks/feniaapi.html)
+* [[Много примеров и образцов кода|Fenia:-Examples]]
 * [[Триггеры всех событий|Fenia:-Triggers]]
 * [[Работа с умениями и навыками|Fenia:-Skills-and-spells]]
 
