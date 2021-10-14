@@ -12,6 +12,7 @@
 * [[Чармисы и приказы|Docs:-Charmed-creatures,-orders,-overcharmed]]
 * [[Задержки, оглушение|Docs:-waitstate,-daze,-stun,-weak_stun]]
 * [[Тэги, ссылки, форматирование|Docs:-links,-formatting-tags,-colors]]
+* [[Тэги и макросы статей справки|Docs:-hedit-macros,-help-formatting]]
 * [[Функции и методы вывода сообщений персонажу|Docs:-ACT-format]]
 * [[Функции для работы с темнотой|Docs:-Darkness,-isDark,-infravision,-dark-rooms]]
 
