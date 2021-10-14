@@ -7,12 +7,12 @@
 На этом языке у нас написаны как простые сценарии (различные триггера на предметах и мобах), так и сложные: большинство умений, глобальные квесты, новые профессии, арийные квесты, и даже процедура создания нового персонажа.
 
 ## Документация
-* [Много примеров и образцов кода](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Examples)
-* [Логи обучающих бесед о Фене](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Tutorials)
+* [[Много примеров и образцов кода|Fenia:-Examples]]
+* [[Логи обучающих бесед о Фене|Fenia:-Tutorials]]
 * [Феневое API](https://dreamland.rocks/feniaapi.html) — все поля и методы, доступные из скриптов
-* [Триггеры всех событий](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Triggers)
-* [Работа с умениями и навыками](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Skills-and-spells)
-* [Формальное описание грамматики](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Grammar)
+* [[Триггеры всех событий|Fenia:-Triggers]]
+* [[Работа с умениями и навыками|Fenia:-Skills-and-spells]]
+* [Формальное описание грамматики|Fenia:-Grammar]]
 
 ***
 
