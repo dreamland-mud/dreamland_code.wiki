@@ -7,7 +7,7 @@
 * [[OLC|OLC]]
 
 #### [[Скриптовый язык|Fenia]]
-* [Феневое API](https://dreamland.rocks/feniaapi.html) — все поля и методы, доступные из скриптов
+* [Феневое API](https://dreamland.rocks/feniaapi.html)
 * [[Триггеры всех событий|Fenia:-Triggers]]
 * [[Работа с умениями и навыками|Fenia:-Skills-and-spells]]
 
