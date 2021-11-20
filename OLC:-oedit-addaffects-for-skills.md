@@ -57,4 +57,4 @@ addaff level 3 skills sanctuary
 
 ## См. также
 
-* [[Работа с умениями и аффектами умений в Фене|Fenia-skills]]
+* [Работа с умениями и аффектами умений в Фене](https://github.com/dreamland-mud/dreamland_code/wiki/Fenia:-Skills-and-spells)
