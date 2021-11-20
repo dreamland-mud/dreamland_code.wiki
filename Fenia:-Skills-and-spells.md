@@ -574,4 +574,4 @@ ch.addAffect(af);
 
 ## См. также
 
-* [[Работа с аффектами умений в OLC|OLC-Skills]]
+* [Работа с аффектами умений в OLC](https://github.com/dreamland-mud/dreamland_code/wiki/OLC%3A-oedit-addaffects-for-skills)
