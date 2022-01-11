@@ -30,7 +30,7 @@
 # Инструкции по созданию локального окружения
 * [README проекта](https://github.com/dreamland-mud/dreamland_code/blob/master/README.md) содержит инструкцию по сборке и запуску локальной копии
 * [Visual Studio Code](https://code.visualstudio.com/) с установленным плагином `C/C++` от `Microsoft` хорошо зарекомендовал себя как редактор кода.
-* Подробная [инструкция по запуску VS Code из-под Windows (WSL)](https://github.com/dreamland-mud/dreamland_code/wiki/Coding#%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0-%D0%B8-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D0%B2-windows)
+* Подробная [инструкция по запуску VS Code из-под Windows (WSL)](https://github.com/dreamland-mud/dreamland_code/wiki/WSL-and-VS-Code)
 * Подробная [инструкция по сборке и запуску окружения прямо в браузере с помощью Goorm ID](https://github.com/dreamland-mud/dreamland_code/wiki/Goorm-IDE)
 * [gitpod.io](https://gitpod.io/) также заслуживает внимания как онлайн-среда разработки
 
