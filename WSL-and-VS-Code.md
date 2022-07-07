@@ -7,7 +7,7 @@
 
 * Открыть Powershell от имени Администратора и выполнить команду:  
 ```powershell
-Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux`  
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux  
 ```
 * Перезагрузить компьютер.  
 * Скачать WSL Ubuntu 18.04 по адресу: https://aka.ms/wsl-ubuntu-1804. Лучше указать папку и имя сделать короче.  
