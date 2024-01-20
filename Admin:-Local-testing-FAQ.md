@@ -44,7 +44,7 @@ cp gosha.xml var/db/backup
 ```
 Изнутри мира восстановим профайл и проверим, правильно ли создался персонаж:
 ```
-recover gosha
+profile recover gosha
 finger gosha
 ```
 
@@ -124,8 +124,8 @@ wizhelp
 Все игровые команды, умения и заклинания (для текущей профессии):
 ```
 commands hints
-skills all
-spells all
+skills skill
+skills spell
 ```
 
 ### Как узнать русский синоним для английской команды и наоборот
