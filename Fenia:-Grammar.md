@@ -715,9 +715,13 @@ Syntax: </font><font color="black"><b>array_ref = exp1 '[' exp2 ']'</b></font><f
 <a href="#field_ref">field_ref</a> это id, и пробел в нем не разбирается.
 <br><br>
 <b>Числовой</b> ключ для структуры не поддерживается и кинет
-<b>Invalid cast: expected 'identifier' got 'NUMBER'</b> - числовые индексы это массив
+<b>Invalid cast: expected 'number' got 'IDENTIFIER'</b> - числовые индексы это массив
 (<b>.Array()</b>, RegContainer). Внум в качестве ключа структуры надо приводить к строке
 явно.
+<br><br>
+Промах по строковому ключу возвращает NONE, а не кидает исключение. Но
+<b>ptc(NONE)</b> потом кинет <b>expected 'string' got 'NONE'</b>, так что перед выводом
+результат стоит проверять на <b>!= null</b>.
 </font>
 </p><hr><p>
 <font color="black"><a name="ссылка на поле"></a>
