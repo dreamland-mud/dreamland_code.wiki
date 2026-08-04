@@ -707,6 +707,17 @@ Syntax: </font><font color="black"><b>array_ref = exp1 '[' exp2 ']'</b></font><f
 
 Результат вычисления выражения exp2 является ключом внутри контейнера,
 получаемого в результате вычисления exp1.
+<br><br>
+Для структуры (<b>.Map()</b>, IdContainer - в том числе поле <b>props</b> у прототипов,
+предметов, мобов и комнат) ключом может быть <b>строка</b>: <b>m["foo bar"]</b>,
+<b>m[someVar]</b>. Это единственный способ добраться до props поведения, в имени
+которого есть пробел (<b>obj_index.props["random weapon"].bestTier</b>) - имя поля в
+<a href="#field_ref">field_ref</a> это id, и пробел в нем не разбирается.
+<br><br>
+<b>Числовой</b> ключ для структуры не поддерживается и кинет
+<b>Invalid cast: expected 'identifier' got 'NUMBER'</b> - числовые индексы это массив
+(<b>.Array()</b>, RegContainer). Внум в качестве ключа структуры надо приводить к строке
+явно.
 </font>
 </p><hr><p>
 <font color="black"><a name="ссылка на поле"></a>
