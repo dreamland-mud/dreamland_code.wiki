@@ -3,7 +3,7 @@
 #### [[Главная|Home]]
 #### [[Участие в проекте|Contribute]]
 #### [[Строительство|Building]]
-* [Стройплощадка](https://dreamland.rocks/mudjs/build.html)
+* [Стройплощадка](https://dreamland.rocks/play/build.html)
 * [[OLC|OLC]]
 
 #### [[Скриптовый язык|Fenia]]
