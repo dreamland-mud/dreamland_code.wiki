@@ -271,7 +271,7 @@ Some commands are written in Fenia, and they fire triggers by calling `x.trigger
 | `onDrink` | `ch, liqname, amount` | the container drunk from |
 | `onDrinkNear` | `drink, ch, liqname, amount` | items carried by someone who is near a drinker |
 | `onVomit` | `ch` | the character and items they carry |
-| `onHeal` | `ch, argument` | the healer mob, when a client lists services (argument is empty) or after a healing service (argument is the service name) |
+| `onHeal` | `ch, argument` | the healer mob, when a client lists services (argument is empty) or when it starts praying for any service that casts a spell, bless and mana included, before the spell lands (argument is the service name) |
 
 `trigger("Get")`, `trigger("Give")` and `trigger("Drop")` on an item run the engine chain instead of just the field lookup. `Give` runs all of it: area quests, behaviors, instance and prototype handlers, affects. `Get` has no Fenia behaviors. `Drop` has no area quests and no affects. A call such as `obj.trigger("Empty", obj, ...)` with a leading `obj` shifts every argument by one on the instance handler. Only `Get`, `Give` and `Drop` expect the item as first argument.
 

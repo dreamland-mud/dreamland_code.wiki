@@ -115,7 +115,7 @@ Descriptions of rooms and objects are normally wrapped by the game when shown. D
 
 ## Typing text inline
 
-Fields also accept the new text on the command line: `name Rusty sword`. Be careful when the first word could be a subcommand. See the trap in [OLC](OLC#typing-commands): the first word is matched against `copy`, `paste`, `web` and `help` in three languages. `copy`, `paste` and `help` match by prefix, `web` only in full. A text that starts with `c`, `p`, `h`, `?`, `с`, `к` or `п` as a separate word is taken as a subcommand and can blank the field. Start such a text with `{x`.
+Fields also accept the new text on the command line: `name Rusty sword`. Be careful when the first word could be a subcommand. See the trap in [OLC](OLC#typing-commands): the first word is matched against `copy`, `paste`, `web` and `help` in three languages. `copy`, `paste` and `help` match by prefix, `web` only in full. A text that starts with `c`, `p`, `h`, `?`, `с`, `к`, `п`, `в` or `д` as a separate word is taken as a subcommand and can blank the field. Start such a text with `{x`.
 
 ## Web editor
 

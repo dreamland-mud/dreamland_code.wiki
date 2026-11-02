@@ -53,16 +53,16 @@ A task that re-queues itself with `putTaskInSecond(n)` runs after `n` seconds (`
 | Every pulse | Remove dead NPCs | |
 | | `char_update_lostlink` | quits link-dead players after the `lostlink` config timeout, and removes newbies that lost their connection |
 | | `aggr_update` | mob aggression. Also counts down `wait` and `daze` for NPCs and link-dead players |
+| 4 pulses (1 s) | hit point, mana and move regeneration | `CharacterParamsUpdateTask`, a per-character round task that re-queues itself every second |
 | 12 pulses (3 s) | `violence_update` | one round of blows for every fighter, then `onFight` on characters and worn items |
 | 16 pulses (4 s) | `mobile_update` | `onSpec` on every character, mob behavior `spec` and the legacy spec function |
 | 16 pulses (4 s) | `player_update` | PK, ghost and death timers of connected players, light sources |
 | 16 pulses (4 s) | `diving_update` | `onSpec` and `onDiveUpdate` on rooms, and room affect `onSpec` |
 | 16 pulses (4 s) | `water_float_update` | `onSpec` on **every object**, then floating and sinking in water rooms |
-| 28 pulses (7 s) | `track_update` | one step for each mob that is following a trail |
 | 20 pulses (5 s) | `room_saving` | writes the items and saved mobs of rooms marked dirty |
+| 28 pulses (7 s) | `track_update` | one step for each mob that is following a trail |
 | 49 pulses (about 12 s) | `room_affect_update` | `onUpdate` of room affects (the plague spreading and similar) |
 | 240 pulses (1 tick) | tick sweeps | see the next section |
-| 4 pulses (1 s) | hit point, mana and move regeneration | `CharacterParamsUpdateTask`, a per-character round task that re-queues itself every second |
 | 440 pulses (110 s) | `area_update` | area `onUpdate`, reset bookkeeping, see [Area resets](#area-resets) |
 | 2400 pulses (10 min) | perf dump | per-block timing counters to the log |
 | 3600 s (real) | hourly task | `hourly()` of object and mob behaviors |

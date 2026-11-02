@@ -10,7 +10,7 @@
 | Buildplot | Open the web client with `#build` at the end of the address: `https://dreamland.rocks/play/#build`. The client then connects to the buildplot socket instead of the main one. | A separate world with its own characters. Ask the maintainers for a character and a vnum range. |
 | Local server | Build the server and install `dreamland_world` as described in [Local-Setup](Local-Setup). | You are the admin, so no rights to arrange. The world repository ships a small set of demo areas in `areas.local`. |
 
-Builders reach the buildplot only through the web client builder mode above. There is no separate telnet port for it.
+Builders reach the buildplot through the web client builder mode above or by telnet to `dreamland.rocks` port 7000.
 
 The buildplot is not the main world. What you build there stays there until a maintainer brings the area into the main world.
 

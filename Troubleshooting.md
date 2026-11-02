@@ -39,7 +39,7 @@ A vnum that no longer exists is logged, then skipped. The server keeps booting, 
 | Log message | What happens | Cleanup |
 |---|---|---|
 | `load_OBJECT: invalid vnum N for player profile X` | The boot scan of player files skips that item for the limited-item count. The message names the player X. At login the item becomes a stub object | Edit `var/db/oldstyle/player/X.player`. An item starts with a `#O` line, has a `Vnum N` line and ends with an `End` line. Cut the whole block, and the items nested in a container (they carry a higher `Nest` number). Keep a backup |
-| `get_obj_index: vnum N not found on world startup` (also `get_mob_index`, `get_room_index`) | The lookup returns nothing and the caller skips the record | Find what refers to the vnum, see below |
+| `get_obj_index: vnum N not found on world startup` (also `get_mob_index`, `get_room_index`) | The lookup returns nothing and the caller skips the record | Grep the area files and `var/db/saved` for the vnum and remove or fix the reference |
 | `Load_resets: 'O': bad obj: N` (and similar `bad room`, `bad obj` lines for `M`, `P`, `G`, `E`) | That zone reset is dropped | Fix the reset in the zone file |
 | `Fread_obj: bad vnum N in room R.` | A saved item is replaced by a stub object | Not needed, the stub is harmless |
 | `load_room_mobiles: NULL room N!` | The saved-mobile file for a room that no longer exists is skipped | Delete the file |
@@ -48,7 +48,7 @@ The "not found" line is not written when the server option `buildplot` is on, wh
 
 Where the saved files live:
 
-- Saved items: `var/db/saved/objects/<0-15>/<room vnum>`. A file for a missing room is skipped without a message. The folder number is the room vnum modulo 16.
+- Saved items: `var/db/saved/objects/<0-15>/<room vnum>`. A file for a missing room is skipped, and the boot logs `get_room_index: vnum N not found on world startup` unless `buildplot` is on. The folder number is the room vnum modulo 16.
 - Saved mobiles: `var/db/saved/mobiles/<0-15>/<room vnum>`.
 
 ### Broken XML

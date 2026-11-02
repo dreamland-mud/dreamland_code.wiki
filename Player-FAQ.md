@@ -85,7 +85,7 @@ Kill things for experience, do quests, and improve skills. Your skill percentage
 
 ### What should I wear and carry?
 
-Use the item searcher on the site: it filters armor and weapons by level and slot and tells you which creature and which zone drops each item. `help identify` and the `identify` services tell you what an item does. Some classes (warriors, thieves, ninja, paladins) can use weapons a few levels above their own. The `practice` list shows which weapon types you are good at.
+Use the item searcher on the site: it filters armor and weapons by level and slot and tells you which creature and which zone drops each item. `help identify` and the `identify` services tell you what an item does. Many classes can use weapons a few levels above their own: warriors, thieves, ninja, samurai and rangers by 3, paladins and anti-paladins by 2, vampires by 1. Casters get the same slack for scrolls, wands and staves. The `practice` list shows which weapon types you are good at.
 
 ### What are potions, scrolls, pills and wands for?
 
@@ -121,15 +121,15 @@ They are world events that start by themselves or are started by an immortal. Ta
 
 ### Why do my health, mana and moves not come back?
 
-You are hungry or thirsty. While either is active, hit points, mana and movement do not regenerate at all. `score` shows it, then eat and drink. Poison and plague do not stop regeneration but slow it down a lot, `affects` shows them. `help hit points`, `help moves`.
+You are hungry or thirsty. While either is active, hit points and mana do not regenerate at all and movement crawls back very slowly. Vampire bloodlust blocks regeneration the same way. `score` shows it, then eat and drink. Poison and plague do not stop regeneration but slow it down a lot, `affects` shows them. `help hit points`, `help moves`.
 
 ### How do I cure blindness, poison, plague or a curse?
 
-Check `affects` first, blindness from a thrown handful of dirt wears off by itself in under a minute. Otherwise use a spell if your class has it (`cast 'cure poison'`), drink a curing potion (you can drink it blind), or pay a healer. Healers stand in the big cities and in clans. `service` near one lists what it sells, then `service _name_`, for example `service poison`. Newcomers get some of the services free. `help healers`, `help service`. The old `heal` command is gone, it points you to `service`.
+Check `affects` first, blindness from a thrown handful of dirt wears off by itself in under a minute. Otherwise use a spell if your class has it (`cast 'cure poison'`), drink a curing potion before you go blind (a blind character cannot find it in the pack), or pay a healer. Healers stand in the big cities and in clans. `service` near one lists what it sells, then `service _name_`, for example `service poison`. Newcomers get some of the services free. `help healers`, `help service`. The old `heal` command no longer heals, it points you to `service`.
 
 ### A door is closed, what now?
 
-`open _door_` or `open _direction_`. If it is locked you need the key (carried or on a key ring, `help keyring`), or you can try other ways: `bash _direction_` if your class has the skill (it can hurt you), the `pass door` spell, or a thief picks the lock. Some doors resist the spell. `help open`, `help bash door`, `help pass door`.
+`open _door_` or `open _direction_`. If it is locked `unlock _door_` with the key (carried or on a key ring, `help keyring`), or try other ways: `bashdoor _direction_` if your class has the skill (it can hurt you), the `pass door` spell, or a thief picks the lock. Some doors resist the spell. `help open`, `help bash door`, `help pass door`.
 
 ### How do I fly?
 
@@ -145,7 +145,7 @@ A bag is a container. `look in _bag_` shows what is in it, `take _item_ _bag_` p
 
 ### Where do I get food and water?
 
-Shops sell food. Many places have fountains, and a river or lake works as a source too. `drink _fountain_` quenches thirst, `fill _flask_ _fountain_` fills a container you carry. Some drinks (honey, milk, beer) feed you too. A fountain can run dry and refills slowly. `help liquids`.
+Shops sell food. Many places have fountains, and a river or lake works as a source too. `drink _fountain_` quenches thirst, `fill _flask_ _fountain_` fills a container you carry. Some drinks (mead, milk, beer) feed you too. A fountain can run dry and refills slowly. `help liquids`.
 
 ### Where is my guild?
 

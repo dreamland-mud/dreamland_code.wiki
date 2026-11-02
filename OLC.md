@@ -47,7 +47,7 @@ An area is marked as changed after every successful edit command. Changed areas 
 | `desc ?` | Prints this list. |
 | `desc some words` | Sets the text to the words you typed. |
 
-Trap: the first word of an inline text is checked against `copy`, `paste`, `web` and `help` in three languages. `copy`, `paste` and `help` match by prefix, so `c`, `p`, `h`, `?`, the Russian `с`, `к`, `п`, `д` and so on count. `web` (Russian `веб`) must be typed in full. A text that starts with one of them is run as that subcommand and the field can end up empty (`paste` with an empty buffer wipes it). Put `{x` in front of such a text: `rudesc {xВ центре площади...`.
+Trap: the first word of an inline text is checked against `copy`, `paste`, `web` and `help` in three languages. `copy`, `paste` and `help` match by prefix, so `c`, `p`, `h`, `?`, the Cyrillic `с`, `к`, `п`, `в` (`вставить`, `вставити`) and `д` (Ukrainian `довідка`, `допомога`) and so on count. `web` (Russian `веб`) must be typed in full. A text that starts with one of them is run as that subcommand and the field can end up empty (`paste` with an empty buffer wipes it). Put `{x` in front of such a text: `rudesc {xВ центре площади...`.
 
 ## Entry commands
 

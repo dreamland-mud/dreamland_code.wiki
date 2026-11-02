@@ -114,7 +114,7 @@ Every element may also carry `flags`, `rand` and `bestTier`. See [Area-Format](A
 
 ## Pitfalls
 
-- Known limitation: a `<put>` with several vnums is read correctly at boot, but any save (`asave` or the 60 second autosave) of that area writes only the first vnum. The random choice is lost. Edit such lines in the file by hand and do not touch the area in OLC until this is fixed in the engine.
+- A `<put>` with several vnums keeps its whole list through `asave` and autosave. The `resets` listing and the item search still show only the smallest vnum of the list.
 - A mob that is saved with its room is restored at boot from the saved copy. A new `give` or `equip` line will not reach it, and deleting its `mob` line will not remove it: [OLC-Mobiles](OLC-Mobiles#mobs-that-persist).
 - `give` lines of a mob that is not in the list above them do nothing and print "No Previous Mobile" in the list.
 - `resets <index> obj ... inside` fails if the container prototype is not of type `container`.
