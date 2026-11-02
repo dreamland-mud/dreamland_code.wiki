@@ -81,7 +81,7 @@ You need Fenia security 110 for `eval` and `cs`. The two default administrator c
 
 ## History
 
-Fenia started in 2004 as a mob-program language for another MUD and was later rewritten and attached to DreamLand. The story is on [History](History).
+Fenia started as a mob-program language for another Kyiv MUD, Forgotten Dungeon. It was rewritten and attached to DreamLand, and the current C++ implementation dates from 2004. The story is on [History](History).
 
 ## See also
 
