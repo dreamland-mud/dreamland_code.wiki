@@ -1,2 +1,1 @@
-
-[Сайт DreamLand](https://dreamland.rocks) | [Клиент для игры](https://dreamland.rocks/play) | [[Участие в проекте|Contribute]] | [Контакты](https://dreamland.rocks/index.html#contact)
+[Play](https://dreamland.rocks/play) · [Help and maps](https://dreamland.rocks) · [Trello](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again) · [Russian archive of this wiki](https://github.com/dreamland-mud/dreamland_code/tree/master/docs/archive/wiki-ru)

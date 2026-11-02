@@ -1,324 +1,188 @@
-# Поваренная книга, или справочник по OLC
-(оригинал этой книги находится в мире в библиотеке на Улице Вязов)
+> **TL;DR:** OLC is the in-game editor plugin. Each editor is a state that adds its own commands on top of the normal ones and has a `done` command. There are 23 entry commands. The area editor, `alist`, `asave`, `olchelp`, `security` and `olcvnum` are described here, every other editor has its own page.
+> **Use when:** you need the editor model, an entry command, the list of flag tables (`olchelp`), the area editor commands, how to save, or how builder rights work.
+> **Source of truth:** `plug-ins/olc/olcstate.h` and `olcstate.cpp` (editor model), `plug-ins/olc/olc.cpp` (`edit`, `alist`, `abc`), `aedit.cpp`, `olc_save.cpp`, `olc_act.cpp` (`olchelp`), `security.cpp`. The list of entry commands is every `CMD(` line under `plug-ins/olc`.
+> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467
 
-## Введение
+## How an editor works
 
-OLC -- это плагин, реализующий набор команд, предназначенных для редактирования арий. В различных состояниях набор команд отличается: например, состояние редактирования комнаты, редактирование моба или предмета. Обычно командный интерпретатор находится в начальном состоянии. В этом состоянии доступны все стандартные команды.
+Typing an entry command such as `redit`, `medit` or `aedit` opens an editor. The prompt changes (`Editing room>`, `Editing mob>`, `Area>`, `Quest>`, `Help>`, `Extra exit>`, `File>`, `SkillGroup>` and so on). While it is open:
 
-При переходе из одного состояния в другое, предыдущее запоминается. В каждом из состояний предусмотрена возможность вернуться к предыдущему.
-К примеру, не завершив редактирования комнаты, можно начать редактировать объект. После завершения завершения редактирования объекта, продолжится редактирование комнаты.
+- Editor commands are tried before normal commands. If the word you typed matches no editor command, it runs as a normal command.
+- An empty line runs `show`. A leading `?` runs `olchelp`: `? sector_table` shows a flag table.
+- `commands` lists the editor's own commands with a short description.
+- `done` leaves the editor and keeps the edit. `cancel` leaves it and drops the edit (not every editor has it, see below).
+- Editors stack. If you open `oedit` in the middle of `redit`, the object editor is on top, and after its `done` you are back in `redit`.
 
-## alist: список зон
-Посмотреть полный список зон и их диапазоны внумов.
+### What each editor edits
 
-## aedit: редактор зон
-Синтаксис:
-* edit area — редактировать текущую зону
-* edit area <номер> — редактировать зону с номером <номер>. Номер существующий эрии можно узнать с помощью команд alist. (см. alist)
-* edit area create — создает новую эрию со следующим свободным номером и переводит редактор в состояние редактирования новосозданной эрии.
+| Editor | Works on | The edit is live | Written to disk |
+|---|---|---|---|
+| `aedit` | a copy of the area header | at `done` | by `asave` or the autosave |
+| `redit` | the room prototype itself | at once, and the builder is moved into the room | by `asave` or the autosave |
+| `eexit` (inside `redit`) | a copy of one extra exit | at `done` | with the room |
+| `medit` | a copy of the mob prototype | at `done` | by `asave` or the autosave |
+| `oedit` | a copy of the object prototype | at `done` | by `asave` or the autosave |
+| `qedit` | the quest itself | at once, `done` only marks the area changed | by `asave` or the autosave |
+| `hedit` | a copy of the help article | at `done` | at `done` |
+| `skedit`, `gredit`, `cmdedit`, `socedit`, `raceedit`, `reledit`, `bedit` | the live definition | at once | at `done`, if anything changed |
+| `fedit` | a copy of the config text | at `done` | at `done` |
 
-Следующие команды доступны только из состояния редактирования эрии:
-* age <число> — установить возраст эрии.
-* builder <чар1 чар2 ...> — установить список редакторов. (*)
-* create — синоним edit area create.
-* filename <строка> — установить имя файла эрии.
-* name <строка> — установить имя эрии.
-* reset — обновить эрию (repop).
-* security <число> — установить необходимый уровень приврлегий. (*)
-* show — показать текущую ин-ю о редактируемой эрии.
-* vnum <число> <число> — установить диапазон vnum'ов.
-* lvnum <число> — установить нижнюю границу диапазона vnum'ов.
-* uvnum <число> — установить верхнюю границу диапазона vnum'ов.
-* levels <число> <число> — установить рекомендуемый диапазон левелов.
-* credits <строка> — установить строку описания.
-* resetmsg <строка> — установить reset message.
-* flag <флаги> — установить флаги (см. olchelp)
-(*): не поддерживается из-за совместимости со старым форматом эрий.
+An area is marked as changed after every successful edit command. Changed areas are written once a minute, so an edit that you did not finish with `done` never reaches the file. In `redit` the builder stands in the edited room. `done` (or any exit from the editor) moves the builder back to the room where the session began.
 
-## asave: сохранение зон
-Команда для сохранения эрий на диск.
-* asave <внум> — сохранить одну эрию с номером <внум>. номер можно узнать из alist
-* asave list — сохранить только список эрий
-* asave area — сохранить эрию в которой находится чар
-* asave changed — сохранить измененные эрии
-* asave world — сохранить все эрии
+### Typing commands
 
-## redit: редактор комнат
-* edit room — переводит редактор в состояние редактирования комнаты в которой находится чар.
-* edit room <внум> — переводит редактор в состояние редактирования комнаты с номером <vnum>.
-* edit room create <внум> — создает новую комнату с номером <vnum> и переводит редактор в состояние редактирования новосозданной комнаты.
-* edit room create next	— создает новую комнату со следующим свободным внумом
-* edit room reset — обновляет редактируемую комнату.
-* edit room show <внум>	— показывает информацию о комнате <vnum>
+- A command is found by prefix: the word you typed must be the beginning of the command name. The first match wins, and the order is not alphabetical. The command written **last** in the source file is tried first. For example `ac` and `act` both exist in `medit`, and `ac` reaches `ac` because it is defined after `act`. In `redit` the direction commands are defined last on purpose, so a short `d` is `down`. Type full names in anything you want to keep reliable.
+- Most commands also have a Russian name (the word shown in the `commands` list is the English one). The Russian name is matched by prefix too.
+- Names, descriptions and other text exist per language. The English command has no prefix, the Ukrainian one starts with `ua` and the Russian one with `ru`: `name`, `uaname`, `runame`.
+- **Flag commands toggle.** `flags indoors dark` flips both bits. Typing a flag that is already set removes it. The editor prints the new value.
+- **Value commands set.** `sector forest`, `sex male`, `level 30`. A call with no argument prints the usage and the table to look in.
+- **Text commands** (`desc`, `name`, `long`, `short` and so on) share one set of subcommands:
 
-Следующие команды доступны только из состояния редактирования комнаты:
-* create <внум> — синоним edit room create <внум>
-* create next — синоним edit room create next
-* desc — устанавливает описание, переводит редактор в состояние редактирования строки (см. string)
-* ed — см. https://github.com/dreamland-mud/dreamland_code/wiki/OLC:-ED-editor-(obsolete)
-* format — форматировать описание
-* name <строка> — установить имя комнаты
-* show или '' (пустая строка) — показать инф-ю о редактируемой комнате
-* heal <число> — скорость восстановления hp. 100 - нормальная скорость
-* mana <число> — скорость восстановления mana. 100 - нормальная скорость
-* north, south, ... — см. exits
-* owner <строка> — установить владельца
-* clan <строка> — установить клан
-* pstore <внум> — установить vnum хранилища животных (если не следующий)
-* eexit ... — см. eexits
-* olist <all/тип/имя> — список объектов в этой эрии ( all - всех, тип - с заданым типом (см. olchelp), имя - с заданым именем)
-* rlist — список комнат в этой эрии
-* room_flags — см. olchelp
-* sector_type — см. olchelp
-* mreset <внум> <макс> <мир> — добавить ресет моба в редактируемой комнате. <внум> - номер моба, <макс> - максимум мобов в комнате, <мир> - максимум мобов в мире. (*)
-* oreset <внум> — добавить ресет объекта в редактируемой комнате. <vnum> - номер объекта. объект будет ресетиться на полу. (*)
-* oreset <внум> <строка> - добавить ресет объекта в редактируемой комнате. <vnum> - номер объекта. <строка> - имя объекта, в котором должен ресетиться добавляемы. (*)
-* oreset <внум> <строка> <wear-loc> — добавить ресет объекта в редактируемой комнате. объект с номером <vnum> будет надет на моба с именем <строка> на wear location <wear-loc>. (*) (см. olchelp)
+| You type | Result |
+|---|---|
+| `desc` | Opens the line editor, see [OLC-Line-Editor](OLC-Line-Editor). |
+| `desc web` | Opens the web editor (web client only). |
+| `desc copy` | Copies the current text into the edit buffer. |
+| `desc paste` | Replaces the text with the edit buffer. |
+| `desc ?` | Prints this list. |
+| `desc some words` | Sets the text to the words you typed. |
 
-## north: редактирование выходов
-Команды east, north, south, west, up, down предназначены для редактирования стандартных выходов из комнаты. Доступны только из состояния редактирования комнаты. Исключение составляет первый вариант команды, который дублируется в стандартном наборе команд.
-* north — переместить чара в направлении. Эта команда не изменяет состояние редактора. Вместо этого редактирование переходит к комнате в которую попал чар.
-* north <exit_flags> — изменить флаги выхода (см. olchelp)
-* north ? — синоним olchelp exit
-* north delete — удалить двусторонний проход. если проход односторонний, или выход с другой стороны ведет в другую комнату, удаляется только односотронний проход.
-* north link <vnum> — создать двусторонний проход с существующей комнатой <vnum>.
-* north dig <vnum> — создать двусторонний проход в новую комнату. созданая комната будет иметь номер <vnum>.
-* north dig next — создать двусторонний проход в новую комнату. созданая комната будет иметь следующий свободный номер.
-* north room <vnum> — создать односторонний проход в существующую комнату <vnum>.
-* north key <vnum> — установить ключ (для двери)
-* north name <строка> — установить имя выхода (для open door, lock door)
-* north descr — установить описание выхода (для look north). переводит редактор в состояние редактирования строки. (см. string)
+Trap: the first word of an inline text is checked against `copy`, `paste`, `web` and `help` **by prefix, in three languages**. The word `c`, `p`, `w`, `h`, `?`, the Russian `в`, `с`, `к`, `п`, `д` and so on count. A text that starts with one of them is run as that subcommand and the field can end up empty (`paste` with an empty buffer wipes it). Put `{x` in front of such a text: `rudesc {xВ центре площади...`.
 
-### eexit: редактор экстра-выходов
-Команда для редактирования экстра-выходов. Доступна исключительно из состояния редактирования комнаты.
-eexit delete <слово> — удаляет экстравыход с ключевым <словом>.
-eexit set <слово> — добавляет экстравыход с ключевыми <словами>. Эта команда переводит редактор в состояние редактирования экстравыхода.
-eexit <слово> — редактирует экстравыход <слово>. Эта команда переводит редактор в состояние редактирования экстравыхода.
+## Entry commands
 
-Если название экстравыхода (<слово>) должно состоять из нескольких слов, его необходимо брать в кавычки. В состоянии редактирования экстравыходов доступны следующие команды:
-show / '' (пустая строка) — показать текущую инф-ю о редактируемом экстравыходе.
-desc — редактировать описание. (для look keyword). переводит редактор в состояние редактирования строки. (см. string)
-rdesc — редактировать описание комнаты. (добавляется к описанию комнаты при look, если чар может видеть этот экстравыход). переводит редактор в состояние редактирования строки. (см. string)
-name <строка> — изменить ключевое слово.
-key <vnum> — установить ключ.
-target <vnum> — установить комнату назначения.
-from <число1> <число2> <строка> — сообщение тем, кто остался в комнате, из которой ушел чар. (*)
-to <число1> <число2> <строка> — сообщение тем, кто находился в комнате, в которую пришел чар. (*)
-<eexit_flags> — см. olchelp
-<size> — установить максимальный размер чара, способного пройти в этот экстравыход. (см. olchelp)
-(*): Сообщение для from формируется таким образом: ru rt short.
-Сообщение для to формируется таким образом: rp rt short. здесь:
-* ru — задается <числом1> из команды from,
-* rp - <числом1> из команды to,
-* rt - <числом2> одинакого для from и to,
-* short - <строка> одинакого для from и to.
+| Command | Opens | Page |
+|---|---|---|
+| `alist` | list of areas | here |
+| `aedit` | area header editor | here |
+| `asave` | saves areas | here |
+| `edit` | shortcut: `edit area`, `edit room`, `edit object`, `edit mobile` run `aedit`, `redit`, `oedit`, `medit` | here |
+| `redit` | room editor | [OLC-Rooms](OLC-Rooms) |
+| `medit` | mob editor | [OLC-Mobiles](OLC-Mobiles) |
+| `oedit` | object editor | [OLC-Objects](OLC-Objects) |
+| `resets` | resets of the current room | [OLC-Resets](OLC-Resets) |
+| `qedit` | area quest editor | [Area-Quests](Area-Quests) |
+| `hedit` | help article editor | [OLC-Other-Editors](OLC-Other-Editors) |
+| `skedit`, `gredit` | skill editor, skill group editor | [OLC-Other-Editors](OLC-Other-Editors) |
+| `cmdedit`, `socedit` | command editor, social editor | [OLC-Other-Editors](OLC-Other-Editors) |
+| `raceedit`, `reledit` | race editor, religion editor | [OLC-Other-Editors](OLC-Other-Editors) |
+| `bedit` | behavior definition editor | [OLC-Other-Editors](OLC-Other-Editors) |
+| `fedit` | config file editor | [OLC-Other-Editors](OLC-Other-Editors) |
+| `olcdump` | prints the stored XML of a room, object or mob | [OLC-Other-Editors](OLC-Other-Editors) |
+| `abc` | diagnostics (level 106) | [OLC-Other-Editors](OLC-Other-Editors) |
+| `olchelp` | flag and value tables | here |
+| `security`, `olcvnum` | builder rights | here |
 
-<table cellspacing="0" id="table3" cellpadding="0" class="twikiTable" rules="rows" border="1">
-	<tbody>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" colspan="2" valign="top" class="twikiTableCol0 twikiFirstCol"> &lt;ru&gt; </td>
-			<td bgcolor="#ffffff" align="center" colspan="2" valign="top" class="twikiTableCol2"> &lt;rp&gt; </td>
-			<td bgcolor="#ffffff" align="center" colspan="2" valign="top" class="twikiTableCol4"> &lt;rt&gt; </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> 0 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1"> ушел </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol2"> 0 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol3"> пришел </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol4"> 0 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol5 twikiLastCol"> в </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> 1 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1"> взобрался </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol2"> 1 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol3"> забрался </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol4"> 1 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol5 twikiLastCol"> на </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> 2 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1"> запрыгнул </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol2"> 2 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol3"> запрыгнул </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol4"> 2 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol5 twikiLastCol"> сквозь </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> 3 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1"> бросился </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol2"> 3 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol3"> упал </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol4"> 3 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol5 twikiLastCol"> между </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> 4 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1"> нырнул </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol2"> 4 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol3"> донырнул </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol4"> 4 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol5 twikiLastCol"> над </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> 5 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1"> уплыл </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol2"> 5 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol3"> приплыл </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol4"> 5 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol5 twikiLastCol"> через </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> 6 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1"> всплыл </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol2"> 6 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol3"> всплыл </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol4"> 6 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol5 twikiLastCol"> под </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> 7 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1"> протиснулся </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol2"> 7 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol3"> протиснулся </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol4"> 7 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol5 twikiLastCol"> с </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> 8 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1"> улетел </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol2"> 8 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol3"> прилетел </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol4"> 8 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol5 twikiLastCol"> из </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol"> 9 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1"> спрыгнул </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol2"> 9 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol3"> спрыгнул </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol4"> 9 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol5 twikiLastCol"> со </td>
-		</tr>
-		<tr class="twikiTableEven twikiTableRowdataBgSorted1 twikiTableRowdataBg1">
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol0 twikiFirstCol"> 10 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol1"> слез </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol2"> 10 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol3"> слез </td>
-			<td bgcolor="#edf4f9" align="right" valign="top" class="twikiTableCol4"> 10 </td>
-			<td bgcolor="#edf4f9" valign="top" class="twikiTableCol5 twikiLastCol"> из под </td>
-		</tr>
-		<tr class="twikiTableOdd twikiTableRowdataBgSorted0 twikiTableRowdataBg0">
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol0 twikiFirstCol twikiLast"> 11 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol1 twikiLast"> спустился </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol2 twikiLast"> 11 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol3 twikiLast"> спустился </td>
-			<td bgcolor="#ffffff" align="right" valign="top" class="twikiTableCol4 twikiLast"> 11 </td>
-			<td bgcolor="#ffffff" valign="top" class="twikiTableCol5 twikiLastCol twikiLast"> по </td>
-		</tr>
-	</tbody></table>
+All of them need immortal level 103, except `abc` (106). `edit help` is wired to a command that does not exist (`hmedit`), so use `hedit` directly.
 
-## medit: редактор мобов
-Команда для редактирования мобов.
-* edit mobile <vnum> — редактировать моба с номером <vnum>. Переводит редактор в состояние редактирования мобов.
-* edit mobile create <vnum> — создать нового моба с номером <vnum>. Переводит редактор в состояние редактирования мобов.
-* edit mobile show <vnum> — показать информацию о мобе с номером <vnum>.
-* edit mobile load <vnum> — загрузить монстра с номером <vnum>. Монстр появится рядом с вами.
+The line editor `ed` is not an entry command. It opens from inside the text commands. `webedit` opens the browser editor and works only in the web client.
 
-В режиме редактирования моба доступны следующие команды:
-* alignment <число> — характер
-* create <vnum> — синоним edit mobile create <vnum>
-* desc дескр. — переводит в состояние редакторирования строки (см. string)
-* level <число> — левел
-* long <строка> — длинное описание (look в комнате)
-* name <строка> — имя (на что отзывается, kill <строка>)
-* shop hours <число> <число> — время открытия/закрытия
-* shop profit <число> <число> — процент с продажи/покупки
-* shop type <число> <строка> — что покупаем (<число> от 0 до 4, <строка> - item type)
-* shop delete <число> — удалить что было объявлено в type. (<число> от 0 до 4)
-* short <строка> — короткое описание. (<строка> ушел на север.)
-* show / '' (пустая строка) — показать текущую инф-ю о мобе.
-* spec <строка> — установить спец. процедуру. (см. olchelp)
-* sex <пол> — пол (см. olchelp)
-* act <флаг> — экт (см. olchelp)
-* affect <флаг> — аффекты (см. olchelp)
-* detection <флаг> — детекты (см. olchelp)
-* armor [ac-pierce [ac-bash [ac-slash [ac-exotic]]]] — защита
-* form <флаг> — форма (см. olchelp)
-* part <флаг> — части тела (см. olchelp)
-* imm <флаг> — иммунности (см. olchelp)
-* res <флаг> — стойкости (см. olchelp)
-* vuln <флаг> — уязвимости (см. olchelp)
-* material <строка> — материал (см. olchelp)
-* off <флаг> — атакующие способности (см. olchelp)
-* size <число> — размер (см. olchelp)
-* hitdice <число>d<число>+<число> — hp
-* manadice <число>d<число>+<число> — mana
-* damdice <число>d<число>+<число> — damage
-* race <строка> — раса (см. olchelp)
-* position start <позиция> — стартовая позиция (см. olchelp)
-* position default <позиция> — нормальная позиция (см. olchelp)
-* wealth <число> — богатство
-* group <число> — группа
-* practicer <group> — может практиковать группу (см. olchelp)
-* hitroll <число> — хитролл
-* damtype <damtype> — тип атаки (см. olchelp)
-* list — список комнат где ресетится.
+## alist
 
-## oedit — редактор объектов
-Команда для редактирования объектов.
-* edit object <vnum> — редактировать объект с номером <vnum>. Переводит редактор в состояние редактирования объекта.
-* edit object create <vnum> — создать нового моба с номером <vnum>. Переводит редактор в состояние редактирования объекта.
-* edit object show <vnum> — показать информацию об объекте с номером <vnum>.
-* edit object load <vnum> — загрузить объект с номером <vnum>. Объект попадет к вам в руки, а если у него нет WEAR_TAKE, то в комнату.
+```text
+alist
+alist vnum
+alist name
+alist file
+alist flag <area flag name>
+```
 
-В режиме редактирования объекта доступны следующие команды:
-* show или '' (пустая строка) — показать информацию о редактируемом объекте.
-* create <vnum> — синоним edit object create <vnum>
-* addaffect <apply> <число> [<affwhere> <флаги>] — добавить аффект. см. olchelp
-* delaffect <число> — удалить аффект с индексом <число>
-* ed ... — см. extradescr
-* cost <число> — цена
-* long <строка> — длинное описание (look в комнате)
-* name <строка> — на что откликается (take <строка)
-* short <строка> — короткое описание (Ты вворужешься <строка>)
-* v0, v1, v2, v3, v4 — значения, зависящие от типа объекта (*)
-* weight <число> — вес
-* extra <флаг> — экстра-флаги объекта (см. olchelp)
-* wear <wear-loc> — куда одевается (см. olchelp)
-* type <тип> — тип объекта
-* material <строка> — из чего сделано
-* level <число> — уровень
-* limit <число> — лимит (-1 не лимитный шмот)
-* condition <число> — состояние. 100 - превосходное. 0 - ужасное
-* list — в каких комнатах ресетится
-(*): Для каждого типа объекта. Для того, чтоб узнать какие из v[0-4] что означают, можно установить необходимый тип и сделать show.
+Lists every area: number, name, vnum range, file name and the help article id of the area. System areas are grey. A red asterisk next to the help id means the area help article is empty. The area number is what `aedit` takes.
 
-## resets: выставление ресетов в комнате
-Команда редактирования списка ресетов комнаты. Порядок ресетов имеет значение: если один объект должен попасть в другой, или в инвентарь к мобу, то моб, или контейнер должен быть описан первым. Порядок определяется индексом <index>.
-* resets <index> obj <vnum> <wear-loc> — добавить объект <vnum> в список ресетов инвентаря последнего моба. <wear-loc> определяе куда должен быть одет объект.
-* resets <index> obj <vnum> inside <vnum2> [limit] [count] — добавить объект <vnum> в список ресетов внутри объекта <vnum2>. максимальное число объектов в мире - [limit]. в контейнере - [count].
-* resets <index> obj <vnum> room — добавить объект <vnum> в список ресетов комнаты (на полу).
-* resets <index> mob <vnum> [max_world] [max_room] — добавить моб <vnum> в список ресетов комнаты. число мобов в мире - [max_world]. в комнате - [max_room]
-* resets <index> delete — удалить ресет с индексом <index>.
+## aedit
 
-## olchelp: справка по таблицам флагов
-Посмотреть возможные значения флагов и перечислимых типов (размер, аффект, пол, спелы, и т.п.)
-* olchelp — без параметров показывает список названий таблиц и их описание.
-* olchelp <таблица> [...] — показывает возможные значения элементов таблицы. некоторые таблицы предполагают возможность ограничить вывод дополнительными ограничениями (olchelp spells defend).
+```text
+aedit
+aedit <area number>
+aedit create
+edit area ...
+```
 
-## ed: устаревший редактор длинных описаний
-Команда для редактирования дополнительных описаний комнат/объектов. Доступна исключительно из состояний редактирования комнат и объектов.
-* ed add <строка> — добавить описание с ключом <строка>. переводит редактор в состояние редактирования строки (см. string)
-* ed edit <строка> — изменить описание с ключом <строка>. переводит редактор в состояние редактирования строки (см. string)
-* ed delete <строка> — удаляет описание с ключом <строка>.
-* ed format <строка> — форматирует описание с ключом <строка>.
-Полная справка: https://github.com/dreamland-mud/dreamland_code/wiki/OLC:-ED-editor-(obsolete)
+`aedit` with no argument opens the area you stand in. `aedit create` needs security 10 or more and makes a new empty area at the next free number with the file name `area<number>.are`.
 
-## security
-Устанавливает уровень привелегии чара в <число>. Чару необходимо иметь уровень привелегий больше 100, чтоб иметь право устанавливать привелегии другим.
+You may open an area only if its vnum range overlaps one of your granted ranges, or your security is above 9.
 
-## olcvnum.
-* olcvnum <player> show
-* olcvnum <player> set <min_vnum> <max_vnum> <security level>
-* olcvnum <player> del <min_vnum> <max_vnum>
+| Command | Meaning |
+|---|---|
+| `show` | Shows all fields: names, authors, file, vnums, levels, flags, security, speedwalk, preposition, reset message, helps, quests. |
+| `name`, `uaname`, `runame` | Area name per language. Use the Flexer form for Ukrainian and Russian, see [Area-Format](Area-Format). |
+| `message`, `uamessage`, `rumessage` | Reset message, shown to players in the area when it resets. |
+| `speedwalk`, `uaspeedwalk`, `ruspeedwalk` | Speedwalk from the central square of Midgaard to the area. |
+| `preposition`, `uapreposition`, `rupreposition` | Preposition used before the area name ("in", "на"). |
+| `flags` | Area flags, toggled. `? area_flags` for the table. |
+| `file` | File name without extension (letters and digits only, security 10 or more). `.are` is added. |
+| `security` | Area security number, 0 to your own security. It is stored in the file, and no editor check reads it. |
+| `authors`, `translator` | Free text, or `none`. |
+| `vnums <low> <high>`, `lvnum`, `uvnum` | Vnum range (security 10 or more). The range may not overlap another area. |
+| `levels <low> <high>` | Recommended character levels. |
+| `behavior` | Opens the line editor for the legacy area behavior XML. `behavior clear` removes it. |
+| `quest` | `quest create [vnum]`, `quest delete <vnum>`, `quest <vnum>`. Opens `qedit`. See [Area-Quests](Area-Quests). |
+| `reset` | Resets the whole area now. |
+| `create` | Starts a new area. |
+| `dump` | Prints the editor's internal state (debug). |
+| `done`, `cancel` | Keep or drop the edit. |
+
+On `done`, an area that has no help article gets an empty one.
+
+## asave
+
+```text
+asave changed
+asave <area number>
+asave area
+asave list
+asave world
+```
+
+| Form | Saves |
+|---|---|
+| `changed` | Every changed area you may edit. |
+| `<area number>` | One area. You must be allowed to edit it. |
+| `area` | The area you stand in. |
+| `list` | Only the list of area files (`area.lst.xml`). |
+| `world` | Every area you may edit, changed or not. |
+
+A background task also saves every changed area once a minute and posts a line to the secure wiznet channel. After a save the changed mark is cleared. A failed write prints the error.
+
+## olchelp
+
+`olchelp` with no argument lists the tables. `olchelp <table>` prints the names in a table with a short description. In an editor the shortcut is `? <table>`. A table name can be shortened.
+
+| Group | Tables |
+|---|---|
+| Areas | `area_flags`, `areaquest_flags` |
+| Rooms | `room_flags`, `sector_table`, `exit_flags`, `reset_flags`, `rand_table` |
+| Objects | `item_table`, `wear_flags`, `extra_flags`, `weapon_class`, `weapon_flags`, `weapon_type2`, `container_flags`, `portal_flags`, `furniture_flags`, `drink_flags`, `recipe_flags`, `liquid`, `material` |
+| Mobs and characters | `races`, `classes`, `clans`, `religion` (alias `gods`), `religion_flags`, `align_table`, `ethos_table`, `stat_table`, `sex_table`, `position_table`, `size_table`, `ac_type`, `act_flags`, `affect_flags`, `detect_flags`, `imm_flags`, `res_flags`, `vuln_flags`, `off_flags`, `form_flags`, `part_flags`, `spec` |
+| Affects | `apply_flags`, `affwhere_flags`, `wearloc` |
+| Skills and commands | `spells` (takes a filter: `ignore`, `room`, `char`, `self`, `object`, `all`), `practicer`, `target_table`, `spell_types`, `spell_flags`, `order_flags`, `damage_table`, `damage_flags`, `command_flags`, `command_category_flags`, `argtype_table`, `behaviors` |
+
+## security and olcvnum
+
+```text
+security <player> <number>
+olcvnum <player> show
+olcvnum <player> set <min vnum> <max vnum> <security>
+olcvnum <player> del <min vnum> <max vnum>
+olcvnum <player> create
+```
+
+Both commands work only for a character whose own security is 100 or more.
+
+The rule that decides whether you may touch a vnum or an area:
+
+- security 0: nothing,
+- security 1 to 9: only vnums inside a range granted with `olcvnum`,
+- security above 9: everything.
+
+`olcvnum ... set` refuses a range that overlaps one the player already has. The `<security>` value stored in the range is not read by the editors. `olcvnum ... create` makes a sandbox area of 100 vnums called `<player name>.are`, with security 9, in a free range starting at vnum 100000 or above, and grants the player that range.
+
+## Pitfalls
+
+- Leaving an editor with the connection or the process instead of `done` loses the edit in `aedit`, `medit` and `oedit`.
+- The hint "do not forget asave changed" in several editors is outdated, the autosave runs every minute.
+- `edit help` does not work, use `hedit`.
+- Changing an object type with `oedit type` clears `v0` to `v4`.
+- Editor command lookup is prefix based and order dependent. If a short command does the wrong thing, type it in full.
+
+See also: [Building](Building), [OLC-Rooms](OLC-Rooms), [OLC-Mobiles](OLC-Mobiles), [OLC-Objects](OLC-Objects), [Area-Format](Area-Format).

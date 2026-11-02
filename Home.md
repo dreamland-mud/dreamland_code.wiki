@@ -1,29 +1,29 @@
-Привет! В этой вики собрана документация по [Миру Мечты](https://dreamland.rocks), в первую очередь предназначенная для кодеров, строителей зон и администраторов. Если у тебя есть вопросы по игре, проще всего их задать в нашем [Телеграме](https://t.me/dreamland_rocks), [Дискорде](https://discord.gg/RPaz6ut) или в общих каналах самого мира (команды `болтать` и `треп`). Также, ответы на подавляющее большинство вопросов можно найти в нашей мощной системе [Справки](https://dreamland.rocks/help/). Также см. раздел [Контакты](https://dreamland.rocks/index.html#contact) на главной странице сайта.
+DreamLand is a text MUD from the DikuMUD, ROM and Anatolia line, online since the late 1990s and rebuilt since 2018. It plays in English, Ukrainian and Russian, in one shared world, and it is fully playable with a screen reader. A C++ engine holds the core. Most of what players see (spells, skills, mob behavior, quests, item tricks) is written in Fenia, DreamLand's own scripting language.
 
-### Ресурсы
-* [Войти в мир](https://dreamland.rocks/play) — прямо из браузера, наш веб-клиент со множеством фишек
-* [[Основные игровые команды|Docs:-Commands]]
-* [[Часто задаваемые вопросы|DreamLand-FAQ]]
-* [Карты всех зон и пути до них](https://dreamland.rocks/maps.html)
-* [Поисковик по броне, оружию, магическим вещам и питомцам](https://dreamland.rocks/searcher.html)
+This wiki is for people who build the game. To play, open [dreamland.rocks/play](https://dreamland.rocks/play), use Mudlet, or telnet to `dreamland.rocks` port 9000. New players start with the [Player FAQ](Player-FAQ) and the in-game `help`.
 
-### Другие клиенты
-* [Кросс-платформенный клиент Mudlet](https://www.mudlet.org/) содержит поддержку для Мира Мечты и автоматически скачает [конфигурационные файлы](https://github.com/dreamland-mud/dreamland_mudlet) при запуске
-* [Консольный клиент TinTin](https://tintin.sourceforge.io/) 
-Во всех клиентах укажи имя хоста `dreamland.rocks` и порт `9000`.
+## Start by role
 
-***
+- **I want to build zones:** [Building](Building), then [OLC](OLC) and [Area-Format](Area-Format).
+- **I want to script in Fenia:** [Fenia](Fenia), then [Fenia-Language](Fenia-Language) and [Fenia-Gotchas](Fenia-Gotchas).
+- **I want to work on the C++ engine:** [Engine-Architecture](Engine-Architecture) and [Local-Setup](Local-Setup).
+- **I want to translate:** [L10n](L10n) and [L10n-Translating-Content](L10n-Translating-Content).
+- **I want to work on the web client or Mudlet:** [Clients](Clients).
+- **I want to run a server on my machine:** [Local-Setup](Local-Setup) and [Local-Testing](Local-Testing).
+- **I am an AI agent:** [Agent-Index](Agent-Index).
 
-# [[Как поучаствовать|Contribute]] и помочь проекту
-## [[Строительство зон|Building]], редактирование мобов и объектов
-* [Войти на стройплощадку](https://dreamland.rocks/play/build.html) — начать строить свою зону
-* [[Справочник по редактору зон OLC|OLC]] — все команды редактирования из мира
+Before your first pull request, read [Contribute](Contribute) and [Code-Style](Code-Style).
 
-## [[Скриптовый язык|Fenia]], уроки, руководства
-* [[Много примеров и образцов кода|Fenia:-Examples]]
-* [Феневое API](https://dreamland.rocks/feniaapi.html) — все поля и методы, доступные из скриптов
-* [[Триггеры всех событий|Fenia:-Triggers]]
+## Repositories
 
-## [[Разработка и администрирование|Coding]], документация игровых механик
-* [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
-* [[FAQ по локальному тестированию|Admin:-Local-testing-FAQ]]
+The engine, the world configuration, the public Fenia library, the web client, the Mudlet package and the site are public under [github.com/dreamland-mud](https://github.com/dreamland-mud). Game scripts and area files are private, mostly because they hold quest solutions. Details: [Repositories](Repositories).
+
+## Community
+
+- Discord, in English: https://discord.gg/fVtaeePyey (development news in `#dream-code`)
+- Telegram, in Ukrainian and Russian: https://t.me/dreamland_rocks
+- Task board: [Trello](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
+
+## License and history
+
+The code is GPLv3. The Russian version of this wiki, as it stood before the 2026 English rewrite, is archived in [`dreamland_code/docs/archive/wiki-ru`](https://github.com/dreamland-mud/dreamland_code/tree/master/docs/archive/wiki-ru) and under the tag `ru-archive-2026-11` of this wiki's repository. More in [History](History).

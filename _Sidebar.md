@@ -1,17 +1,81 @@
-[[/images/dl.png]]
+**Start here**
 
-#### [[Главная|Home]]
-#### [[Участие в проекте|Contribute]]
-#### [[Строительство|Building]]
-* [Стройплощадка](https://dreamland.rocks/play/build.html)
-* [[OLC|OLC]]
+- [Home](Home)
+- [Agent Index](Agent-Index)
+- [Repositories](Repositories)
+- [Glossary](Glossary)
+- [Wiki Conventions](Wiki-Conventions)
 
-#### [[Скриптовый язык|Fenia]]
-* [Феневое API](https://dreamland.rocks/feniaapi.html)
-* [[Много примеров и образцов кода|Fenia:-Examples]]
-* [[Триггеры всех событий|Fenia:-Triggers]]
-* [[Работа с умениями и навыками|Fenia:-Skills-and-spells]]
+**Get running**
 
-#### [[Разработка и администрирование|Coding]]
-* [[Как тестировать на локалке|Admin:-Local-testing-FAQ]]
-* [Trello с задачами](https://trello.com/b/r2gUQ6TY/make-dreamland-great-again)
+- [Local Setup](Local-Setup)
+- [Local Testing](Local-Testing)
+- [Troubleshooting](Troubleshooting)
+
+**Contribute**
+
+- [Contribute](Contribute)
+- [Contributing Workflow](Contributing-Workflow)
+- [Code Style](Code-Style)
+- [Accessibility](Accessibility)
+- [Writing Player Text](Writing-Player-Text)
+- [Game Design Principles](Game-Design-Principles)
+
+**Build areas**
+
+- [Building](Building)
+- [OLC](OLC)
+- [OLC Rooms](OLC-Rooms)
+- [OLC Mobiles](OLC-Mobiles)
+- [OLC Objects](OLC-Objects)
+- [OLC Resets](OLC-Resets)
+- [OLC Line Editor](OLC-Line-Editor)
+- [OLC Other Editors](OLC-Other-Editors)
+- [Area Format](Area-Format)
+- [Area Quests](Area-Quests)
+- [Mob Forms and Parts](Mob-Forms-and-Parts)
+
+**Fenia**
+
+- [Fenia](Fenia)
+- [Fenia Language](Fenia-Language)
+- [Fenia Triggers](Fenia-Triggers)
+- [Fenia Gotchas](Fenia-Gotchas)
+- [Fenia API](Fenia-API)
+- [Fenia Scripts](Fenia-Scripts)
+- [Fenia Behaviors](Fenia-Behaviors)
+- [Fenia Skills and Spells](Fenia-Skills-and-Spells)
+- [Fenia Cookbook](Fenia-Cookbook)
+- [Fenia Grammar](Fenia-Grammar)
+
+**Engine**
+
+- [Engine Architecture](Engine-Architecture)
+- [Engine Time and Pulses](Engine-Time-and-Pulses)
+- [Output Format](Output-Format)
+- [Mechanics Combat](Mechanics-Combat)
+- [Mechanics World](Mechanics-World)
+- [Data Configs](Data-Configs)
+- [Item Power](Item-Power)
+
+**Localization**
+
+- [L10n](L10n)
+- [Text Markup](Text-Markup)
+- [L10n Cpp](L10n-Cpp)
+- [L10n Fenia](L10n-Fenia)
+- [L10n Translating Content](L10n-Translating-Content)
+- [Help Articles](Help-Articles)
+
+**Clients**
+
+- [Clients](Clients)
+- [Client Web Development](Client-Web-Development)
+- [Client Web Protocol](Client-Web-Protocol)
+- [Client Mudlet and GMCP](Client-Mudlet-and-GMCP)
+
+**More**
+
+- [Player FAQ](Player-FAQ)
+- [History](History)
+- [World Canon](World-Canon)
