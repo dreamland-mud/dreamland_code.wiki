@@ -51,7 +51,7 @@ Tier also adds the affect `sanctuary` from `elite` up and the act `warrior` from
 | `boss` | 2 | Group-level fight. |
 | `legend` | 1 | The strongest, super boss. |
 
-`tier <name>` sets it, `tier default` clears it. A tier number from 1 to 10 is also accepted, but only the seven above have a row. The multipliers (hit points, damage, armor, experience, gold, drops) live in `fight/mob_tiers.json` and change with balance work, read the file for current values.
+`tier <name>` sets it, `tier default` clears it. A tier number from 1 to 10 is also accepted, but only the seven above are named. Tiers 4, 6 and 8 are interpolated between their neighbours and are valid, they are not the default. The multipliers (hit points, damage, armor, experience, gold, drops) live in `fight/mob_tiers.json` and change with balance work, read the file for current values.
 
 `tierstyle <style>` bends one tier. The styles in the file are `fortress` (more hit points, less damage), `brute` (fewer hit points, full damage) and `glass` (almost no hit points, for a boss that only special damage can hurt). `tierstyle none` clears it.
 

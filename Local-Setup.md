@@ -57,7 +57,7 @@ Run these from the runtime directory. See [Repositories](Repositories) for what 
 | `tablePath` | `share/DL` | Root of `dreamland_world` |
 | `areaDir`, `areaListFile` | `share/DL/areas.local`, `area.lst` | Zones to load. The loader adds `.xml`, so the list is `area.lst.xml` |
 | `feniaScriptDir` | `share/DL/fenia.local` | Base for `cs load` |
-| `feniaPublicScriptDir` | `share/DL/fenia/public` | Public Fenia clone |
+| `feniaPublicScriptDir` | `share/DL/fenia/public` | Declared, but nothing reads it |
 | `feniaDbDir` | `var/db/fenia` | Fenia database |
 | `apiPort` | `1235` | HTTP API for the site and the bots |
 | `options` | `pk save_objs save_mobs buildplot` | Server options, see below |
@@ -99,7 +99,7 @@ Ports are defined by files in `share/DL/ports/`, one file per port. After you ad
 | 9000 | telnet | Normal entry with character creation |
 | 9001 | telnet, backdoor | Login on one line, skips the creation dialog |
 | 1234 | WebSocket | The browser client |
-| 1236 | WebSocket | Same, entry is set to the old creation dialog (`newnanny` false) |
+| 1236 | WebSocket | Same as 1234 on a stock install (its file sets `newnanny` false, which is also the default) |
 | 9127 | telnet, backdoor | Local connections only (127.0.0.1) |
 | 1235 | HTTP | Game API, from `apiPort` |
 
@@ -158,7 +158,7 @@ Reload rules:
 - Never reload after a change to a core header while the old core is still running. The new plugins expect the new core layout and the reload fails or crashes. Restart instead. The same applies when a plugin starts calling a new function from a plugin that `most` skips.
 - After any reload, read the log for `Exception loading` or `undefined symbol`, and for a `load [<name>] so` line per plugin.
 
-`cs load <name>` reads a script from `feniaScriptDir`, and a name starting with `public/` is looked up in a `public` folder inside that directory. The stock template puts `feniaScriptDir` at `share/DL/fenia.local`, while the README clones the public repository to `share/DL/fenia/public`. To load public scripts by name, point `feniaScriptDir` at `share/DL/fenia` (unverified, derived from the code, not run). See [Fenia-Scripts](Fenia-Scripts).
+`cs load <name>` reads a script from `feniaScriptDir`, and a name starting with `public/` is looked up in a `public` folder inside that directory. The stock template puts `feniaScriptDir` at `share/DL/fenia.local`, while the README clones the public repository to `share/DL/fenia/public`. With the stock template `cs load public/utils/chance` therefore fails. To load public scripts by name, point `feniaScriptDir` at `share/DL/fenia` (unverified, derived from the code, not run). The seeded Fenia database holds only the system, Russian and nanny scripts, so the public helpers (`.tmp.chance` and others) are absent until you load them. See [Fenia-Scripts](Fenia-Scripts).
 
 ## Windows with WSL 2
 

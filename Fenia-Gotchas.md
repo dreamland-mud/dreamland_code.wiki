@@ -31,7 +31,7 @@ Language rules behind many entries are on [Fenia-Language](Fenia-Language). Styl
 |---|---|
 | `if (obj)` throws for `null` and for any object. Only numbers and strings convert to boolean. | `if (obj != null)`. |
 | `count + "x "` throws, because the number on the left tries to convert the string. `"2" + 2` is `"22"` and `2 + "2"` is `4`. | Start with a string: `"" + count + "x "`, or `.fmt("%dx %s", count, name)`. |
-| `ptc(x)` throws when `x` is `null` or a number. | Check `!= null`. Convert with `"" + x`. |
+| `ptc(x)` throws when `x` is `null` or an object. A number prints fine. | Check `!= null`. Convert with `"" + x`. |
 | Numbers are 32-bit integers. `/` truncates. A float literal does not exist, and `.config(...)` data has no floats. `0.5` reads as `0`. | Scale up: centi-units, permille. |
 | `ch.id` and `obj.id` are decimal **strings**. A literal of 14 digits is truncated to garbage by the lexer, and comparing a number to a string id throws. | Keep ids as strings: `"" + id`. Never filter by numeric id. |
 | Comparing a Cyrillic literal from a UTF-8 file with a runtime name stored in KOI8-R is never equal `(measured live 2026-09-10)`. | Match on a non-name property, or on keywords with `is_name`. |
@@ -47,8 +47,8 @@ Language rules behind many entries are on [Fenia-Language](Fenia-Language). Styl
 | Trap | Fix |
 |---|---|
 | A `function() { }` captures nothing. A local of the enclosing function reads as `null` or throws inside it. Inside a spell's `damageRoom` callback the throw skips every remaining victim on every cast. | Pass values as parameters, via `forEach(fn, arg1, arg2)` (the element is `this`), or through `state.x` in spell hooks. |
-| Assigning a name you did not declare writes a field on `this`. Inside a trigger `this` is the mob, item or room, so the field **persists in the database**. Reading such a name gives `null` (or throws when `this` is `null`), so a typo is silent inside triggers. | Declare every local with `var`. |
-| Arity is strict both ways. Too few arguments throws, too many throws. There are no defaults. A helper whose parameter list changes breaks every caller that still passes the old count. | Update all callers in the same change. Post the callers first. Pass an explicit sentinel for an optional parameter. |
+| Assigning a name you did not declare writes a field on `this`. Inside a trigger `this` is the mob, item or room, so the field **persists in the database**. Reading such a name gives `null` on a character, item, room or map (it throws when `this` is `null` or an engine object such as the spell context), so a typo is silent inside triggers. | Declare every local with `var`. |
+| Arity is strict both ways. Too few arguments throws, too many throws. There are no defaults. A helper whose parameter list changes breaks every caller that still passes the old count. | Post the helper and every caller together, or add the parameter under a new helper name and leave the old one alone. Pass an explicit sentinel for an optional parameter. |
 | `.scheduler.sleep(n)` takes **pulses**, a quarter of a second each. `sleep_online(ch, 12)` is 3 seconds. | Divide by 4 before judging a pause. |
 | `.scheduler.sleep` inside an `on` handler that C++ calls directly throws (`yielding allowed from fenia process only` or `yielding not allowed from native code`). Only `post` handlers and threads can sleep. | Move the pauses into a `post...` trigger or `.scheduler.Thread(fn, args).start()`. |
 | After a sleep or inside a thread the actor may be gone. | Check `.tmp.mob.valid(ch)` after each sleep. `.tmp.object.valid(obj)` for items. |

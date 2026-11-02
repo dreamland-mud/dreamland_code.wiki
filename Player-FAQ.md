@@ -7,11 +7,11 @@
 
 A multiplayer text world (a MUD) from the DikuMUD family, running since 1998 (see [History](History)). You read what happens and type what you do, or click the links in the web client. The game has:
 
-- 13 classes, 23 playable races, 22 gods and 22 cults, 10 clans, and 158 zones.
+- 13 classes, 23 playable races, 22 gods and 22 cults, 10 clans, and over 150 zones.
 - Levels 1 to 100. At 100 you can remort: start again with a new life and bonuses (`help remorts`). You cannot ruin a character, you can live many lives.
 - Quests, crafting, bosses, player versus player (optional, with limits), and a lot of reading.
 
-You can play in a browser at `https://dreamland.rocks/play` or in a MUD client on `dreamland.rocks` port 9000, see [Clients](Clients). About 30% of the players are blind (maintainer estimate), and the game is built to be played by ear, see [Accessibility](Accessibility).
+You can play in a browser at `https://dreamland.rocks/play` or in a MUD client on `dreamland.rocks` port 9000, see [Clients](Clients). Many of the players are blind, and the game is built to be played by ear, see [Accessibility](Accessibility).
 
 ## Where to ask
 
@@ -32,9 +32,9 @@ Commands accept any unambiguous prefix and are available in English, Ukrainian a
 | See what you carry and wear | `inventory`, `equipment` |
 | See your character | `score`, `affects` (what is on you and for how long), `worth` (money) |
 | Read help | `help _word_` |
-| Talk | `say` (the room), `tell` (one player), the world channels in `help communication` |
+| Talk | `say` (the room), `tell` (one player), `ooc` (everybody), more channels in `help channels` |
 | See who is online | `who` |
-| Attack | `kill _target_` |
+| Attack | `kill _target_`, and the combat skills of your class (`skills` lists them) |
 | Cast a spell | `cast 'spell name' _target_` |
 | Run away | `flee` |
 | Pick up, drop, give | `get`, `drop`, `give _item_ _character_` |
@@ -85,7 +85,7 @@ Kill things for experience, do quests, and improve skills. Your skill percentage
 
 ### What should I wear and carry?
 
-Use the item searcher on the site: it filters armor and weapons by level and slot and tells you which creature and which zone drops each item. `help identify` and the `identify` services tell you what an item does. Melee and hybrid classes can use weapons a few levels above their own. The `practice` list shows which weapon types you are good at.
+Use the item searcher on the site: it filters armor and weapons by level and slot and tells you which creature and which zone drops each item. `help identify` and the `identify` services tell you what an item does. Some classes (warriors, thieves, ninja, paladins) can use weapons a few levels above their own. The `practice` list shows which weapon types you are good at.
 
 ### What are potions, scrolls, pills and wands for?
 
@@ -101,7 +101,7 @@ Separate them with `|`: `flee|recall`. Inside an alias the bar must be doubled. 
 
 ### What are followers and pets?
 
-Creatures that follow you, fight beside you and can be given orders (`order`). You can buy, hire, charm or create them. `help followers`.
+Creatures that follow you, fight beside you and can be given orders (`order`). You can buy, hire, charm or create them. `help followers`. They join a fight on your side but never start one: orders to attack or to cast combat magic are refused. A warrior or ranger follower can rescue you (`order _pet_ rescue _you_`), a mage or cleric follower casts spells on you. `order _pet_ report` tells you what a pet can do. `help order`.
 
 ### What is PK?
 
@@ -118,6 +118,46 @@ Loot from creatures, selling items to shops, quests, and the services of the wor
 ### How do I take part in global quests?
 
 They are world events that start by themselves or are started by an immortal. Take part by doing what the event announces. `gquest progress` shows how everybody is doing, `help global quests` the rules.
+
+### Why do my health, mana and moves not come back?
+
+You are hungry or thirsty. While either is active, hit points, mana and movement do not regenerate at all. `score` shows it, then eat and drink. Poison and plague do not stop regeneration but slow it down a lot, `affects` shows them. `help hit points`, `help moves`.
+
+### How do I cure blindness, poison, plague or a curse?
+
+Check `affects` first, blindness from a thrown handful of dirt wears off by itself in under a minute. Otherwise use a spell if your class has it (`cast 'cure poison'`), drink a curing potion (you can drink it blind), or pay a healer. Healers stand in the big cities and in clans. `service` near one lists what it sells, then `service _name_`, for example `service poison`. Newcomers get some of the services free. `help healers`, `help service`. The old `heal` command is gone, it points you to `service`.
+
+### A door is closed, what now?
+
+`open _door_` or `open _direction_`. If it is locked you need the key (carried or on a key ring, `help keyring`), or you can try other ways: `bash _direction_` if your class has the skill (it can hurt you), the `pass door` spell, or a thief picks the lock. Some doors resist the spell. `help open`, `help bash door`, `help pass door`.
+
+### How do I fly?
+
+Some races fly from birth. Anybody else needs the `fly` spell, or a potion, scroll, pill or item that gives it. While the flight effect is on, `fly down` lands you and `fly up` takes off again. Some skills do not work while you fly, and some spells hit flyers harder. `help fly`.
+
+### How do I see invisible and hidden creatures?
+
+Cast `detect invis` and use the `detect` skill for hidden ones, if your class has them. Potions, scrolls, pills and some items give the same sight. `faerie fog` reveals everything invisible or hidden around you and keeps it visible for a while. `help detect invis`, `help detect hide`, `help faerie fog`.
+
+### How do I use a bag or a pack?
+
+A bag is a container. `look in _bag_` shows what is in it, `take _item_ _bag_` pulls an item out, `put _item_ _bag_` puts one in. Take food out before you eat it. `help containers`.
+
+### Where do I get food and water?
+
+Shops sell food. Many places have fountains, and a river or lake works as a source too. `drink _fountain_` quenches thirst, `fill _flask_ _fountain_` fills a container you carry. Some drinks (honey, milk, beer) feed you too. A fountain can run dry and refills slowly. `help liquids`.
+
+### Where is my guild?
+
+Guilds are class-only rooms where a guildmaster teaches the special skills of your class. You cannot pick one, it follows your class, and you do not need to join. Most guilds cannot be shot into from the entrance, so they also work as a shelter. `help guilds` has the routes.
+
+### I cannot find the target of my quest.
+
+When the questor gives you a task it tells you the area. Read that area's help for the way in and use the maps on the site, then `where _name_` inside the area. Many targets are invisible or hidden, see above. If you are stuck, `quest find` asks the questor for a hint. `help quest`.
+
+### How do I see the other names of a command?
+
+`commands show _name_` prints the aliases of one command (in all three languages), its section, the position you can type it in, and whether you can order it to a follower. `commands list` lists all of them. `help commands`.
 
 ### How do I write a note, an idea or a bug report?
 

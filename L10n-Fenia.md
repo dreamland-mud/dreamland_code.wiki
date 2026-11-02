@@ -25,7 +25,7 @@ ch.recho(._("%1$^C1 обжигает %2$C4."), ch, vict);
 mob.say(._("Добро пожаловать!"));
 ```
 
-- `._(text)` returns a message object. `act`, `say`, `psay`, `recho`, `rvecho`, `echo` and `echoAround` accept it as the format and resolve it separately for each recipient. It also works as a `%s` argument, and a message object stored in a variable or passed to another function keeps working.
+- `._(text)` returns a message object. `act`, `say`, `psay`, `recho`, `rvecho`, `echo` and `echoAround` accept it as the format and resolve it separately for each recipient. It also works as a `%s` argument, and a message object stored in a variable or passed to another function keeps working within the running script. Message objects are never persisted: one stored in `.tmp` or in a field on a character or object is lost at reboot. Store the key or the Russian text and call `._()` again when you need it.
 - The object is opaque. It has no fields and no methods. `"text" + msg` and `msg + "text"` throw, and so does `msg == ""` or `msg == "text"`. A helper that tests its message parameter against an empty string breaks the first time a caller passes a `._()`. Pass messages through, do not inspect them. A local variable that you set to `""` and later assign a `._()` has the same problem when you compare it.
 - `ch.print(fmt, args)` and `.fmt(fmt, args)` build a string. `ch.print` renders for that character. `.fmt` has no recipient and renders Russian. A translated line built with `.fmt` is a Russian line.
 - RU is the key and the fallback. A string with no catalog entry prints the Russian text for everyone.
@@ -63,7 +63,7 @@ To check a fix without waiting for the trigger, check the catalog: the entry mus
 The formatter binds arguments by position. A translation must keep the same codes in the same order as the Russian key, or an argument lands on the wrong code. A noun code that receives a string or a number throws or reads garbage.
 
 - Prefer numbered codes (`%1$C1`, `%2$O4`). They can repeat and be reordered inside a translation. An existing key written with unnumbered codes stays unnumbered, because adding `$` renames the key.
-- Codes that read a different type from the Russian one (`%G` against `%g`, a dropped `%d`) shift every later argument. `scripts/lint-catalog-placeholders.py` in the world repository finds them.
+- Codes that read a different type from the Russian one (`%G` against `%g`) throw or read garbage at that position. A dropped code shifts every later argument when the codes are unnumbered. `scripts/lint-catalog-placeholders.py` in the world repository finds them.
 - Alternations (`%N$n`, `%N$G`, `%N$I`, `%N$g`) end at a space, `-`, `,`, `.`, `:`, `?`, `!`, `{`, `(` or `)`. A multi-word branch leaks its pipes to the player. Keep only the differing token inside the alternation and move the shared words outside: `%1$ndries|dry up.`, not `%1$ndries up|dry up.`.
 - `^` after the `$` capitalizes the argument: `%1$^C1`. A bare `%1$C1` never capitalizes, so a sentence that starts with a name needs the caret.
 - `%P`, `%p` and `%T` always print Russian. In an English template write `%1$nit|them`, in Ukrainian `%1$Gйого|його|її|їх`. This also applies to strings picked by `lmsg`.
@@ -87,7 +87,7 @@ obj.setShort("железный меч " + owner_ru, 1);
 obj.setShort("залізний меч " + owner_ua, 2);
 ```
 
-Matching methods exist for the other fields: `setDescr` on objects and mobs, `setLong` on mobs and `setKeyword` on mobs and objects. Build the English and Ukrainian text from the prototype read explicitly (`obj.pIndexData.getShort(lang)`, a mob index's `getLong(lang)`). Do not trust a fresh instance's empty slot to fall back to the prototype.
+Matching methods exist for the other fields: `setDescr` on objects and mobs, `setLong` on mobs and `setKeyword` on mobs and objects. Build the English and Ukrainian text from the prototype read explicitly (`obj.pIndexData.getShort(lang)`, a mob index's `getLong(lang)`). Read the prototype explicitly. It states the intent and survives an instance that already has its own slot set.
 
 `getShort(lang)` returns the raw Flexer pad, pipes included, and does not fall back to another language. To print an object, pass it as an argument to a `%O` code. When you must build a string, flatten with `.ruscase(1)`, which picks the nominative cell and leaves a plain English string unchanged.
 
@@ -127,6 +127,10 @@ ch.act(frame);
 ```
 
 `lmsg` returns one of three strings. It is the interim tool for sites that cannot use the catalog. All three strings must contain the same `%N$` codes, because the same arguments are passed whatever the language. Command links inside the frame translate with it: write the command in each language (`get dagger`, `взять кинжал`, `взяти кинджал`). Prefer `._()` for new code, it moves the English and Ukrainian text out of the script.
+
+## Transliteration
+
+Two transliterators exist and they differ. The Fenia helper `.tmp.system.translit` is positional (an initial `е` becomes `ye`, a later one `e`) and it is what the new-character flow runs, so it decides the login of a character with a Cyrillic name. The C++ `String::translitToLatin` is context-free (`е` is always `e`) and is used for the English display name. `Егор` gives `Yegor` in Fenia and `Egor` in C++. A C++ lookup that transliterates a raw name and compares it with a stored login can miss silently. Treat the Fenia result as the login.
 
 ## Strings and apostrophes
 

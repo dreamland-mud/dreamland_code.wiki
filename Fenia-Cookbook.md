@@ -36,7 +36,7 @@ Goal: the kitten (mob 3090, Midgaard) now and then meows, yawns, or tears up a p
                 return false;
             // %1$ is the cat, %2$ the furniture. ^ capitalizes.
             mob.recho(.mm("%1$^C1 claws at %2$O4.",
-                          "%1$^C1 дерёт когтями %2$O4.",
+                          "%1$^C1 царапает когтями %2$O4.",
                           "%1$^C1 дере кігтями %2$O4."), mob, furniture);
         }
         return true;
@@ -158,14 +158,16 @@ The engine fires global triggers through a function `.tmp.trigger_handler`. A se
 A second handler, this time on speech, registered the same way:
 
 ```javascript
-if (.tmp.gtrig["onSpeech"] == null)
-    .tmp.gtrig["onSpeech"] = .Array();
+.apply(function() {
+    if (.tmp.gtrig["onSpeech"] == null)
+        .tmp.gtrig["onSpeech"] = .Array();
 
-.tmp.gtrig["onSpeech"]["echo test"] = function(ch, msg) {
-    if (msg.match("^ping$"))
-        ch.act("pong");
-    return false;
-};
+    .tmp.gtrig["onSpeech"]["echo test"] = function(ch, msg) {
+        if (msg.match("^ping$"))
+            ch.act("pong");
+        return false;
+    };
+})
 ```
 
 `.Array()` accepts any key, including a label with a space, and survives reboots. Several labels can listen to the same trigger. `gprog_registered(name)` in the engine checks `.tmp.gtrig[name]`, so an event nobody listens to costs almost nothing.
@@ -177,7 +179,9 @@ if (.tmp.gtrig["onSpeech"] == null)
 .scheduler.Thread(function(ch) {
     var i;
     for (i = 0; i < 3; i = i + 1) {
-        .scheduler.sleep(8);
+        if (!ch.is_immortal())
+            .scheduler.sleep(8);
+        .scheduler.yield();
         if (!.tmp.mob.valid(ch))
             return;
         ch.act("Tick.");
@@ -185,7 +189,7 @@ if (.tmp.gtrig["onSpeech"] == null)
 }, ch).start();
 ```
 
-Pass everything the thread needs as arguments. Locals of the caller are not visible. `.scheduler.Thread(fn, args)` builds the thread, `start()` runs it.
+Pass everything the thread needs as arguments. Locals of the caller are not visible. `.scheduler.Thread(fn, args)` builds the thread, `start()` runs it. `.scheduler.yield()` hands control to the next thread until the next pulse. The immortal guard keeps gods from waiting while they test.
 
 ## Small recipes
 
@@ -201,7 +205,7 @@ if (ch.res_flags & .tables.res_flags.wood)
     ch.act("Wood does not scare you.");
 ```
 
-Clear a bit with `.unset_bit(mask, bit)`, set one with `.set_bit(mask, bit)`. Names of the bits in a mask: `.tables.res_flags.names(ch.res_flags)`. Never write `mask & ~bit`, see [Fenia-Gotchas](Fenia-Gotchas#syntax-and-parsing).
+Clear a bit with `.unset_bit(mask, bit)`, set one with `.set_bit(mask, bit)`. Names of the bits in a mask: `.tables.res_flags.names(ch.res_flags)`. `mask & ~bit` also works, but `.unset_bit` reads clearer.
 
 ### Where is an item?
 
@@ -239,7 +243,7 @@ for (g in ch.in_room.ppl) {
     if (ch.is_same_group(g))
         n = n + 1;
 }
-ch.act("%d of your group are here, counting you.", n);
+ch.act("%1$d of your group are here, counting you.", n);
 ```
 
 ### Weather and room flags
@@ -331,7 +335,7 @@ ch.damage(vict, dam, "earthquake", "none", "other");
     // g.at(1) is the first group (the verb), g.at(0) the second (the thing).
     mob.say("I never meant to " + g.at(1) + " you any " + g.at(0) + ".");
     return true;
-};
+}
 ```
 
 ### Check immunity before casting
@@ -371,7 +375,7 @@ else
     if (obj.state == "meadows")
         return "In the eyepiece you see green meadows.";
     return null;
-};
+}
 ```
 
 ### Player attributes

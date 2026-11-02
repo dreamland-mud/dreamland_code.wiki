@@ -1,4 +1,4 @@
-> **TL;DR:** When the server will not start or dies, read the last lines of the newest log first. Most boot failures are one of a few messages: a vnum that no longer exists, a broken XML file, a duplicate help id, a Fenia database record without a type, or a port that is taken. This page maps each message to its cause and fix, and lists the inputs that are known to crash the server.
+> **TL;DR:** When the server will not start or dies, read the last lines of the newest log first. Most boot failures are one of a few messages: a broken XML file, a duplicate help id, a Fenia database record without a type, or a port that is taken. This page maps each message to its cause and fix, lists warnings that look scary but let the boot continue (a vnum that no longer exists), and lists the inputs that are known to crash the server.
 > **Use when:** the server exits during boot, hangs, crashes, or a plugin reload leaves the game half loaded.
 > **Source of truth:** `dreamland_code/src/core/objectfactory.cpp`, `dreamland_code/src/core/mobilefactory.cpp`, `dreamland_code/src/core/room.cpp`, `dreamland_code/src/xml/xmlparser.l++`, `dreamland_code/src/alloc/class.cpp`, `dreamland_code/src/core/helpmanager.cpp`, `dreamland_code/src/io/xmltableloader.cpp`, `dreamland_code/src/dreamland.cpp`, `dreamland_code/src/plugin/pluginmanager.cpp`, `dreamland_code/plug-ins/areas/load_xml.cpp`, `dreamland_code/plug-ins/loadsave/`, `dreamland_code/plug-ins/feniaroot/wrappermanager.cpp`, `dreamland_code/plug-ins/fight_core/weapongenerator.cpp`, `dreamland_code/configure.ac`
 > **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467
@@ -24,7 +24,6 @@ Paths below are relative to the runtime directory, see [Local-Setup](Local-Setup
 
 | Log message | Cause | Fix |
 |---|---|---|
-| `get_obj_index: vnum N not found on world startup` (also `get_mob_index`, `get_room_index`) | Something saved refers to a vnum that no longer exists: a player file, a saved item or mob, a zone reset | See below |
 | `open tag != close tag A!=B:: : at line N` | A broken XML file in the folder named by the last `Loading ...` line | Open that folder, find a file where tag `A` is closed by `B` near line `N` |
 | `Attempt to allocate a class with empty name!` while loading Fenia | A record without a type in the Fenia database | Re-seed the database, see below |
 | `<name> not found for allocate!` | XML names a class that is not loaded, a typo or a missing plugin | Fix the name, or load the plugin |
@@ -33,17 +32,24 @@ Paths below are relative to the runtime directory, see [Local-Setup](Local-Setup
 | `bind::port:N::listen:L::Address already in use` | Another process owns that port | Stop it or change the port file. The server still runs without that port |
 | `Plugin reload aborted: <reason>` | A plugin threw while loading during `plugin reload` | Fix the reason, see [Local-Setup](Local-Setup) for reload rules |
 
-### A vnum is not found at startup
+## Warnings that do not stop the boot
 
-The "not found" line is not written when the server option `buildplot` is on, which the stock template enables. If your log has none, remove `buildplot` to see them.
+A vnum that no longer exists is logged, then skipped. The server keeps booting, so do not hunt for it when the server dies for another reason. Clean these up when you have time.
 
-The cause is in what was loaded just before the error:
+| Log message | What happens | Cleanup |
+|---|---|---|
+| `load_OBJECT: invalid vnum N for player profile X` | The boot scan of player files skips that item for the limited-item count. The message names the player X. At login the item becomes a stub object | Edit `var/db/oldstyle/player/X.player`. An item starts with a `#O` line, has a `Vnum N` line and ends with an `End` line. Cut the whole block, and the items nested in a container (they carry a higher `Nest` number). Keep a backup |
+| `get_obj_index: vnum N not found on world startup` (also `get_mob_index`, `get_room_index`) | The lookup returns nothing and the caller skips the record | Find what refers to the vnum, see below |
+| `Load_resets: 'O': bad obj: N` (and similar `bad room`, `bad obj` lines for `M`, `P`, `G`, `E`) | That zone reset is dropped | Fix the reset in the zone file |
+| `Fread_obj: bad vnum N in room R.` | A saved item is replaced by a stub object | Not needed, the stub is harmless |
+| `load_room_mobiles: NULL room N!` | The saved-mobile file for a room that no longer exists is skipped | Delete the file |
 
-- If the previous `Try <path>, <name>` line names a player, the player file has an item of a deleted vnum. Edit `var/db/oldstyle/player/<name>.player`. An item starts with a `#O` line, has a `Vnum N` line and ends with an `End` line. Cut the whole block. If the item is a container, cut the items nested in it too (they carry a higher `Nest` number). Keep a backup.
-- If the error comes between the "Drops loading" and "Drops loaded" lines, a saved item file points at a missing room. Files under `var/db/saved/objects` are named after the room vnum. Move the file away.
-- If the vnum belongs to a mob or item in a zone reset, the zone refers to something that was removed. Fix the reset.
+The "not found" line is not written when the server option `buildplot` is on, which the stock template enables. Remove `buildplot` to see those lines.
 
-A saved-mobile file for a room that no longer exists is only logged as `load_room_mobiles: NULL room N!`, the file is skipped and nothing breaks. Those files live in `var/db/saved/mobiles/<number>/<room vnum>`. Move or delete the ones you no longer need.
+Where the saved files live:
+
+- Saved items: `var/db/saved/objects/<0-15>/<room vnum>`. A file for a missing room is skipped without a message. The folder number is the room vnum modulo 16.
+- Saved mobiles: `var/db/saved/mobiles/<0-15>/<room vnum>`.
 
 ### Broken XML
 

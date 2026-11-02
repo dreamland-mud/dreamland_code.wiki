@@ -84,7 +84,7 @@ The server computes weight and cost from the item's stats (see [Item-Power](Item
 | `wand`, `staff` | v0 level, v1 total charges, v2 charges left, v3 spell |
 | `scroll`, `potion`, `pill` | v0 level, v1 to v4 spells |
 | `portal` | v0 charges, v1 exit flags (`? exit_flags`), v2 portal flags (`? portal_flags`), v3 destination room vnum, v4 key vnum |
-| `key` | v0 how long it stays in an inventory: 0 it rots at once, 1 it never rots, any other number is minutes. v1 non-zero: it rots on the ground |
+| `key` | v0 how long it stays in an inventory: 0 it rots when the carrier saves (quits), 1 it never rots, any other number is minutes. v1 non-zero: it rots on the ground |
 | `keyring` | v0 maximum number of keys |
 | `lockpick` | v0 lock type it opens (or the special "opens all" and "blank for key forgery" values), v1 quality |
 | `map` | v0 non-zero: does not rot in the inventory |
@@ -150,7 +150,7 @@ Rules:
 
 `addgrant <skill>` makes the item permanently confer that skill's affect on its wearer, so `affects` and `identify` can name it. It can carry a flag bit too: `addgrant sanctuary affect_flags sanctuary`.
 
-`addaffect weapon_class <class number>` and `addaffect weapon_attack <attack number>` replace the class or blow type of a weapon (the modifier is the table index). The locations `dice_number` and `dice_size` change its damage dice. The location `bitvector` with a modifier of -1 removes the named bits instead of adding them.
+`addaffect weapon_class <class number>` and `addaffect weapon_attack <attack number>` replace the class or blow type of a weapon (the modifier is the table index). The locations `dice_number` and `dice_size` change its damage dice. The location `bitvector` with a modifier of -1 removes the named bits instead of adding them, but only for the `part_flags` table. With any other table (`affect_flags` and so on) the bits are added.
 
 ## Random weapons
 

@@ -20,7 +20,7 @@ For each quest that has a method on that target:
 Facts that follow from this:
 
 - Only an end method that returns `true` advances. A `false` or missing return keeps the player where they are.
-- The begin of step N+1 is called from inside the end of step N, on the **same mob, object or room**, and only if it is the `post` form of the same trigger. If it is not, the log gets `aquest: begin/end trigger type mismatch` and the next step never gets its begin call. The quest still advances.
+- The begin of step N+1 is called from inside the end of step N, on the **same mob, object or room**, and only if it is the `post` form of the same trigger. If it is not, the next step never gets its begin call. When the next begin has the same trigger type but is not the `post` form (for example `onSpeech` instead of `postSpeech`), the log gets `aquest: begin/end trigger type mismatch`. A different trigger type or a different target is skipped with no log line at all. The quest still advances.
 - Handlers are found **by method name**. The trigger fields in the XML are only data for the editor, so renaming a method in a script changes behaviour at once.
 - Eligibility (level, class and so on) is checked once, at the start. A player who changes between steps stays on the quest. If a step must re-check something, check it in the handler.
 - The quest data of a player (`thisLife`, step, times) is read-only from scripts.
@@ -101,7 +101,7 @@ An eligible player has to pass these gates to start: level range, alignment, hom
 The quest data cannot be created from a script. Use OLC or edit the area file and boot.
 
 ```text
-aedit 9900
+aedit <area number from alist>
 quest create
 ```
 
@@ -130,7 +130,7 @@ step add
 step <n> begin|end type mob|obj|room
 step <n> begin|end vnum <vnum>
 step <n> begin|end trigger <name>
-step <n> begin|end trigger <name> clear
+step <n> begin|end fenia clear
 step <n> begin|end fenia
 step <n> info|uainfo|ruinfo <text>
 step <n> qp|gold|exp|item <number>

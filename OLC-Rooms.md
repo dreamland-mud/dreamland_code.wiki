@@ -42,7 +42,7 @@ The editor works on the room prototype directly. A change is live at once, and t
 | Description | `desc`, `uadesc`, `rudesc` | Multi-line text, see [OLC-Line-Editor](OLC-Line-Editor). |
 | Sector | `sector <name>` | `? sector_table`. See [Choosing a sector](#choosing-a-sector). |
 | Flags | `flags <names>` | Toggles. `? room_flags`. |
-| Clan | `clan <name>` or `clan clear` | Only members of that clan can enter the room. |
+| Clan | `clan <name>` or `clan clear` | Marks the room as that clan's territory: outsiders cannot `quit` there and clan guards defend it. It does not block entry by itself. |
 | Guilds | `guilds <class>` or `guilds clear` | Class guild. A character of another class cannot walk into it from a room that is not a guild. Each call adds one class, `clear` removes all. |
 | Liquid | `liquid <name>` | Liquid of a river or lake room. A water sector with no liquid gets water automatically. |
 | Smell | `smell`, `uasmell`, `rusmell` | Text shown by `smell`. |
@@ -107,7 +107,7 @@ Default door names are "door" in English, "дверь" in Russian and "двер�
 
 Exit flags are in `exit_flags`: `isdoor closed locked noflee noscan pickproof nopass easy hard infuriating noclose nolock invisible hidden improved camouflage fade nofly nowalk swim_only bash_only`.
 
-An exit change edits both the stored prototype and the loaded room, so players see it at once.
+An exit change edits the stored prototype and the loaded room. Default door names are written to the prototype only. Room flags reach the loaded room only when you leave the editor with `done`.
 
 ## Extra exits
 

@@ -6,7 +6,7 @@
 ## The model
 
 - A **form** is a named kind of body: `biped`, `quadruped`, `mammal`, `skeletal`, `hoofed` and so on. The model has 27 forms.
-- A **part** is a body part bit: `head`, `legs`, `wings`, `claws`, `cold_blood` and so on. 31 parts exist.
+- A **part** is a body part bit: `head`, `legs`, `wings`, `claws`, `cold_blood` and so on. 30 parts exist.
 - A **race** (see `raceedit`) lists forms. A race with a `forms` list uses the body model described here. Other races use the old rule: the mob's flags are the race's flags plus the mob's additions minus its removals.
 - A **mob prototype** adds or removes forms, parts and flags on top of its race. The XML for that is `<form add="..." del="..."/>`, `<parts add del/>`, `<act add del/>` and so on. Typing a flag in `medit` toggles it and the editor records the difference.
 

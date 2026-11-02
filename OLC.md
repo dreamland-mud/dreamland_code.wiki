@@ -47,7 +47,7 @@ An area is marked as changed after every successful edit command. Changed areas 
 | `desc ?` | Prints this list. |
 | `desc some words` | Sets the text to the words you typed. |
 
-Trap: the first word of an inline text is checked against `copy`, `paste`, `web` and `help` **by prefix, in three languages**. The word `c`, `p`, `w`, `h`, `?`, the Russian `в`, `с`, `к`, `п`, `д` and so on count. A text that starts with one of them is run as that subcommand and the field can end up empty (`paste` with an empty buffer wipes it). Put `{x` in front of such a text: `rudesc {xВ центре площади...`.
+Trap: the first word of an inline text is checked against `copy`, `paste`, `web` and `help` in three languages. `copy`, `paste` and `help` match by prefix, so `c`, `p`, `h`, `?`, the Russian `с`, `к`, `п`, `д` and so on count. `web` (Russian `веб`) must be typed in full. A text that starts with one of them is run as that subcommand and the field can end up empty (`paste` with an empty buffer wipes it). Put `{x` in front of such a text: `rudesc {xВ центре площади...`.
 
 ## Entry commands
 
@@ -112,7 +112,7 @@ You may open an area only if its vnum range overlaps one of your granted ranges,
 | `flags` | Area flags, toggled. `? area_flags` for the table. |
 | `file` | File name without extension (letters and digits only, security 10 or more). `.are` is added. |
 | `security` | Area security number, 0 to your own security. It is stored in the file, and no editor check reads it. |
-| `authors`, `translator` | Free text, or `none`. |
+| `authors`, `translator` | Free text. `clear` empties the field, `none` would store the word itself. |
 | `vnums <low> <high>`, `lvnum`, `uvnum` | Vnum range (security 10 or more). The range may not overlap another area. |
 | `levels <low> <high>` | Recommended character levels. |
 | `behavior` | Opens the line editor for the legacy area behavior XML. `behavior clear` removes it. |

@@ -64,7 +64,6 @@ Inside `run`, `preRun` and `apply`, `this` is a context object. The names below 
 | `arg` | target string (`runArg`) |
 | `door`, `extraExit`, `doorOrExtraExit` | exit targets |
 | `level` | spell level of this cast |
-| `tier` | damage tier from the spell's XML |
 | `dam` | current damage. Pre-filled before your hook starts. |
 | `state` | a fresh struct per cast for temporary values |
 | `skill`, `spell` | the skill and spell wrappers |
@@ -81,7 +80,7 @@ Methods, from `feniaspellext.cpp`:
 | `msgRoom(fmt, ...)` | message to everyone except the caster |
 | `msgAll(fmt, ...)` | message to everyone in the room |
 | `msgArea(fmt, ...)` | message to the rest of the area |
-| `calcDamage()` | recompute `dam` from `level` and `tier` |
+| `calcDamage()` | recompute `dam` from `level` and the `<tier>` in the skill XML. The tier itself is not readable from scripts. |
 | `savesSpell([damtype, damflags])` | halve `dam` if the victim saves. Returns whether it saved. |
 | `damage([damtype, damflags])` | deal `dam` to `vict`. The damage type defaults to the spell's. |
 | `damageRoom(fn)` | call `fn` for everyone in the room who is not protected from the spell. `vict` is set to each in turn. |
@@ -117,7 +116,7 @@ A single-target buff, based on the shipped one in `dreamland_fenia_public/spell/
     }
 
     vict.act(._("Magical armor surrounds you."));
-    vict.recho(._("Magical armor surrounds %^C4."), vict);
+    vict.recho(._("Magical armor surrounds %1$^C4."), vict);
 
     var af; af = .Affect();
     af.type      = skill.name;

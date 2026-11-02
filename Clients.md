@@ -35,11 +35,11 @@ The server negotiates MCCP compression, MSSP (server status), EOR and GMCP. Soun
 
 ## Screen readers
 
-About 30% of active players are blind (maintainer estimate, unverified). Every route works with a screen reader.
+Many players are blind, see [Accessibility](Accessibility). Every route works with a screen reader.
 
 - Turn on the mode in the game: `config screenreader yes`. It drops the English names in parentheses after items and mobs, speaks auras instead of colours, replaces ASCII drawings with words, and reports the experience left to the next level after each gain (`help screenreader`).
 - Also consider `config color off`, the article recommends turning colours off.
-- The web client output area is a polite live region and its panels repeat what is in the text. A blind player on the web client counts as a web reader for the engine.
+- The web client output area is a polite live region and its panels repeat what is in the text. The engine sends a blind player on the web client the same `{Iw` spans and web tags as any other web reader.
 - Mudlet's side panel never holds a fact that is not also in the main window.
 - The telnet line editor is the accessible way to write long text. The web client has its own editor, opened by `webedit`.
 

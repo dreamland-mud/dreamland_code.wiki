@@ -26,7 +26,7 @@ The Anatolia heritage is also why the English text of many older areas is the An
 Fenia is the in-house scripting language that runs almost all active game mechanics. Its own story, as told by the in-game book that describes the language (archived text in the RU wiki archive):
 
 1. The first version was written in plain ANSI C as a mob-program language for Forgotten Dungeon, a Kyiv MUD. It was never finished.
-2. In a year of the 2000s (the book prints "200?") a working version was defended as a diploma project at a university in Odessa, on the topic "a language for modelling the behaviour of objects".
+2. In a year of the 2000s (the book prints "200?") a working version was defended as a diploma project at Odessa National University, on the topic "a language for modelling the behaviour of objects".
 3. Many years and many rewrites later it was attached to DreamLand with almost no loss of function.
 4. The old and the new Fenia share no code. The principles and the syntax stayed.
 

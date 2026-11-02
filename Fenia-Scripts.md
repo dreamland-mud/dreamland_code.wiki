@@ -28,7 +28,7 @@ After the load, the function lives in the field `onSpec` of the prototype of mob
 - the server runs in buildplot mode and the character has a `feniasecurity` attribute of 110 or more
 - the character wrapper has a numeric `feniaSecurity` field of 110 or more
 
-The subcommands `cs load`, `cs save` and `cs del` are further limited to coders.
+The subcommands `cs load`, `cs save`, `cs del` and `cs gc` are further limited to coders.
 
 ## Ways to load a script
 
@@ -62,7 +62,7 @@ From the command help in `ccodesource.cpp`.
 | `cs search <text>` | Find every script whose source contains the text. |
 | `cs dups` | Names that have more than one code source. |
 | `cs orphans` | Counts of unreferenced code sources, objects and functions. Read-only, like the boot check. |
-| `cs gc` | Dry run of the duplicate collapse done at boot. Read-only. |
+| `cs gc` | Coders only. Dry run of the duplicate collapse done at boot. Read-only. |
 | `cs web [id or name]` | Web editor. |
 | `cs paste`, `cs show`, `cs clear` | Work with the edit buffer. |
 | `cs post` | Evaluate the buffer. |
@@ -86,10 +86,9 @@ From the command help in `ccodesource.cpp`.
 | `command/<command name>/<method>` | Command overrides (`runFunc`) |
 | `areas/<area file>.are/<mob\|obj\|room>/<vnum>[ label]` or `<vnum>.<trigger>` | Triggers on one prototype |
 | `areas/<area file>.are/<name>` | Shared code for one area |
-| `behaviors/<behavior name>/<trigger>` | One file per behavior trigger |
 | `<folder>/<name>` and `<folder>/<sub>/<name>` | Everything else, for example `utils/<topic>` helper files |
 
-A leading `public/` marks a script that belongs to the public repository. Names may contain spaces and, in helper files, a literal colon and space (`utils/mob: charm`). Quote such paths in a shell.
+A leading `public/` marks a script that belongs to the public repository. Names may contain spaces and, in helper files, a literal colon and space (`utils/object: dimensions`). Quote such paths in a shell.
 
 Several helper files can fill one `.tmp.<namespace>`. A single trigger file can also arm more than one method on the same prototype, so read a whole file before saying a prototype has "only" one trigger.
 
@@ -114,7 +113,7 @@ There is no `cs delete`. A code source disappears when its last function is no l
 
 ## Posting order and traps
 
-- **Posting a caller before its helper, or the reverse.** Fenia arity is strict, so changing a helper's parameter list breaks every caller that still passes the old count until it is posted too. Post the callers first. They then fail the way they always failed, instead of failing in a new way.
+- **Posting a caller before its helper, or the reverse.** Fenia arity is strict, so changing a helper's parameter list breaks every caller that still passes the old count until it is posted too. Post the helper and every caller together, or add the parameter under a new helper name.
 - **A command override is bound by load order.** `.FeniaCommand("x").runFunc = ...` binds only if the command registered after the Fenia database was recovered. A command registered earlier by a plugin that loads before the Fenia plugin serves its C++ body after every boot. Reposting such an override each boot piles up orphaned wrappers. Declare the command in the world data instead `(measured live)`.
 - **A skill command `run` takes over at once.** Posting `run` for a skill that has a C++ body replaces the body immediately, even if the skill's world data still describes the old argument type. With no `argtype`, `vict` is null and only `argOne`/`argAll` are set, so the script must find its own target.
 - **Affect handlers and skills** referenced at the top of a file need the world data first, see above.

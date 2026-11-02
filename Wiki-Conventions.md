@@ -17,7 +17,7 @@ Five older names stay as they are because live links use them: `Home`, `Contribu
 
 ### 2. Header block
 
-No H1. GitHub prints the file name as the page title. Every page opens with a blockquote of four lines, in this order, so that tools can grep it:
+No H1. GitHub prints the file name as the page title. The one exception is Agent-Index, which keeps a single H1 because the llms.txt shape needs it. Every page opens with a blockquote of four lines, in this order, so that tools can grep it:
 
 ```text
 > **TL;DR:** two or three sentences.
@@ -85,7 +85,7 @@ The wiki describes live behaviour. Plans and ideas stay on the project board. Le
 
 ### 10. Accessibility
 
-About 30% of active players are blind, and the same people read this wiki. No information is carried only by an image or by an ASCII layout. Images have alt text. Tables stay narrow, three or four columns. Do not use tables for prose.
+Many players are blind (see [Accessibility](Accessibility)), and the same people read this wiki. No information is carried only by an image or by an ASCII layout. Images have alt text. Tables stay narrow, three or four columns (the lookup tables of World-Canon may use five). Do not use tables for prose.
 
 ### 11. Privacy
 

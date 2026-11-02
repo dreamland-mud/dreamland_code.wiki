@@ -26,7 +26,7 @@ Include `l10n.h` only in `.cpp` files that wrap literals. It defines the functio
 | `room->getName()`, `area->getName()` (default language) | `->getName(viewerLang(ch))` |
 | `skill->getName()`, `command->getName()` | `->getNameFor(ch)` or `->getNameFor(lang)` |
 | `fmt(0, _("рус"), ...)` with a viewer available | `fmt(ch, _("рус"), ...)` |
-| A broadcast that names a direction | `direction_word(viewerLang(ch), door, DIR_CASE_TO)`, or pass `direction_langtext(door, dcase)` to a `%w` code so each reader gets the word in their language |
+| A broadcast that names a direction | `direction_word(viewerLang(ch), door, DIR_CASE_TO)`, or store `LangText dir = direction_langtext(door, dcase);` and pass `&dir` to a `%w` code so each reader gets the word in their language. `%w` reads a `LangText *`, so passing the struct by value compiles and then crashes |
 | A message whose three texts are in hand | `MultiMessage(en, ru, ua)` (no catalog) |
 
 `fmt(0, ...)` and `fmt(NULL, ...)` have no recipient and resolve to Russian even when English and Ukrainian exist in the catalog. This is the most common leak.
@@ -78,7 +78,7 @@ The same trap exists when `buf` is already localized (`fmt(ch, ...)`) and is the
 - `%I` count agreement replaces the old `GET_COUNT(n, "а", "ы", "")` ending injection, which leaks the Russian ending into the other languages. The three forms are for 1, for 2 to 4, for everything else: Russian `минут%1$Iа|ы|`, English `minute%1$I|s|s`, Ukrainian `хвилин%1$Iа|и|`. A form ends at a space, so a multi-word branch needs two `%I`.
 - `%G` takes neuter, masculine, feminine, plural in that order. English drops it and restructures the sentence to be genderless. Ukrainian keeps it.
 - `%P`, `%p`, `%T` use a hard-coded Russian table. Never emit them in English or Ukrainian text, reword. For English use `%nit|them` and for Ukrainian `%Gйого|його|її|їх`.
-- `%C` with a case digit is the character noun, `%N` and `%O` are name and object nouns. They localize per reader on their own.
+- `%C` with a case digit is the character noun and `%O` the object noun. Both localize per reader. `%N` only declines the string it is given, in whatever language that string is, so pass a per-language string (`getForLang(viewerLang(ch))`)
 
 See [Output-Format](Output-Format) for the full code table.
 
@@ -88,7 +88,7 @@ The goal is that every output line is in one language. Do not ship a mixed line.
 
 - A Russian-only declined noun inside a localized frame (`getShortDescr('6')`, `.ruscase('N')`, a Flexer pad returned as a plain string). Wrapping only the frame gives `Opens a lock on дверь.`, which is worse than leaving it Russian. Wait until the noun has a per-language renderer (`getForLang`, a `MultiInflectedString`, or `toNoun(viewer)`).
 - Fixed-width tables with manual space padding. A localized header changes the width. Re-pad per language or defer. A screen-reader branch (`config screenreader`) is needed anyway.
-- Broadcasts where the subject is not the recipient (clan talk, room echoes, announcements). They need a per-viewer primitive that takes a `MultiMessage`, not a one-time wrap. Helpers that call `regfmt(NULL, ...)` render once in Russian for everybody.
+- Broadcasts where the subject is not the recipient (clan talk, room echoes, announcements). They need a per-viewer primitive that takes a `MultiMessage`, not a one-time wrap. Helpers that call `fmt(NULL, ...)` render once in Russian for everybody.
 - Command keywords in help or usage text. Localize only to words the parser actually accepts (check `dreamland_world/grammar/synonyms.json`, which is JSON5, edit it as text). A dead Ukrainian keyword is an inaccuracy. Add the synonym first.
 
 ## The catalog entry

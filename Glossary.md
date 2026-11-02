@@ -21,7 +21,7 @@
 
 **hometown**. The city a character belongs to. It sets the recall point and where the character reappears after death.
 
-**remort**. Rebirth. A character of level 100 or more can start again with a new body, keeping only the name and gender, the bank balance and quest points. Remort counts feed many formulas. See the in-game help for `remort`.
+**remort**. Rebirth. A character of level 100 or more can start again with a new body, keeping the name, gender, password, settings, the bank balance and quest points, among other things. Remort counts feed many formulas. See the in-game help for `remort`.
 
 **qp**. Quest points, the currency earned from the quest trader's tasks.
 

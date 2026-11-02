@@ -360,14 +360,27 @@ The pairs are Light and Dark, Reason and Rage, Order and Chaos, Nature and Socie
 
 ## Clans
 
-10 clans. File name as the short name, then the long name in three languages:
+10 clans. The first table holds the clan names as players see them (`nameEn`, `nameRus`, `nameUa` in the clan file, nominative form). The second holds the long names (`longNameEn` and its Russian and Ukrainian twins). Both tables use the file name (without `.xml`) as the key.
 
-| Clan | EN | RU | UA |
+| File | EN | RU | UA |
+|---|---|---|---|
+| artificer | Artificers | Артель | Артіль |
+| battlerager | Battleragers | Клан Ярости | Клан Ярості |
+| chaos | Chaos Circle | Круг Хаоса | Коло Хаосу |
+| flowers | Flower Children Commune | Коммуна Детей Цветов | Комуна Дітей Квітів |
+| ghost | Ghosts Clan | Клан Призраков | Клан Привидів |
+| invader | Invaders Cabal | Кабал Захватчиков | Кабал Загарбників |
+| knight | Knights Order | Орден Рыцарей | Орден Лицарів |
+| lion | Lions Pride | Прайд Львов | Прайд Левів |
+| ruler | Rulers Order | Орден Правителей | Орден Правителів |
+| shalafi | Shalafi Order | Орден Шалафи | Орден Шалафі |
+
+| File | EN | RU | UA |
 |---|---|---|---|
 | Artificer | Free Artificers' Guild | Вольная Артель Мастеров | Вільна Артіль Майстрів |
 | Battlerager | Masters of Martial Arts | Мастера Боевых Искусств | Майстри Бойових Мистецтв |
 | Chaos | Barons and Baronesses of Chaos | Бароны и Баронессы Хаоса | Барони і Баронеси Хаосу |
-| Flower Children | Pacifists and Herbalists | Пацифисты и травоведы | Пацифісти і травники |
+| Flowers | Pacifists and Herbalists | Пацифисты и травоведы | Пацифісти і травники |
 | Ghost | Ghosts of the Past | Призраки Прошлого | Привиди Минулого |
 | Invader | Evil Cabal of the Unknown Land | Кабал Зла из Неизвестной Земли | Кабал Зла з Невідомої Землі |
 | Knight | Defenders of Good and Light | Защитники Добра и Света | Захисники Добра і Світла |

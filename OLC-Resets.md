@@ -67,7 +67,7 @@ When an area resets, every room of the area runs its list from top to bottom.
 
 Conditions that apply to a whole room:
 
-- A line with the flag `never` is skipped by the periodic reset. It runs only on a forced reset (`aedit` `reset` or `redit reset`).
+- A line with the flag `never` is skipped by the periodic reset. It still runs on a forced reset: `aedit` `reset`, `redit reset` and the first reset at every boot. The `always` reset flag is not read by the reset code, so toggling it changes nothing.
 - While a player is in the area, floor items (`drop`) and the contents of containers lying on the floor are not created, and lock states of containers are not restored. Areas with the `popular` or `dungeon` flag ignore this rule. Mobs are created either way.
 - A forced reset ignores the player check.
 
@@ -114,6 +114,7 @@ Every element may also carry `flags`, `rand` and `bestTier`. See [Area-Format](A
 
 ## Pitfalls
 
+- Known limitation: a `<put>` with several vnums is read correctly at boot, but any save (`asave` or the 60 second autosave) of that area writes only the first vnum. The random choice is lost. Edit such lines in the file by hand and do not touch the area in OLC until this is fixed in the engine.
 - A mob that is saved with its room is restored at boot from the saved copy. A new `give` or `equip` line will not reach it, and deleting its `mob` line will not remove it: [OLC-Mobiles](OLC-Mobiles#mobs-that-persist).
 - `give` lines of a mob that is not in the list above them do nothing and print "No Previous Mobile" in the list.
 - `resets <index> obj ... inside` fails if the container prototype is not of type `container`.

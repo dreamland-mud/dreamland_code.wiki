@@ -44,7 +44,7 @@ Windows are in M. The file stores them in centi-M (`min_m`, `max_m`).
 | 4 | uncommon | 0.85 to 1.15 | 2 to 3 | 1 | 35 days |
 | 5 | common | 0.3 to 0.65 | 1 | 1 | none |
 
-- A tier lifetime is the item's timer in game days. The timer runs on the tick, so a day is 1440 ticks.
+- A tier lifetime is the item's timer in real days. The timer counts one-minute ticks, so a day is 1440 ticks. This is not a game day, which is 24 ticks.
 - The tier roll starts at the best tier the source allows and walks down. At each tier the roll passes with that tier's `chance` percent (0, 2, 10, 25, 100). The worst allowed tier always passes. A source may add a per-mille jackpot that jumps to legendary regardless of its window (`random_weapon_tier_range`).
 - `measure.tier_budget` (common .5, uncommon 1, rare 1.5, epic 2.5, legendary 4.5 at reference level 60) is the budget used by scripts that do not roll a window, scaled by `measure.level_curve` (a multiplier by item level, interpolated: 1.5 at levels 1 to 20, 1.2 at 40, 1 at 60, 0.9 at 90).
 - Crafted armor uses its own budgets in centi-M: `craft_piece_budget_cm` for a piece made by a craft profession, `craft_budget_cm` for other generated armor, `enchant_budget_cm` for enchanting, plus `mastery_cm_per_level` per mastery level. The item level cuts those budgets where the loot pool cannot support them (`levelCut`).
@@ -101,7 +101,7 @@ A generated item carries properties that scripts and the advisor read. `measure_
 ## Weights worth knowing
 
 - Melee column, per point: damroll 12, hitroll 6, hp 1, mana 0.1, saves 3. Caster column: damroll 6, hitroll 2, hp 1, mana 0.5, mana gain 0.6, saves 5, spell level 25. These are file values and move when tuned.
-- Affect flags are priced per flag for melee and caster, for example sanctuary 300 in both columns, haste 110 melee and 40 caster. Curses are negative (blind -200, sleep -250). A flag the character can cast on itself counts for 10%.
+- Affect flags are priced per flag for melee and caster, except sanctuary, protect evil, protect good and haste, which are priced by item level from `flags_by_level` (sanctuary at level 60 is 59 melee and 282 caster). The flat `flags` row (sanctuary 300 and 300, haste 110 and 40) is only the fallback when no level is given. Curses are negative (blind -200, sleep -250). A flag the character can cast on itself counts for 10%.
 - Resist, immunity and vulnerability are priced per damage type in `res` as `[resist, immune, vulnerable]`. Weapon immunity is the top at 420 points and a bash vulnerability costs 108. The weights follow how common each damage type is in the world and how dangerous it is, see [Mechanics-Combat](Mechanics-Combat#damage-types-and-immunity). Resists do not stack.
 - An item that casts a spell while worn is scored at the worn price of the spell, not at a flat trigger bonus.
 

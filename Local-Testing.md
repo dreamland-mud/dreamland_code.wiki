@@ -5,6 +5,8 @@
 
 Log in as `Kadm` or `Cadmus` first, see [Local-Setup](Local-Setup). Both carry the `coder` attribute, so every command below is allowed. A normal immortal needs level 110 for `eval` or a Fenia security attribute, and the `coder` attribute for `cs load`.
 
+A fresh server has none of the public Fenia helpers (`.tmp.chance` and the like) until you load them with `cs load`, see [Local-Setup](Local-Setup).
+
 Immortal commands accept English names. The in-game help has the full text: `help <command>`. `wizhelp` lists the immortal commands with a one-line hint each.
 
 ## Find, create, inspect
@@ -17,7 +19,7 @@ load obj 3000
 load obj 3000 50
 ```
 
-`load obj` takes an optional level, up to your trust. A wearable item lands in your inventory, anything else on the floor. A mob appears in your room.
+`load obj` takes an optional level, up to your trust. An item you can pick up lands in your inventory, anything else on the floor. A mob appears in your room.
 
 Find a vnum by name. The search phrase is the whole rest of the line, quotes optional:
 
@@ -126,7 +128,7 @@ force <name> smile
 eval get_char_room("valkyr").interpret("smile")
 ```
 
-`force all <command>` makes everybody do it. Below level 107 `force` works on mobs only. `eval ... .interpret(...)` runs a command as that character, see the API for `interpret_cmd` and `interpret_raw`.
+`force all <command>` makes every player of lower trust do it (it needs trust 105, and skips mobs). Forcing a single player needs trust 106, forcing a mob has no such limit, and you can only force a target of lower trust than yours. `eval ... .interpret(...)` runs a command as that character, see the API for `interpret_cmd` and `interpret_raw`.
 
 ## Lists of commands and abilities
 
@@ -158,7 +160,7 @@ eval ptc(.api())
 
 In order: yourself, a mob in the world, a mob prototype, an item prototype, a string, the root object. `rtapi()` is the same idea for what has been set at run time, for example triggers added by scripts. The generated reference with every field and method is `https://dreamland.rocks/feniaapi.html`. See [Fenia-API](Fenia-API).
 
-Never pass a negative vnum to `get_mob_index` or `get_obj_index`. Older builds crash on it.
+Never pass a negative vnum to an index lookup, see [Troubleshooting](Troubleshooting).
 
 ## Global quests
 

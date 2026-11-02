@@ -48,6 +48,7 @@ Rules:
 | `helps` | standalone help articles | `help` | `abc maxhelp` gives the next free id |
 | `hometowns` | hometowns: altar, recall, pit, limits | `hometown` | |
 | `languages` | in-game languages | `languages` | |
+| `legacy-behaviors` | old-style mob behavior definitions | `loadsave` (`mobilebehaviormanager`) | |
 | `liquids` | liquids | `liquid` | |
 | `notes` | note boards | `note` | the server writes these files |
 | `other-skills` | affect-only skills, set bonuses, tattoo gifts, breath attacks | `skills_loader` | |
@@ -99,7 +100,7 @@ Encoding: XML files declare their own encoding. Nearly all are UTF-8. `bugtracke
 | `apiPort` | HTTP API, 0 turns it off |
 | `bootVersion`, `worldTime`, `merchantBank` | counters the server maintains |
 
-`buildplot` marks a builder server: it turns off hunger and thirst updates.
+`buildplot` marks a builder server: it turns off hunger and thirst updates and mob aggression against players.
 
 ## JSON tunables
 

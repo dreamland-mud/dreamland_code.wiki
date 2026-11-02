@@ -48,7 +48,7 @@ Two folders matter for a local server. `areas.local` has 17 sample zones listed 
 
 ### dreamland_fenia_public
 
-Fenia helpers (`utils/`), one example spell, one example skill command and scripts for two sample zones (`areas/`). It is a library you can read and extend. [Fenia-API](Fenia-API) indexes the helpers. Scripts here are loaded into the running server by name, see [Fenia-Scripts](Fenia-Scripts).
+Fenia helpers (`utils/`), one example spell, one example skill command and scripts for two zones (`areas/`: `midgaard.are` and `under2.are`). It is a library you can read and extend. [Fenia-API](Fenia-API) indexes the helpers. Scripts here are loaded into the running server by name, see [Fenia-Scripts](Fenia-Scripts).
 
 ### mudjs
 
@@ -76,7 +76,7 @@ Dockerfiles for images published on Docker Hub under the `dreamland` user. The i
 
 ## How the pieces mount in a running server
 
-The install step (`make install`) creates a runtime tree. Two repositories are cloned into it by hand.
+The `configure` step creates a runtime tree, copies the default characters and loads the Fenia database seed. Two repositories are cloned into it by hand.
 
 | Path in the runtime tree | Comes from |
 |---|---|

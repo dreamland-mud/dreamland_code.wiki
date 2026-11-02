@@ -61,9 +61,9 @@ Every melee blow that hits goes through one chain in `UndefinedOneHit::canDamage
 bat swarm -> shield block -> blink -> cross block -> parry -> hand block -> dodge
 ```
 
-- Hand block, shield block, cross block and bat swarm are C++. Dodge, blink and parry are skill scripts.
+- Hand block is C++. Shield block, cross block, bat swarm, blink, parry and dodge are skill scripts.
 - Bat swarm checks an affect, not a skill.
-- `getEffective(ch) <= 1` means "has the skill by level but never practised it". A learned skill reads as at least 1 for any available skill, never 0. The C++ defences refuse at 1 or below, so a new defence should do the same.
+- `getEffective(ch) <= 1` means "has the skill by level but never practised it". A learned skill reads as at least 1 for any available skill, never 0. The defences refuse at 1 or below, so a new defence should do the same.
 - NPCs never consult the skill. An NPC's dodge is a flat 50, and NPCs do not hand block. A new gate needs an `is_npc` check.
 - Weak stun halves the chance of dodge, parry, blink and hand block. A full stun makes hand block fail outright. For a character that was stunned this round, `check_stun` has already cancelled the attack.
 - A samurai caught outside a fight can draw and cut before the first blow lands (opener).
@@ -179,8 +179,8 @@ Start from `mlevel` minus a class penalty:
 
 Then, in this order:
 
-1. A cleric with no god casting a prayer takes a penalty of `100 - 2 * mlevel` percent of the level. At zero the prayer is refused.
-2. Members of one clan keep half the penalty.
+1. A character with no religion who casts a prayer keeps only `100 - 2 * mlevel` percent of the level (at level 10, 80 percent). At zero or below the prayer is refused.
+2. Shalafi clan members keep half the penalty (the level is raised to the midpoint with `mlevel`).
 3. The spell craft skill: on success the level goes back to `mlevel`.
 4. Improved maladiction (curses), improved benediction (blessings) and holy remedy (healing and curative spells): on success the level becomes `mlevel` plus the skill divided by 20.
 5. Magic concentrate scales ranged offensive non-prayer spells by distance. The closer the target the stronger.
@@ -188,7 +188,7 @@ Then, in this order:
 7. The intelligence bonus (wisdom for prayers) from `dreamland_world/fight/int_app.json` and `wis_app.json`.
 8. The skill level bonus from equipment and affects.
 
-The result is at least 1. A cast fails at level 0 or below, which only happens through the prayer penalty.
+The result is at least 1. A cast fails at level 0 or below, which happens through the prayer penalty or a negative `skill_level_bonus`.
 
 A spell's `position` field is a minimum position, and the aggressor of a fight usually stays standing, so `position: stand` does not stop casting in combat. To forbid a spell in a fight, check `ch.fighting` in the spell's pre-run script.
 

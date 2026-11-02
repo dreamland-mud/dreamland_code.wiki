@@ -81,7 +81,7 @@ From lowest to highest precedence. Within a row, grouping is left to right unles
 | `<` `>` `<=` `>=` | Order. Defined for numbers and strings only. |
 | `+` `-` | Add, subtract. |
 | `*` `/` `%` | Multiply, integer divide, remainder. Division or remainder by zero throws. |
-| `!` `~` `-` | Unary not, bitwise-not token, minus. |
+| `!` `~` `-` | Unary not, bitwise not, minus. |
 | `.name` `[expr]` `(args)` | Member, index, call. |
 
 Operator behaviour by type, from `register-impl.h`:
@@ -106,7 +106,7 @@ Write explicit comparisons: `if (obj != null)`, `if (obj == null)`. Truthiness i
 - Each function call starts a fresh root scope. The scope holds the parameters, `this`, and the `var` names declared in it. It does not hold the caller's locals.
 - Each `{ }` block, and each `for ... in` loop, opens a nested scope. A `var` inside a block is not visible after it.
 - Redeclaring a `var` in a loop body resets it to `NONE` on each pass.
-- **Reading a name nobody declared** looks for a field of `this` with that name. It gives `NONE` if `this` is an object without that field, so a typo in a variable name is silent. If `this` is `NONE`, as in the body of a bare `.apply(function() { ... })`, the read throws.
+- **Reading a name nobody declared** looks for a field of `this` with that name. It gives `NONE` on a character, item, room or `.Map()` without that field, so a typo in a variable name is silent there. Engine objects such as the spell context throw `Get method not found` instead. If `this` is `NONE`, as in the body of a bare `.apply(function() { ... })`, the read throws.
 - **Assigning a name nobody declared** writes a field on `this`. Inside a trigger that is the mob, item or room, and the field persists in the Fenia database. Declare every local with `var`.
 - `this` is a local. You can read it, pass it, or assign to it. Helper files use `this = .tmp.system;` and then write `sleep = function(t) { ... };` to define fields on that map.
 - Inside spell and skill hooks, `this` is a context object. The names `ch`, `vict`, `level` and so on resolve through the same field fallback. See [Fenia-Skills-and-Spells](Fenia-Skills-and-Spells).
@@ -159,7 +159,7 @@ A string has methods and an index, no fields. Always call a method with parenthe
 
 - `s[i]` and `s.at(i)` give the character at position `i`.
 - `==` is an exact byte comparison. A Cyrillic literal in a UTF-8 script file and a runtime name stored in KOI8-R do not compare equal `(measured live 2026-09-10)`. Match players by a non-name property, or let engine helpers compare.
-- Methods in the engine (from `feniastringext.cpp`): `size`, `empty`, `at`, `substr(offset[, length])`, `split(sep)` (returns a list, default separator is a newline), `replace(old, new)` (replaces **every** occurrence), `trim`, `capitalize`, `upperFirstChar`, `toLower`, `toUpper`, `format(width)`, `quote`, `noun`, `ruscase(case)`, `arguments`, `getOneArgument`, `cutOneArgument`, `strPrefix(str)`, `match(regex)`, `matchCase(regex)`, `matchGroups(pattern)`, `is_name(arg)`, `isName(arg)`, `contains(words)`, `stripColour`, `stripTags`, `isCyrillic`, `isNumber`, `api`.
+- Methods in the engine (from `feniastringext.cpp`): `size`, `empty`, `at`, `substr(offset[, length])`, `split(sep)` (returns a list, default separator is a newline), `replace(old, new)` (replaces **every** occurrence), `trim`, `capitalize`, `upperFirstChar`, `toLower`, `toUpper`, `format(width)`, `quote`, `noun`, `ruscase(case)`, `arguments`, `getOneArgument`, `cutOneArgument`, `strPrefix(str)`, `match(regex)`, `matchCase(regex)`, `matchGroups(pattern)`, `is_name(arg)`, `isName(arg)`, `contains(words)`, `stripColour`, `stripTags`, `isCyrillic`, `isRussian` (deprecated), `isNumber`, `api`.
 - **There is no substring search.** `contains(words)` treats its argument as a list of keywords and checks word prefixes, so `"abcdef".contains("cde")` is false. Use `match("regex")` to test for a substring.
 - `is_name` and `isName` are different. `a.is_name(b)` asks whether the words of `a` are prefixes of words in `b` (the keyword test used for command words). `a.isName(b)` asks whether the words of `b` are whole words in `a`.
 - Regular expressions are POSIX extended. `match` ignores case, `matchCase` does not. `matchGroups(pattern)` returns groups 1 to n **in reverse order**, the last group first.

@@ -95,7 +95,7 @@ Examples, with the arguments each one needs:
 Воры ограбили {W%1$#C4{x, и теперь %1$P1 нуждается в помощи.
 ```
 
-In order, the lines mean: "The evil werewolf is poisoned by venom from Gregory's dagger" (arguments: owner, victim, weapon). "You have 18 practices and 2 training sessions" (arguments: two numbers, the endings follow the count). "A character bumps their forehead on the door" (arguments: character, a door name pad). "Thieves robbed X, and now he needs your help" (argument: the thief, `#` shows the name even if the viewer cannot see him).
+In order, the lines mean: "The evil werewolf is poisoned by venom from the thorn dagger" (arguments: owner, victim, weapon). "You have 18 practices and 2 training sessions" (arguments: two numbers, the endings follow the count). "A character bumps their forehead on the door" (arguments: character, a door name pad). "Thieves robbed X, and now he needs your help" (argument: the robbed victim, `# shows the name even if the viewer cannot see him).
 
 `%I` is the Russian and Ukrainian rule. English text must not use it: `%I` is right at 1, 2 and 5 but wrong from 21 up ("21 minute"). For English use `%g`, which picks slot 0 for 0, slot 1 for 1 and slot 2 for anything above. The Slavic pattern `A|B|B` becomes `B|A|B`, so "1 minute, 2 minutes" is written `%1$d minute%1$gs||s`.
 

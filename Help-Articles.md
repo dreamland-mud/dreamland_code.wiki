@@ -9,7 +9,7 @@
 |---|---|---|
 | `dreamland_world/helps/*.xml` | `Help` (standalone) | game concepts, lore, clans, religions overview, quests, immortal docs. Files: `help`, `anatolia`, `clan`, `group`, `quest`, `religion`, `immort`. |
 | Skill, spell and craft XML in `dreamland_world` (`generic-skills`, `clan-skills`, `other-skills`, `card-skills`, `craft-skills`, `race-aptitudes`) | `SkillHelp` | one skill or spell |
-| `dreamland_world/commands/*.xml` | `CommandHelp` (`LanguageHelp` for ancient languages) | one command |
+| `dreamland_world/commands/*.xml` | `CommandHelp` | one command |
 | `dreamland_world/socials/`, `races/`, `religions/`, `professions/`, `skill-groups/`, `craft-professions/`, `behaviors/`, `languages/`, `notes/` | `SocialHelp`, `RaceHelp`, `ReligionHelp`, `ProfessionHelp` and `ClassSkillHelp`, `SkillGroupHelp`, `CraftProfessionHelp`, `BehaviorHelp`, `LanguageHelp`, `NoteHelp` | the thing the file defines |
 | The `<helps>` section of an area file | `AreaHelp` | the zone article (lore) and other area-local articles |
 
@@ -96,7 +96,7 @@ Player categories, in display order: `start`, `char`, `combat`, `skills`, `magic
 | `comm` | Communication and settings | channels, configs |
 | `socials` | Socials | emotes |
 
-Non-player keys exist for articles that stay reachable by keyword and link but never appear in an index: `imm`, `credits`, `engine`, `deprecated`.
+Non-player keys exist for articles that stay reachable by keyword and link but never appear in an index: `imm`, `credits`, `engine`, `deprecated`. Do not change `level` on an `engine` article, the login flow reads those articles directly.
 
 How the category is decided, in this order:
 
@@ -105,7 +105,7 @@ How the category is decided, in this order:
 3. The labels the engine assigns itself when it loads the article: `spell` gives `magic`, `social` gives `socials`, `race` or `raceaptitude` gives `races`, `religion` gives `gods`, `class` or `skillgroup` gives `classes`, `craft`, `craftskill` or `item` gives `items`, `clanskill`, `cardskill`, `language` or `skill` gives `skills`, `area` gives `world`, `clan` gives `society`. The order matters: a spell also carries `skill`, so `spell` is tested first.
 4. A label ending in `-skills` gives `classes`.
 
-So embedded articles need no label. Only standalone concept and command articles are labelled by hand. Engine labels (`spell`, `cmd`, `race`, the command categories) cannot be removed by editing XML and should not be written there. Two facet tokens are written by hand after the category: `clan` (the filter `help clan <word>` depends on it) and `hub`.
+So embedded articles need no label. Only standalone concept and command articles are labelled by hand. Engine labels (`spell`, `cmd`, `race`) cannot be removed by editing XML and should not be written there. Two facet tokens are written by hand after the category: `clan` (the filter `help clan <word>` depends on it) and `hub`.
 
 The category display names are data in `plug-ins/comm/helpcategory.cpp`. The website and the in-game browser use the same resolver.
 
@@ -126,7 +126,7 @@ The article classes compose parts of the text, so do not type them:
 
 The metadata block is built from `help_meta_line(label, value)`, which makes `"  * Label: value"` lines. A run of these lines becomes a real list on the website, so a screen reader announces it as a list. The help pipeline never wraps. Clients wrap, the server never inserts a newline.
 
-Titles of composed articles are the entity's own name, so fix them in the entity (`<name l="ua">` of the skill, the command, the race, the area). An authored `<title l>` must exist in all three languages or in none. A standalone `Help` node with no title falls back to a block of all its keywords in capitals, so every new standalone article needs an authored trilingual title.
+Titles of composed articles are the entity's own name, so fix them in the entity (`<name l="ua">` of the skill, the command, the race, the area). An authored `<title l>` must exist in all three languages or in none. A standalone `Help` node with no title falls back to a block of all its keywords in capitals, so every new standalone article needs an authored trilingual title. Format: `Topic: subtopic`, sentence case, no trailing period, no colour codes, at most 60 characters. Command articles share a prefix word per category (for example `Combat: ...`), keep it consistent with the category name.
 
 ## Writing the body
 
@@ -181,20 +181,20 @@ Join only a prose line that does not end a sentence and whose next line starts i
 - The anchor is in the language of the surrounding text, declined to fit the sentence, and matches how the target names the thing in that language. Check the target's keyword in that language first.
 - Every `{hh<id>` must resolve. If there is no article to link, add the term to an existing article's `<extra>` or create the article.
 - Do not link a hub for a passing mention. Every body link is an inbound edge for the automatic "See also" of the target.
-- Do not write a "See also" line. Use the `seealso` attribute.
+- Do not write a "See also" line. Use the `seealso` attribute, and do not list an id there that the body already links.
 
 ### Keywords
 
 - Standalone and zone articles: every language that has a body has a keyword element in the same language. `<extra>` synonyms are recommended.
-- Embedded articles get their keywords from the names of the thing. Add a `<keyword l>` only for real synonyms. Today the engine adds the English and Russian names automatically, so check that the Ukrainian name is findable.
+- Embedded articles get their keywords from the names of the thing. Add a `<keyword l>` only for real synonyms. The engine adds the names and aliases of the entity in all three languages.
 - Lower case, multi-word phrases in single quotes, one language per element.
 
 ## Help ids
 
 Every article id is a global number shared by all homes, including area helps. The rules:
 
-- Pick a free id: the highest id in use anywhere plus one. Take it from the full set of loaded articles, not from a scan of one repository. A repository is not the whole set (other homes and in-game edits may hold ids you cannot see). Check again right before you merge, a parallel change may have taken it.
-- Never reuse an id, not even of a deleted article. Never change the id of an existing article. Links, `seealso`, `ref`/`refby` and saved scripts point at it.
+- Pick a free id with the coder command `abc maxhelp`. It prints the highest id in use and the next free id, computed from all loaded articles (the first gap in the numbering, or the highest plus one when there is none). Use the printed next free id, not a scan of one repository, which is not the whole set (other homes and in-game edits may hold ids you cannot see). Run it again right before you merge, a parallel change may have taken the id.
+- Never reuse the id of an article you deleted, old links and saved scripts may still point at it. If `abc maxhelp` offers a gap you suspect is such an id, take the highest id plus one instead. Never change the id of an existing article. Links, `seealso`, `ref`/`refby` and saved scripts point at it.
 - A duplicate id stops the load: `HelpManager::registrate` logs the clash and throws `Duplicate help ID`. At boot or at a plugin reload this is a crash.
 - A skill that has a spell, an affect handler or a skill command takes the identity of that handler from its help id: `(help id << 4) | 5` for the spell, `| 6` for the affect handler, `| 7` for the command. Scripts and saved data are bound to that number. A skill with such a handler and no help id throws "ID not found or zero" and the boot loops.
 - So never delete a skill's help, never move it to another file, never renumber it. Hide it with a high `level` (the corpus uses 102 and above), and link to it from elsewhere if the text is needed there.

@@ -62,6 +62,7 @@ A task that re-queues itself with `putTaskInSecond(n)` runs after `n` seconds (`
 | 20 pulses (5 s) | `room_saving` | writes the items and saved mobs of rooms marked dirty |
 | 49 pulses (about 12 s) | `room_affect_update` | `onUpdate` of room affects (the plague spreading and similar) |
 | 240 pulses (1 tick) | tick sweeps | see the next section |
+| 4 pulses (1 s) | hit point, mana and move regeneration | `CharacterParamsUpdateTask`, a per-character round task that re-queues itself every second |
 | 440 pulses (110 s) | `area_update` | area `onUpdate`, reset bookkeeping, see [Area resets](#area-resets) |
 | 2400 pulses (10 min) | perf dump | per-block timing counters to the log |
 | 3600 s (real) | hourly task | `hourly()` of object and mob behaviors |

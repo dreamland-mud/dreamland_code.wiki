@@ -36,7 +36,7 @@ Area XML is converted to KOI8-U on load, and a character that has no KOI8-U equi
 
 A hyphen inside a compound word, with no spaces, stays as it is: `north-east`.
 
-In element text, write raw characters. Do not use `&quot;`, `&apos;` or `&gt;`. Only `&lt;` and `&amp;` stay escaped, otherwise the XML parser breaks. Clients render entity escapes literally.
+In element text, write raw characters. Do not use `&quot;`, `&apos;` or `&gt;`. Only `&lt;` and `&amp;` stay escaped, otherwise the XML parser breaks. The parser does decode them, but the server writes text back escaping only `&` and `<`, so any other entity is rewritten as the raw character on the next save and shows up as noise in every diff.
 
 ## Ukrainian and Russian spelling
 

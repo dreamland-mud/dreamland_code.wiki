@@ -113,7 +113,7 @@ Shutdown: the reboot command or a shutdown file sets a flag, the loop ends, play
 - `interpret(ch, line)` runs a full command line with every gate. `interpret_cmd(ch, name, fmt, ...)` finds a command and runs its dispatch (position, stun, charm, ghost checks) with a printf-style argument. `interpret_raw` finds the command and calls its entry point directly, with no gate at all. Use `interpret_cmd` when you delegate on behalf of a player. The format argument of both is a libc format, never pass player text as the format.
 - `arg_is(arg, "keyword")` is true when the typed argument is a prefix of the keyword or of any synonym in `dreamland_world/grammar/synonyms.json`. A keyword that is unknown to the table logs an error on every call, so add it first. Use `arg_is_strict` for whole words.
 - Any C++ loop that hands items one by one to a handler that fires triggers must recheck that the actor, the target and the room are still alive after every item, because a trigger may extract either party. Compare the room as well as the dead flag: an extracted character has its room pointer cleared and its dead flag reset.
-- Parsing a player-typed number: `DLString::toInt()` throws on overflow, and nothing on the command path catches it, so `command 9999999999` would end the process. Bound the length (seven digits cover every vnum) before you convert. `isNumber()` accepts a leading minus.
+- Parsing a player-typed number: `DLString::toInt()` throws on overflow, and nothing on the command path catches it, so an oversized number typed as an argument must never reach it unchecked. Bound the length (seven digits cover every vnum) before you convert. `isNumber()` accepts a leading minus.
 
 ## Fenia in the engine
 

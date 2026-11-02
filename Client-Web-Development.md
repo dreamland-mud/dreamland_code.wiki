@@ -46,7 +46,7 @@ The server address is the `wsUrl` constant at the top of `src/websock.js`:
 
 - Default: the public game server.
 - Open the page with `#build` in the address to connect to the build server (the sandbox where builders and scripters work). Ask the team for a builder character first, see [Building](Building).
-- For a server on your machine, change `wsUrl` to `ws://localhost:1234`. A local server listens on 1234 for WebSocket clients (`dreamland_world/ports/1234.xml`) and ignores the URL path. Setup is in [Local-Setup](Local-Setup).
+- Local play is not supported through this client. The web client expects the full nanny dialogue of the live server, which a stock local server does not provide, and the client source says the local WebSocket on 1234 stalls at login. Use telnet on port 9000 (or the backdoor on 9001) for a server on your machine, see [Local-Setup](Local-Setup).
 
 ### Build
 

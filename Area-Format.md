@@ -84,7 +84,7 @@ Names of mobs, objects and doors in Russian and Ukrainian are written in a compa
 The words a player types to address something.
 
 - **Mobs, objects and exits.** One `<keyword l="...">` element per language, each with all its aliases separated by spaces. Every language is matched by itself, so a Ukrainian player types the Ukrainian words.
-- **Extra descriptions are the opposite.** An extra description has exactly one `<keyword>` element with no `l` attribute, and it holds the words of all languages: `<keyword>tablet табличка</keyword>`. Several `<keyword l=...>` elements on one extra description are merged into one string and all but one are lost on the next save.
+- **Extra descriptions are the opposite.** An extra description has exactly one `<keyword>` element with no `l` attribute, and it holds the words of all languages: `<keyword>tablet табличка</keyword>`. Several `<keyword l=...>` elements on one extra description are not merged. Only one of them survives the next save.
 - **Extra exits** have per-language keywords, set in the extra exit editor.
 
 ### Gender
@@ -111,7 +111,7 @@ Inside `<rooms>`, one `<node name="vnum">` per room.
 | `flags` | Room flags (`? room_flags`). |
 | `healRate`, `manaRate` | Regeneration percent, 100 if absent. |
 | `liquid` | The liquid of a water room. |
-| `clan`, `guilds` | Entry limits by clan and by class. |
+| `clan`, `guilds` | `guilds` limits entry by class. `clan` marks clan territory (no `quit` for outsiders) and does not block entry by itself. |
 | `smell`, `sound` | Per language. |
 | `exits` | Compass exits, see below. |
 | `extraExits` | Other exits, see below. |
@@ -148,7 +148,8 @@ Inside `<mobiles>`, one `<node name="vnum">` per mob prototype. Elements:
 | Element | Meaning |
 |---|---|
 | `keyword`, `short_descr`, `long_descr`, `description`, `smell` | Per language. |
-| `level`, `alignment`, `group`, `wealth`, `hitroll` | Numbers. |
+| `level`, `alignment`, `group` | Numbers. |
+| `wealth`, `hitroll` | Numbers in the file, but derived from level and tier at boot: [OLC-Mobiles](OLC-Mobiles#what-is-derived-and-what-you-set). |
 | `race` | Race name. |
 | `sex`, `size`, `start_pos`, `default_pos`, `dam_type`, `material` | Single values. |
 | `tier`, `tierStyle` | Combat tier and style, see [OLC-Mobiles](OLC-Mobiles#tiers). |
@@ -156,6 +157,8 @@ Inside `<mobiles>`, one `<node name="vnum">` per mob prototype. Elements:
 | `affects`, `professions`, `practicer`, `religion`, `clan`, `behaviors` | Names from a registry: `<affects registry="skill">swim</affects>`. |
 | `hit`, `mana`, `damage`, `ac` | Present in files, and overwritten at boot from level and tier: [OLC-Mobiles](OLC-Mobiles#what-is-derived-and-what-you-set). |
 | `spec`, `behavior` | Legacy special function and legacy behavior XML. |
+| `affectsDel` (`noaffects`) | Affects removed from the race defaults. |
+| `gram_number` | Grammatical number, written only when it is not singular. |
 | `reviewed` | Sets whose removals are honored. |
 | `props` | JSON properties of behaviors. |
 

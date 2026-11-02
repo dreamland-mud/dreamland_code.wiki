@@ -62,6 +62,7 @@ Fired for the mob the trigger sits on. The first argument is that mob (`mob`). S
 | `onCheckAssist` | `mob, fch, victim` | bool | fch fights victim next to the mob. `true` makes the mob join fch. Mobs only. |
 | `onCommand` | `mob, actor, cmdName, cmdArgs` | bool | actor tries a command in the mob's room. `true` blocks the command. |
 | `onDeath` | `mob, killer` | bool | The mob is about to die. `true` cancels the standard death handling. |
+| `onEditorSave` | `ch, text` | ignored | A web editor save is passed to Fenia for the character. Instance form on a player's wrapper. |
 | `onEmote` | `mob, ch, txt` | ignored | ch emoted in the mob's room. |
 | `onEntry` | `mob` | bool | The mob entered a room. |
 | `onExtract` | `mob, count` | bool | The mob is about to be removed from the world. count is always 1 in the current code. |
@@ -197,6 +198,7 @@ Rooms have no prototype wrapper: the trigger sits on the room itself and `this` 
 
 An affect handler belongs to a skill or spell name: `.AffectHandler("poison").onUpdateChar = function(ch, af) { ... }`. The triggers run for affects hanging on a character, an item or a room.
 
+- Inside an affect trigger `this` is the affect handler itself, not the character, item or room.
 - A handler that returns `false` lets the built-in C++ handler for that affect run next. Return `true` to replace it.
 - Several affects of the same type with the same remaining duration in a row fire the handler **once**, not once per affect. This applies to every affect trigger.
 - `onDescr` replaces the room description. It gets the viewer, not the room (use `ch.in_room`). Return the old text plus your addition. An empty result means "no change".
@@ -207,7 +209,7 @@ An affect handler belongs to a skill or spell name: `.AffectHandler("poison").on
 | `onDescr` | `ch, af, roomDescription` | string | A room affect. The room description is being shown to ch. Return the old description plus your addition. Returning less wipes the text. |
 | `onDispel` | `ch, af` | bool | An attempt to dispel the affect from ch. |
 | `onEntryChar` | `ch, af` | bool | The character carrying the affect entered a room. |
-| `onEntryRoom` | `room, af, walker` | bool | walker entered the room that carries the affect. |
+| `onEntryRoom` | `room, af, walker, movetype, danger` | bool | walker entered the room that carries the affect. |
 | `onFightChar` | `ch, af, victim` | bool | Every combat round while ch fights victim. |
 | `onGet` | `obj, af, ch` | bool | ch picked up the item that carries the affect. |
 | `onGive` | `obj, af, ch, victim` | bool | ch is about to hand the item that carries the affect to victim. |
@@ -242,11 +244,13 @@ An affect handler belongs to a skill or spell name: `.AffectHandler("poison").on
 
 ## Channel triggers
 
-The area-wide channels call a trigger named after the channel on every character, every mob prototype and every carried item in the area. The channel `yell` calls `onYell(ch, text)` and the immortal `zecho` calls `onZecho(ch, text)`. For prototypes the first argument is the mob or item. Because this walks the whole area, keep these handlers cheap.
+The area-wide channels call a trigger named after the channel on every character, every mob prototype and every carried item in the area. The channel `yell` is meant to call `onYell(ch, text)` and the immortal `zecho` to call `onZecho(ch, text)`. For prototypes the first argument is the mob or item. Because this walks the whole area, keep these handlers cheap.
+
+Known engine bug: the trigger name is built once, from whichever area channel is used first after the plugin loads, and then reused by every area channel. If `yell` is used first, `zecho` calls `onYell` too, and the reverse. Do not rely on `onZecho` and `onYell` being told apart until this is fixed.
 
 ## Fired by command scripts
 
-Some commands are written in Fenia, and they fire triggers by calling `x.trigger("Name", args...)`. The instance handler gets the arguments verbatim. The prototype handler gets the entity first. The names and arguments below are what the shop, train, practice, repair, drink, fill, pour and vomit scripts pass. The templates in `fenia.examples` show the shape for several of them.
+Some commands are written in Fenia, and they fire triggers by calling `x.trigger("Name", args...)`. The instance handler gets the arguments verbatim. The prototype handler gets the entity first. The names and arguments below are what the shop, train, practice, repair, services, drink, fill, pour and vomit scripts pass. The templates in `fenia.examples` show the shape for several of them.
 
 | Trigger | Arguments (instance form) | Fired on |
 |---|---|---|
@@ -267,8 +271,9 @@ Some commands are written in Fenia, and they fire triggers by calling `x.trigger
 | `onDrink` | `ch, liqname, amount` | the container drunk from |
 | `onDrinkNear` | `drink, ch, liqname, amount` | items carried by someone who is near a drinker |
 | `onVomit` | `ch` | the character and items they carry |
+| `onHeal` | `ch, argument` | the healer mob, when a client lists services (argument is empty) or after a healing service (argument is the service name) |
 
-`trigger("Get")`, `trigger("Give")` and `trigger("Drop")` on an item run the full engine chain (area quests, behaviors, instance and prototype, affects) instead of just the field lookup. A call such as `obj.trigger("Empty", obj, ...)` with a leading `obj` shifts every argument by one on the instance handler. Only `Get`, `Give` and `Drop` expect the item as first argument.
+`trigger("Get")`, `trigger("Give")` and `trigger("Drop")` on an item run the engine chain instead of just the field lookup. `Give` runs all of it: area quests, behaviors, instance and prototype handlers, affects. `Get` has no Fenia behaviors. `Drop` has no area quests and no affects. A call such as `obj.trigger("Empty", obj, ...)` with a leading `obj` shifts every argument by one on the instance handler. Only `Get`, `Give` and `Drop` expect the item as first argument.
 
 ## Global triggers
 
@@ -308,7 +313,7 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 
 ## AI decisions
 
-The mob AI hands decisions to Fenia through global triggers with an `AI` suffix. C++ keeps the cheap gates that decide **when** a mob should think. The handler decides **what** to do and checks every state itself. The handler returns `true` if it acted. **If nothing is registered for a name, the mob makes no decision at all**: there is no C++ fallback. A handler that throws counts as `false`. A handler that extracts the mob ends the pulse for it.
+The mob AI hands decisions to Fenia through global triggers with an `AI` suffix. C++ keeps the cheap gates that decide **when** a mob should think. The handler decides **what** to do and checks every state itself. The handler returns `true` if it acted. **If nothing is registered for a name, the mob makes no decision at all**: there is no C++ fallback, with two exceptions. With no `onRecallAI` handler the mob is teleported home by the engine. With no `onCastAI` handler a mob that is not a class caster falls back to its C++ fight spec. A handler that throws counts as `false`. A handler that extracts the mob ends the pulse for it.
 
 | Trigger | Arguments |
 |---|---|

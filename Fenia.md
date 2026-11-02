@@ -36,7 +36,7 @@ These rules are collected, with the traps they cause, on [Fenia-Language](Fenia-
 | `dreamland_fenia_public` | The public helper library (`utils/`), a few sample scripts for spells, skills and areas. A local server mounts it at `share/DL/fenia/public`. |
 | the private scripts repository | The shipped game scripts. This wiki describes them by behaviour only. |
 | `dreamland_world/fenia.examples` | Trigger templates. The editors open them when you type `fenia <trigger>`. |
-| `dreamland_world/fenia.local` | Old stand-alone examples, listed below. Files end in `.f++` and are KOI8-R text, except `nanny.f++`. Open them raw and choose the encoding. |
+| `dreamland_world/fenia.local` | Old stand-alone examples, listed below. Files end in `.f++` and are KOI8-R text, except `nanny.f++` and `translit.f++` (UTF-8) and `quest utils.f++` (ASCII). Open them raw and choose the encoding. |
 
 Inside the running game, `cs list` shows every loaded script and `cs list utils` shows the helper files. See [Fenia-Scripts](Fenia-Scripts).
 

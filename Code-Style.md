@@ -132,7 +132,7 @@ if (!still_giving(ch, victim, startRoom))
     break;
 ```
 
-- Never pass a negative vnum to an index lookup (`get_obj_index`, `get_mob_index`). The root functions pass the number to the engine lookup with no range check, and a negative vnum has crashed the server.
+- Never pass a negative vnum to an index lookup (`get_obj_index`, `get_mob_index`). The root functions pass the number to the engine lookup with no range check, and a negative vnum has crashed the server, see [Troubleshooting](Troubleshooting).
 - Weapon generator configs `weapon_names.json` and `weapon_classes.json` must contain the same keys, or the generator fails and an area reset can crash the server (reported crash). Edit both together. See [Data-Configs](Data-Configs).
 
 ## See also

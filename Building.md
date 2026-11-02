@@ -10,6 +10,8 @@
 | Buildplot | Open the web client with `#build` at the end of the address: `https://dreamland.rocks/play/#build`. The client then connects to the buildplot socket instead of the main one. | A separate world with its own characters. Ask the maintainers for a character and a vnum range. |
 | Local server | Build the server and install `dreamland_world` as described in [Local-Setup](Local-Setup). | You are the admin, so no rights to arrange. The world repository ships a small set of demo areas in `areas.local`. |
 
+Builders reach the buildplot only through the web client builder mode above. There is no separate telnet port for it.
+
 The buildplot is not the main world. What you build there stays there until a maintainer brings the area into the main world.
 
 ## Rights
@@ -20,7 +22,7 @@ Three separate gates apply.
 2. **Security.** A character has a security number. 0 means no area editing. 1 to 9 means "only inside my granted vnum ranges". Above 9 means "any area". Only a character with security 100 or more can grant security (`security <player> <number>`) or vnum ranges (`olcvnum`).
 3. **Vnum ranges.** `olcvnum <player> set <min> <max> <security>` grants a range. `olcvnum <player> show` lists them. `olcvnum <player> del <min> <max>` removes one. `olcvnum <player> create` makes a 100-vnum sandbox area named after the player, in a free range at or above vnum 100000.
 
-On the buildplot an administrator can run `profile buildplot <player>` after `profile backup <player>` on the main world. It copies the character over, sets security 99, grants vnum range 1 to 50000 (unless the character already has one) and creates the sandbox area. The command refuses to run on the main world.
+On the buildplot an administrator can run `profile buildplot <player>` after `profile backup <player>` on the main world. It copies the character over, sets security 99, sets Fenia security 110 (it may run Fenia scripts), grants vnum range 1 to 50000 (unless the character already has one) and creates the sandbox area. The command refuses to run on the main world.
 
 Details of each command: [OLC](OLC#security-and-olcvnum).
 
@@ -28,7 +30,7 @@ Details of each command: [OLC](OLC#security-and-olcvnum).
 
 ```text
 alist
-aedit 3000
+aedit <area number from alist>
 redit create next
 medit create next
 oedit create next
