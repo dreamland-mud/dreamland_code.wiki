@@ -7,7 +7,7 @@
 
 `mudjs` is the browser client served at `https://dreamland.rocks/play`. It is public: `github.com/dreamland-mud/mudjs`, GPL-3.0. Players get a terminal with clickable output, side panels (location, group, affects, quest, who, weather), a graph map with search, chat frames, a help sheet, settings with aliases, macros, triggers and sounds, and a login roster. The wire format is described in [Client-Web-Protocol](Client-Web-Protocol).
 
-Stack, from `package.json`: React 18, Redux, Vite 6, MUI 5, Bootstrap 4 and jQuery (the terminal and tag code is still jQuery), Monaco for the script editor, d3 and three for the map. Vite 6 needs Node 18 or newer.
+Stack, from `package.json`: React 18, Redux, Vite 6, MUI 5, Bootstrap 4 and jQuery (the terminal and tag code is still jQuery), Monaco for the script editor, d3 and three for the map. The project needs Node 20.19 or newer (sass and its dependencies require it), the deploy uses 22.
 
 Two branches exist:
 

@@ -74,7 +74,7 @@ A maintainer reviews and merges your pull request.
 | A header | Rebuild from the top of the build directory | yes |
 | Config and help files in `dreamland_world` | `plugin reload most` for files a plugin reads at load. Which reload covers which file is listed on [Data-Configs](Data-Configs) | sometimes |
 | Zone files | Read once at boot | yes |
-| Public Fenia | `cs load public/<path>` as a coder character, for example `cs load public/utils/chance`. The name is resolved under `feniaScriptDir` from `etc/dreamland.xml`. With the stock template (`share/DL/fenia.local`) the command fails with `Error loading codesource`, so first point `feniaScriptDir` at `share/DL/fenia` (unverified, derived from the code, not run), see [Local-Setup](Local-Setup) | no |
+| Public Fenia | `cs load public/<path>` as a coder character, for example `cs load public/utils/translit` (some public helpers call private namespaces and do not run on a local server). The name is resolved under `feniaScriptDir` from `etc/dreamland.xml`. With the stock template (`share/DL/fenia.local`) the command fails with `Error loading codesource`, so first point `feniaScriptDir` at `share/DL/fenia` (unverified, derived from the code, not run), see [Local-Setup](Local-Setup) | no |
 | Fenia you type in game | `cs web` or `cs paste`, then `cs post` | no |
 
 `plugin reload` takes `all`, `most`, `changed` or one plugin name:

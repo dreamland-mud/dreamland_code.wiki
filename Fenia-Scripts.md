@@ -88,7 +88,7 @@ From the command help in `ccodesource.cpp`.
 | `areas/<area file>.are/<name>` | Shared code for one area |
 | `<folder>/<name>` and `<folder>/<sub>/<name>` | Everything else, for example `utils/<topic>` helper files |
 
-A leading `public/` marks a script that belongs to the public repository. Names may contain spaces and, in helper files, a literal colon and space (`utils/object: dimensions`). Quote such paths in a shell.
+A leading `public/` marks a script that belongs to the public repository. Names may contain spaces and, in helper files, a literal colon and space (`utils/object: dimensions`). Quote such paths in a shell. In game, `cs load` takes the rest of the line as the name, so type it without quotes.
 
 Several helper files can fill one `.tmp.<namespace>`. A single trigger file can also arm more than one method on the same prototype, so read a whole file before saying a prototype has "only" one trigger.
 

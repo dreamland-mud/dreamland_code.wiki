@@ -9,7 +9,7 @@ Build and install commands: [README.md](https://github.com/dreamland-mud/dreamla
 
 | Environment | Notes |
 |---|---|
-| Ubuntu 18.04 or 20.04, real machine or VM | The reference setup. gcc 9 or any compiler with C++17 |
+| Ubuntu 18.04 or 20.04, real machine or VM | The reference setup. gcc 9 or newer (the build uses gcc-only flags) |
 | Docker | `Dockerfile.localbuild` (Ubuntu 20.04 build container with ccache) and `Dockerfile.localrun` (runtime container) in `dreamland_code` |
 | Windows | Ubuntu under WSL 2, edited from VS Code. See below |
 | Gitpod | `.gitpod.yml` and `Dockerfile.gitpod` in `dreamland_code`. Opens ports 9000, 9001 and 1234 |
@@ -82,7 +82,7 @@ Remove the word from `options` to test the game as players see it.
 
 ## Logging
 
-Without `logPattern` the server writes its log to standard output. To log to files add a line to `etc/dreamland.xml`:
+Without `logPattern` the server writes its log to standard output. To log to files, stop the server and add a line to `etc/dreamland.xml` (the server writes its in-memory config back every tick and at shutdown, so edits made while it runs are lost):
 
 ```xml
 <logPattern>var/log/%Y%m%d-%H%M%S.log</logPattern>
@@ -158,7 +158,7 @@ Reload rules:
 - Never reload after a change to a core header while the old core is still running. The new plugins expect the new core layout and the reload fails or crashes. Restart instead. The same applies when a plugin starts calling a new function from a plugin that `most` skips.
 - After any reload, read the log for `Exception loading` or `undefined symbol`, and for a `load [<name>] so` line per plugin.
 
-`cs load <name>` reads a script from `feniaScriptDir`, and a name starting with `public/` is looked up in a `public` folder inside that directory. The stock template puts `feniaScriptDir` at `share/DL/fenia.local`, while the README clones the public repository to `share/DL/fenia/public`. With the stock template `cs load public/utils/chance` therefore fails. To load public scripts by name, point `feniaScriptDir` at `share/DL/fenia` (unverified, derived from the code, not run). The seeded Fenia database holds only the system, Russian and nanny scripts, so the public helpers (`.tmp.chance` and others) are absent until you load them. See [Fenia-Scripts](Fenia-Scripts).
+`cs load <name>` reads a script from `feniaScriptDir` (read at boot, so stop the server before you change it), and a name starting with `public/` is looked up in a `public` folder inside that directory. The stock template puts `feniaScriptDir` at `share/DL/fenia.local`, while the README clones the public repository to `share/DL/fenia/public`. With the stock template `cs load public/utils/chance` therefore fails. To load public scripts by name, point `feniaScriptDir` at `share/DL/fenia` (unverified, derived from the code, not run). The seeded Fenia database holds only the system, Russian and nanny scripts, so the public helpers (`.tmp.chance` and others) are absent until you load them. See [Fenia-Scripts](Fenia-Scripts).
 
 ## Windows with WSL 2
 
