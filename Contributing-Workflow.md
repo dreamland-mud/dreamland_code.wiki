@@ -1,6 +1,6 @@
 > **TL;DR:** Fork, branch, change, open a pull request, keep your fork in sync with `upstream`. Everything that goes into git is in English. How a change reaches a running game depends on what you touched: a plugin needs a rebuild and a reload, the core needs a restart, zone files load at boot, public Fenia hot-reloads.
 > **Use when:** you are about to send your first pull request, or you changed something and need to see it in a local game.
-> **Source of truth:** `dreamland_code/plug-ins/admin/cplugin.cpp` (`plugin reload`), `dreamland_code/plug-ins/feniaroot/ccodesource.cpp` (`cs load`), `dreamland_code/README.en.md`, `dreamland_world/scripts/`
+> **Source of truth:** `dreamland_code/plug-ins/admin/cplugin.cpp` (`plugin reload`), `dreamland_code/plug-ins/feniaroot/ccodesource.cpp` (`cs load`), `dreamland_code/README.md`, `dreamland_world/scripts/`
 > **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b
 
 Build commands live in the repository README, next to `configure.ac`. This page covers what happens after you can build. Environments and ports are on [Local-Setup](Local-Setup).

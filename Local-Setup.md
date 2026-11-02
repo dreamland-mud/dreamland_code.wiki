@@ -1,9 +1,9 @@
 > **TL;DR:** Build the server on Ubuntu 18.04 or 20.04 with gcc 9 or newer, install it into a runtime directory, clone `dreamland_world` and `dreamland_fenia_public` into it and start `bin/dreamland etc/dreamland.xml`. You get ports 9000, 9001 and 1234 and two administrator characters. This page covers environments, the runtime layout, ports, logging in and what to rebuild or reload after a change. The build commands themselves are in the README.
 > **Use when:** you set up a local server, you cannot log in, or you changed something and do not know whether to rebuild, reload or restart.
-> **Source of truth:** `dreamland_code/README.en.md`, `dreamland_code/configure.ac`, `dreamland_code/etc/dreamland.xml.template`, `dreamland_code/admin/acinclude.m4.in`, `dreamland_code/admin/drone-build.sh`, `dreamland_code/src/dreamland.cpp`, `dreamland_code/src/plugin/pluginmanager.cpp`, `dreamland_code/plug-ins/iomanager/backdoorhandler.cpp`, `dreamland_world/ports/`
+> **Source of truth:** `dreamland_code/README.md`, `dreamland_code/configure.ac`, `dreamland_code/etc/dreamland.xml.template`, `dreamland_code/admin/acinclude.m4.in`, `dreamland_code/admin/drone-build.sh`, `dreamland_code/src/dreamland.cpp`, `dreamland_code/src/plugin/pluginmanager.cpp`, `dreamland_code/plug-ins/iomanager/backdoorhandler.cpp`, `dreamland_world/ports/`
 > **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b
 
-Build and install commands: [README.en.md](https://github.com/dreamland-mud/dreamland_code/blob/master/README.en.md). A Russian version is `README.md` in the same repository. This page does not repeat them. It adds what the README leaves out.
+Build and install commands: [README.md](https://github.com/dreamland-mud/dreamland_code/blob/master/README.md). This page does not repeat them. It adds what the README leaves out.
 
 ## Pick an environment
 

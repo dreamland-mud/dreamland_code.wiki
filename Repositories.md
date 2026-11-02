@@ -1,6 +1,6 @@
 > **TL;DR:** DreamLand lives in about a dozen repositories under the `dreamland-mud` GitHub organization. The engine, the configuration, the public Fenia library, the web client and the site are public. The full set of zones and the private Fenia scripts are not, and a local server runs on a small public sample instead.
 > **Use when:** you need to know where a kind of change goes, which repository to clone, or how the pieces are laid out in a running server.
-> **Source of truth:** `dreamland_code/etc/dreamland.xml.template`, `dreamland_code/configure.ac`, `dreamland_code/README.en.md`, the README of each repository, `mudjs/vite.config.js`
+> **Source of truth:** `dreamland_code/etc/dreamland.xml.template`, `dreamland_code/configure.ac`, `dreamland_code/README.md`, the README of each repository, `mudjs/vite.config.js`
 > **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b, mudjs 990bf6d, dreamland_web 9bf2c2d, dreamland_mudlet b18afc2
 
 All public repositories are at `https://github.com/dreamland-mud/<name>`. Default branch is `master` unless the table says otherwise.
@@ -36,7 +36,7 @@ Two other private repositories hold hosting configuration and maintainer tooling
 
 The engine. `src/` is the core library (`libdreamland`) with the XML layer, the scheduler, the Fenia interpreter, the localization primitives and the basic world objects. `plug-ins/` holds 53 plugin directories: command handlers, combat, the OLC editors, the Fenia bindings, I/O and so on. Plugins load and reload at run time, the core does not. See [Engine-Architecture](Engine-Architecture).
 
-The repository also has `etc/dreamland.xml.template` (server config), `libexec/plugin.xml.template` (plugin load order), `admin/` (default characters, the Fenia database seed, build scripts), `Dockerfile.localbuild`, `Dockerfile.localrun`, `Dockerfile.gitpod`, `.gitpod.yml` and `.drone.yml`. Build commands are in `README.en.md`. Environments are on [Local-Setup](Local-Setup).
+The repository also has `etc/dreamland.xml.template` (server config), `libexec/plugin.xml.template` (plugin load order), `admin/` (default characters, the Fenia database seed, build scripts), `Dockerfile.localbuild`, `Dockerfile.localrun`, `Dockerfile.gitpod`, `.gitpod.yml` and `.drone.yml`. Build commands are in `README.md`. Environments are on [Local-Setup](Local-Setup).
 
 CI is a Drone pipeline on the maintainers' host that rebuilds after each push to `master`. `.travis.yml` and `admin/travis` are legacy.
 
