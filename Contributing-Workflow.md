@@ -1,7 +1,7 @@
 > **TL;DR:** Fork, branch, change, open a pull request, keep your fork in sync with `upstream`. Everything that goes into git is in English. How a change reaches a running game depends on what you touched: a plugin needs a rebuild and a reload, the core needs a restart, zone files load at boot, public Fenia hot-reloads.
 > **Use when:** you are about to send your first pull request, or you changed something and need to see it in a local game.
 > **Source of truth:** `dreamland_code/plug-ins/admin/cplugin.cpp` (`plugin reload`), `dreamland_code/plug-ins/feniaroot/ccodesource.cpp` (`cs load`), `dreamland_code/README.md`, `dreamland_world/scripts/`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b
 
 Build commands live in the repository README, next to `configure.ac`. This page covers what happens after you can build. Environments and ports are on [Local-Setup](Local-Setup).
 
@@ -74,7 +74,7 @@ A maintainer reviews and merges your pull request.
 | A header | Rebuild from the top of the build directory | yes |
 | Config and help files in `dreamland_world` | `plugin reload most` for files a plugin reads at load. Which reload covers which file is listed on [Data-Configs](Data-Configs) | sometimes |
 | Zone files | Read once at boot | yes |
-| Public Fenia | `cs load public/<path>` as a coder character, for example `cs load public/utils/translit` (some public helpers call private namespaces and do not run on a local server). The name is resolved under `feniaScriptDir` from `etc/dreamland.xml`. With the stock template (`share/DL/fenia.local`) the command fails with `Error loading codesource`, so first point `feniaScriptDir` at `share/DL/fenia` (unverified, derived from the code, not run), see [Local-Setup](Local-Setup) | no |
+| Public Fenia | `cs load public/<path>` as a coder character, for example `cs load public/utils/translit` (some public helpers call private namespaces and do not run on a local server). The name is resolved under `feniaScriptDir` from `etc/dreamland.xml`, which the stock template sets to `share/DL/fenia`. A config made from an older template says `share/DL/fenia.local`, and there the command fails with `Error loading codesource`, see [Local-Setup](Local-Setup) | no |
 | Fenia you type in game | `cs web` or `cs paste`, then `cs post` | no |
 
 `plugin reload` takes `all`, `most`, `changed` or one plugin name:

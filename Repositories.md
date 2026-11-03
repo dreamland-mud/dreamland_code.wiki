@@ -1,7 +1,7 @@
 > **TL;DR:** DreamLand lives in about a dozen repositories under the `dreamland-mud` GitHub organization. The engine, the configuration, the public Fenia library, the web client and the site are public. The full set of zones and the private Fenia scripts are not, and a local server runs on a small public sample instead.
 > **Use when:** you need to know where a kind of change goes, which repository to clone, or how the pieces are laid out in a running server.
 > **Source of truth:** `dreamland_code/etc/dreamland.xml.template`, `dreamland_code/configure.ac`, `dreamland_code/README.md`, the README of each repository, `mudjs/vite.config.js`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b, mudjs 990bf6d, dreamland_web 9bf2c2d, dreamland_mudlet b18afc2
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b, mudjs 990bf6d, dreamland_web 9bf2c2d, dreamland_mudlet b18afc2
 
 All public repositories are at `https://github.com/dreamland-mud/<name>`. Default branch is `master` unless the table says otherwise.
 
@@ -89,7 +89,7 @@ The `configure` step creates a runtime tree, copies the default characters and l
 | `var/db/fenia` | the Fenia database, seeded from `admin/fenia/fenia.dump` |
 | `var/db/player`, `var/db/oldstyle/player` | player files, seeded with two characters |
 
-The paths inside `etc/dreamland.xml` (`tablePath`, `areaDir`, `feniaScriptDir`, `feniaPublicScriptDir`) are relative to the runtime root. The stock template points `areaDir` at `share/DL/areas.local` and `feniaScriptDir` at `share/DL/fenia.local`. The live game points at the full set of zones and the private Fenia scripts instead, which is why a local server shows a much smaller world.
+The paths inside `etc/dreamland.xml` (`tablePath`, `areaDir`, `feniaScriptDir`, `feniaPublicScriptDir`) are relative to the runtime root. The stock template points `areaDir` at `share/DL/areas.local` and `feniaScriptDir` at `share/DL/fenia`. The live game points at the full set of zones and the private Fenia scripts instead, which is why a local server shows a much smaller world.
 
 ## Which repository gets my change?
 

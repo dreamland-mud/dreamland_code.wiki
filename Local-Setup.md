@@ -1,7 +1,7 @@
 > **TL;DR:** Build the server on Ubuntu 18.04 or 20.04 with gcc 9 or newer, install it into a runtime directory, clone `dreamland_world` and `dreamland_fenia_public` into it and start `bin/dreamland etc/dreamland.xml`. You get ports 9000, 9001 and 1234 and two administrator characters. This page covers environments, the runtime layout, ports, logging in and what to rebuild or reload after a change. The build commands themselves are in the README.
 > **Use when:** you set up a local server, you cannot log in, or you changed something and do not know whether to rebuild, reload or restart.
 > **Source of truth:** `dreamland_code/README.md`, `dreamland_code/configure.ac`, `dreamland_code/etc/dreamland.xml.template`, `dreamland_code/admin/acinclude.m4.in`, `dreamland_code/admin/drone-build.sh`, `dreamland_code/src/dreamland.cpp`, `dreamland_code/src/plugin/pluginmanager.cpp`, `dreamland_code/plug-ins/iomanager/backdoorhandler.cpp`, `dreamland_world/ports/`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b
 
 Build and install commands: [README.md](https://github.com/dreamland-mud/dreamland_code/blob/master/README.md). This page does not repeat them. It adds what the README leaves out.
 
@@ -56,7 +56,7 @@ Run these from the runtime directory. See [Repositories](Repositories) for what 
 |---|---|---|
 | `tablePath` | `share/DL` | Root of `dreamland_world` |
 | `areaDir`, `areaListFile` | `share/DL/areas.local`, `area.lst` | Zones to load. The loader adds `.xml`, so the list is `area.lst.xml` |
-| `feniaScriptDir` | `share/DL/fenia.local` | Base for `cs load` |
+| `feniaScriptDir` | `share/DL/fenia` | Base for `cs load` and `cs save all` |
 | `feniaPublicScriptDir` | `share/DL/fenia/public` | Declared, but nothing reads it |
 | `feniaDbDir` | `var/db/fenia` | Fenia database |
 | `apiPort` | `1235` | HTTP API for the site and the bots |
@@ -158,7 +158,7 @@ Reload rules:
 - Never reload after a change to a core header while the old core is still running. The new plugins expect the new core layout and the reload fails or crashes. Restart instead. The same applies when a plugin starts calling a new function from a plugin that `most` skips.
 - After any reload, read the log for `Exception loading` or `undefined symbol`, and for a `load [<name>] so` line per plugin.
 
-`cs load <name>` reads a script from `feniaScriptDir` (read at boot, so stop the server before you change it), and a name starting with `public/` is looked up in a `public` folder inside that directory. The stock template puts `feniaScriptDir` at `share/DL/fenia.local`, while the README clones the public repository to `share/DL/fenia/public`. With the stock template `cs load public/utils/chance` therefore fails. To load public scripts by name, point `feniaScriptDir` at `share/DL/fenia` (unverified, derived from the code, not run). The seeded Fenia database holds only the system, Russian and nanny scripts, so the public helpers (`.tmp.chance` and others) are absent until you load them. See [Fenia-Scripts](Fenia-Scripts).
+`cs load <name>` reads a script from `feniaScriptDir` (read at boot, so stop the server before you change it), and a name starting with `public/` is looked up in a `public` folder inside that directory. The stock template puts `feniaScriptDir` at `share/DL/fenia`, and the README clones the public repository to `share/DL/fenia/public`, so `cs load public/utils/chance` finds it. `configure` does not overwrite an existing `etc/dreamland.xml`: a config made from an older template says `share/DL/fenia.local`, and there `cs load public/...` fails until you change it. The seeded Fenia database holds only the system, Russian and nanny scripts, so the public helpers (`.tmp.chance` and others) are absent until you load them. See [Fenia-Scripts](Fenia-Scripts).
 
 ## Windows with WSL 2
 

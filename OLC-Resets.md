@@ -1,7 +1,7 @@
 > **TL;DR:** A room has an ordered list of resets. `resets` edits the list of the room you stand in. Order matters: a mob reset must come before the `give` and `equip` lines that belong to it, and a container must come before the items that go inside it.
 > **Use when:** you place mobs and items in a room, give a mob its gear, fill a chest, mark an item as random loot, or need to know why a reset did nothing.
 > **Source of truth:** `plug-ins/olc/resets.cpp` (the command), `plug-ins/updates/update_areas.cpp` (`reset_room`, reset chances), `plug-ins/areas/xmlroom.cpp` (XML forms).
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_areas 6a04168
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_areas 6a04168
 
 ## The command
 
@@ -37,7 +37,7 @@ resets void
 | `<number> tier <1-5>` | Best weapon tier of a random line. |
 | `<number> wear <location>` | Changes the wear location of a `give` or `equip` line. Switching between `none` and a real slot turns a `give` into an `equip` and back. |
 | `search <vnum>` | Finds every room that places that item. Add `normal`, `rand_stat` or `rand_all` to filter. |
-| `void` | Adds a `random` line, which shuffles the exits of the room at every reset. Only one per room. It is created with `maxDoor` 0, which shuffles nothing, see the notes below. |
+| `void` | Adds a `random` line, which shuffles the exits of the room at every reset. Only one per room. It shuffles all six exits (`minDoor` 0, `maxDoor` 6). |
 
 The `<index>` of an adding command is the position the new line is **inserted at**, counted from 0. `resets 0 mob 3001` puts the line first. A number larger than the list appends it. The `<number>` of the other commands is the position **shown** in the list, counted from 1.
 
@@ -67,7 +67,7 @@ When an area resets, every room of the area runs its list from top to bottom.
 
 Conditions that apply to a whole room:
 
-- A line with the flag `never` is skipped by the periodic reset. It still runs on a forced reset: `aedit` `reset`, `redit reset` and the first reset at every boot. The `always` reset flag is not read by the reset code, so toggling it changes nothing.
+- A line with the flag `never` is skipped by the periodic reset. It still runs on a forced reset: `aedit` `reset`, `redit reset` and the first reset at every boot. A line with the flag `always` is created even while a player is in the area, like every line of a `dungeon` area.
 - While a player is in the area, floor items (`drop`) and the contents of containers lying on the floor are not created, and lock states of containers are not restored. Areas with the `popular` or `dungeon` flag ignore this rule. Mobs are created either way.
 - A forced reset ignores the player check.
 
@@ -114,11 +114,11 @@ Every element may also carry `flags`, `rand` and `bestTier`. See [Area-Format](A
 
 ## Pitfalls
 
-- A `<put>` with several vnums keeps its whole list through `asave` and autosave. The `resets` listing and the item search still show only the smallest vnum of the list.
+- A `<put>` with several vnums keeps its whole list through `asave` and autosave. The `resets` listing shows the lowest vnum and the others on an `or:` line. `resets search`, `oedit list` and the item search find the line by any of its vnums.
 - A mob that is saved with its room is restored at boot from the saved copy. A new `give` or `equip` line will not reach it, and deleting its `mob` line will not remove it: [OLC-Mobiles](OLC-Mobiles#mobs-that-persist).
 - `give` lines of a mob that is not in the list above them do nothing and print "No Previous Mobile" in the list.
 - `resets <index> obj ... inside` fails if the container prototype is not of type `container`.
-- `resets void` writes `maxDoor="0"`, so the shuffle covers no doors. Set `maxDoor` (for example 4 to shuffle the four compass exits) in the area file.
+- `resets void` shuffles all six exits. To shuffle only the four compass exits, set `maxDoor="4"` in the area file.
 - Door state resets (`D`) exist in the list format but the XML does not store them, and `resets` cannot create them.
 
 See also: [OLC-Rooms](OLC-Rooms), [OLC-Mobiles](OLC-Mobiles), [OLC-Objects](OLC-Objects), [Item-Power](Item-Power), [Area-Format](Area-Format).

@@ -1,7 +1,7 @@
 > **TL;DR:** On a local server you play an immortal with Fenia rights. `load`, `vnum`, `stat`, `goto`, `force` and `advance` cover most checks. To change profession, race, hometown or level of a character, assign the field with `eval`. `api()` prints what a Fenia object can do. `gquest start` runs a global quest with nobody online.
 > **Use when:** you built a local server and want to try a change: spawn a mob or item, become another class, test a quest, watch a trigger fire.
 > **Source of truth:** `dreamland_code/plug-ins/comm/wizard.cpp` (`load`, `vnum`, `stat`, `advance`, `goto`), `dreamland_code/plug-ins/comm/set.cpp`, `dreamland_code/plug-ins/feniaroot/ceval.cpp`, `dreamland_code/plug-ins/feniaroot/ccodesource.cpp`, `dreamland_code/plug-ins/gquest/command/cgquest.cpp`, `dreamland_code/plug-ins/gquest/core/globalquestinfo.cpp`, `dreamland_code/plug-ins/admin/cprofile.cpp`, `dreamland_world/commands/`, `dreamland_world/gquests/`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b
 
 Log in as `Kadm` or `Cadmus` first, see [Local-Setup](Local-Setup). Both carry the `coder` attribute, so every command below is allowed. A normal immortal needs level 110 for `eval` or a Fenia security attribute, and the `coder` attribute for `cs load`.
 
@@ -101,7 +101,7 @@ set char
 - `set skill <player> all <rating>` learns every skill to that rating. It works on players only.
 - `advance <player> <level>` sets a level from 1 to 110. The target must be in your room. Hit points and other values are recalculated, and not always neatly when you lower a level.
 - `eval level=99` changes only the number and recalculates nothing (from the old guide, unverified).
-- `set` with no arguments lists its types. Today the code offers `char` and `skill`. The help article for `set` still mentions `set mob`, `set room` and `set obj`, which the code does not implement. Use `oedit` and `medit` for prototypes, see [OLC](OLC).
+- `set` with no arguments lists its types: `char`, `skill` and `help` (which prints that list). There is no `set mob`, `set room` or `set obj`. Use `oedit` and `medit` for prototypes, see [OLC](OLC).
 
 There is no `set` for a single live mob or object. Override an instance with `eval` instead, for example `eval get_char_world("goblin").max_hit=500`. Only fields marked writable in the API can be assigned, see below.
 

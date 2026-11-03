@@ -1,7 +1,7 @@
 > **TL;DR:** Every event a Fenia script can hook, by entity: mobs, items, rooms, affect handlers, areas, global events, AI decisions, and the functions the engine calls by name. Tables are generated from the C++ call sites. Triggers named `on...` run inside the command, `post...` runs after it in its own thread.
 > **Use when:** you choose which trigger to bind, need its arguments or return value, or wonder how often it fires.
 > **Source of truth:** `dreamland_code/src/core/fenia/wrappertarget.h` (`FENIA_*_CALL`), `plug-ins/system/fenia_utils.cpp` (`fenia_trigger`, `gprog`), `plug-ins/loadsave/behavior_utils.cpp`, `plug-ins/updates/update.cpp`, and the `mprog_*`, `oprog_*`, `rprog_*` functions across `plug-ins/`. Templates in `dreamland_world/fenia.examples`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467. Private script repositories were read for behaviour only.
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only.
 
 The tables below were produced by scanning every `FENIA_CALL`, `FENIA_NDX_CALL`, `FENIA_VOID_CALL`, `FENIA_STR_CALL`, `FENIA_NUM_CALL`, `gprog`, `gprog_nocatch` and `ai_trigger` site in `src/` and `plug-ins/`, then reading the call sites. They list what the C++ engine fires. Scripts can fire more through `x.trigger("Name", ...)`, see [Fired by command scripts](#fired-by-command-scripts). Argument names come from the C++ variables and from the templates in `fenia.examples`. In Fenia you may name parameters freely.
 
@@ -84,7 +84,7 @@ Fired for the mob the trigger sits on. The first argument is that mob (`mob`). S
 | `onSafe` | `mob, ch, victim, v` | bool | Asks whether victim is protected from ch. Fires for both sides. `true` means protected. |
 | `onSeize` | `self, ch, victim, obj` | ignored | ch took obj from victim. The mob may be ch or victim. |
 | `onSkill` | `mob, actor, skill, success, victim` | ignored | actor used a skill near the mob. success is 1 or 0. |
-| `onSmell` | `mob, ch, argument` | bool | ch smells the mob. The prototype form is unsafe, see the notes. |
+| `onSmell` | `mob, ch, argument` | bool | ch smells the mob. |
 | `onSocial` | `mob, actor, victim, social` | bool | actor used a social near the mob, victim may be null. |
 | `onSpec` | `mob` | bool | Every 4 s for each character in the world. Players have no prototype, so they get only the instance form and the global `onSpec`. See Cadence. |
 | `onSpeech` | `mob, talker, msg` | bool | talker said msg near the mob. Also fires for a tell sent to the mob (`mob` is then the listener). |
@@ -95,7 +95,6 @@ Fired for the mob the trigger sits on. The first argument is that mob (`mob`). S
 
 Notes:
 - `onSpeech` also fires for a private `tell` sent to a mob in the same room, after `onTell` if that returned nothing.
-- `onSmell`: the prototype call builds its arguments with the format `OCs` but passes a character where the format says object, so the prototype form is unsafe. Do not rely on it.
 - Triggers that only older documentation mentions, such as `onStealItem`, are fired neither by the engine nor by the game scripts.
 - `onSafe` is asked for both sides of an attack: once on the attacker and once on the victim.
 
@@ -273,7 +272,7 @@ Some commands are written in Fenia, and they fire triggers by calling `x.trigger
 | `onVomit` | `ch` | the character and items they carry |
 | `onHeal` | `ch, argument` | the healer mob, when a client lists services (argument is empty) or when it starts praying for any service that casts a spell, bless and mana included, before the spell lands (argument is the service name) |
 
-`trigger("Get")`, `trigger("Give")` and `trigger("Drop")` on an item run the engine chain instead of just the field lookup. `Give` runs all of it: area quests, behaviors, instance and prototype handlers, affects. `Get` has no Fenia behaviors. `Drop` has no area quests and no affects. A call such as `obj.trigger("Empty", obj, ...)` with a leading `obj` shifts every argument by one on the instance handler. Only `Get`, `Give` and `Drop` expect the item as first argument.
+`trigger("Get")`, `trigger("Give")` and `trigger("Drop")` on an item run the engine chain instead of just the field lookup. `Give` runs all of it: area quests, behaviors, instance and prototype handlers, affects. `Drop` has no area quests and no affects. A call such as `obj.trigger("Empty", obj, ...)` with a leading `obj` shifts every argument by one on the instance handler. Only `Get`, `Give` and `Drop` expect the item as first argument.
 
 ## Global triggers
 

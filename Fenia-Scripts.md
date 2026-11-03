@@ -1,7 +1,7 @@
 > **TL;DR:** A Fenia script is a code source stored in the Fenia database. You load it from the web editor, from a file with `cs load`, or with `eval`. Loading runs the file once, and the assignments in it bind triggers and helpers. Nothing re-reads the files at boot.
 > **Use when:** you add, replace, load or remove Fenia scripts, name a script file, or wonder what survives a reboot.
 > **Source of truth:** `dreamland_code/plug-ins/feniaroot/ccodesource.cpp` (`cs`), `ceval.cpp` (`eval`), `codesourcerepo.cpp` (file layout), `cfindref.cpp`, `src/fenia/codesource.cpp`, `closure.cpp`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b. Private script repositories were read for behaviour only.
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b. Private script repositories were read for behaviour only.
 
 For the language see [Fenia-Language](Fenia-Language). For which events a script can bind to see [Fenia-Triggers](Fenia-Triggers).
 
@@ -43,7 +43,7 @@ The subcommands `cs load`, `cs save`, `cs del` and `cs gc` are further limited t
 
 Reposting a file with the same subject **replaces the stored source in place**. It no longer creates a second copy.
 
-The **Fenia script directory** is set by `feniaScriptDir` in the server config. The sample config used by the CI build points it at `share/DL/fenia.local`. A server that carries the public Fenia repository uses `share/DL/fenia` and mounts that repository at `share/DL/fenia/public` (see [Repositories](Repositories)). The loader treats a leading `public/` in a subject as that folder. The directory is read only by `cs load` and by the server's HTTP eval interface. **Nothing reads it at boot or on a plugin reload.** The Fenia database is the source of truth for what runs.
+The **Fenia script directory** is set by `feniaScriptDir` in the server config. The stock template points it at `share/DL/fenia` (the CI build config still says `share/DL/fenia.local`). A server that carries the public Fenia repository uses `share/DL/fenia` and mounts that repository at `share/DL/fenia/public` (see [Repositories](Repositories)). The loader treats a leading `public/` in a subject as that folder. The directory is read only by `cs load` and by the server's HTTP eval interface. **Nothing reads it at boot or on a plugin reload.** The Fenia database is the source of truth for what runs.
 
 Two consequences:
 
@@ -67,7 +67,7 @@ From the command help in `ccodesource.cpp`.
 | `cs paste`, `cs show`, `cs clear` | Work with the edit buffer. |
 | `cs post` | Evaluate the buffer. |
 | `cs load <file>`, `cs load all [folder]` | Coders. Load from disk. |
-| `cs save <id or name>` | Coders. Write one script to `fenia.local/<name>.f++`. |
+| `cs save <id or name>` | Coders. Write one script to `share/DL/fenia.local/<name>.f++`, the `fenia.local` folder under `tablePath`. This path ignores `feniaScriptDir`. |
 | `cs save all` | Coders. Write every script to the script directory using the layout below. |
 | `cs del <id> force` | Coders. Break the cycles of a code source and let the collector take it. |
 | `findrefs <id>` | A separate command. Lists what refers to a code source. Zero lines means nothing refers to it. |

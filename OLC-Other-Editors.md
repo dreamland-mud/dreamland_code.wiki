@@ -1,7 +1,7 @@
 > **TL;DR:** Besides rooms, mobs and objects, OLC has editors for help articles, skills, skill groups, commands, socials, races, religions, behaviors, config files and area quests. They edit game data kept in `dreamland_world` and save it straight to the world files when you leave with `done`.
 > **Use when:** you change a help article, a skill, a command, a social, a race, a religion, a behavior or a config file in game, or you need to know what `olcdump` and `abc` do.
 > **Source of truth:** every `CMD(` line under `plug-ins/olc` gives the entry command, and the `HEDIT`, `SKEDIT`, `GREDIT`, `CMDEDIT`, `SOCEDIT`, `RACEEDIT`, `RELEDIT`, `BEDIT`, `FEDIT` and `AQEDIT` macros in the same files give each editor's commands.
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce
 
 ## What they have in common
 
@@ -101,7 +101,7 @@ reledit mark
 reledit create <english keyword>
 ```
 
-`list` prints name, sex, alignment, ethos and whether the religion is limited by race, class or clan. The command `mark` lists religions with the vnum of their sign (tattoo) item. (The usage line prints `reledit tattoo`, but the code answers to `mark`.)
+`list` prints name, sex, alignment, ethos and whether the religion is limited by race, class or clan. The command `mark` lists religions with the vnum of their sign (tattoo) item.
 
 Commands: `show`, `short`, `russian`, `sex`, `desc`, `flags`, `mark`, `align`, `ethos`, `races`, `classes`, `clans`, `minstat`, `maxstat`, `age`, `praces`, `pclasses`, `pclans`, `paths`. The first group describes the god, the `races`, `classes`, `clans`, `minstat`, `maxstat`, `age` fields limit who may join, and the `p...` fields name races, classes and clans that the god favours.
 

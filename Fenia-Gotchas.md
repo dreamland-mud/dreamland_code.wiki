@@ -1,7 +1,7 @@
 > **TL;DR:** Traps that make Fenia code fail without a stack trace, each with its fix. Most of them are silent: the handler stops, the log gets one line, the player sees nothing.
 > **Use when:** you write or review Fenia, or a script "loads fine and does nothing".
 > **Source of truth:** `dreamland_code/src/fenia/` (parser, registers, scopes), `plug-ins/feniaroot/` (wrappers), `plug-ins/skills_impl/feniaskillaction.cpp`, `plug-ins/output/msgformatter.cpp`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b. Entries marked `(measured live ...)` came from a test on the running game. Entries marked `(unverified)` are carried over from maintainer notes.
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b. Entries marked `(measured live ...)` came from a test on the running game. Entries marked `(unverified)` are carried over from maintainer notes.
 
 Fenia gives no stack traces. When a handler throws, the engine logs `Exception calling Fenia prog <name>` and goes on. After any deploy of risky code, trigger the path once and look for that line in the log. A parse check alone does not catch runtime errors.
 
@@ -106,7 +106,7 @@ Language rules behind many entries are on [Fenia-Language](Fenia-Language). Styl
 | `x.trigger("Name", a, b)` passes the arguments **verbatim** to the instance handler. The entity is prepended only for the prototype handler. `obj.trigger("Empty", obj, ...)` shifts every argument by one. | Pass exactly the instance arguments. Only `Get`, `Give` and `Drop` expect the item first. |
 | `post<X>` is queued even when `on<X>` returned `true`, and for `x.trigger(...)` it is queued before `on<X>` runs. So an `on` guard cannot stop its own `post`, and spamming a command queues one post per press. A plain boolean "running" flag is still true for every extra post. | Use a claim token the post consumes. Test `if (obj.runPending != true) return false;`, never `!obj.runPending`, because reading a never-set field as boolean throws. |
 | A behavior with only a `post<X>` trigger cannot suppress the C++ command whatever it returns. | Define the `on<X>` trigger. |
-| Not every trigger reaches behaviors. A behavior `onGet`, `onWear`, `onTell`, `onDeath`, `onCommand` or `onExamine` loads and never fires. | See the table on [Fenia-Behaviors](Fenia-Behaviors#which-triggers-reach-behaviors). Use `onEquip` for wear. |
+| Not every trigger reaches behaviors. A behavior `onTell`, `onDeath`, `onCommand` or `onExamine` loads and never fires. | See the table on [Fenia-Behaviors](Fenia-Behaviors#which-triggers-reach-behaviors). |
 | `onExtraDescr` is polled for every carried item before the room. A handler that answers any word steals `look sword` from another item. | Answer only your own keywords. Put searching on `use <item> <word>`. |
 | A room `onSpec` or `onDiveUpdate` posted live may start firing only after the room registry is rebuilt, about every 10 minutes. | Wait, or reload after a restart. |
 | A behavior `onSpec` is skipped for mobs in an area marked empty. A prototype `onSpec` is not. | Put logic that must run without players on the prototype. |

@@ -1,7 +1,7 @@
 > **TL;DR:** `redit` edits a room prototype in place. Exits are edited with the direction commands (`north`, `south` and so on). Doors that are not compass exits are extra exits with their own sub-editor (`eexit`), and extra descriptions are edited with `ed`.
 > **Use when:** you create or change rooms, link rooms together, add doors, hidden passages or `look` targets, or choose a sector.
 > **Source of truth:** `plug-ins/olc/redit.cpp`, `plug-ins/olc/eeedit.cpp`, `plug-ins/movement/exitsmovement.cpp` (extra exit messages), `src/bits.conf` (`room_flags`, `sector_table`, `exit_flags`).
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_areas 6a04168
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_areas 6a04168
 
 ## Entering the editor
 
@@ -28,7 +28,7 @@ edit room [...]
 | `redit reset` | Resets the room you stand in (mobs and items come back as the resets say). |
 | `redit purge ...` | Destroys mobs, items or both in the room. Only things whose vnum you may edit are destroyed. |
 | `redit goto <vnum>` | Teleports you to a room you may edit. |
-| `redit move <vnum> <area>` | Meant to move a room to another area. The move routine is an empty stub, so nothing happens. |
+| `redit move <vnum> <area>` | Not implemented: it says so and changes nothing. |
 
 The editor works on the room prototype directly. A change is live at once, and the area is marked as changed. There is no `cancel`. See [OLC](OLC#how-an-editor-works).
 
@@ -190,6 +190,6 @@ The rules the maintainers used when they audited the existing rooms:
 
 - Speedwalks in the area header start from the central square of Midgaard, room 3014, see [OLC](OLC#aedit).
 - Mobs and items appear in a room through resets, not through the room: [OLC-Resets](OLC-Resets).
-- `redit purge mobs` is printed in the usage text, but the code matches `mob` and `obj` exactly. Type `purge mob` and `purge obj`.
+- `redit purge` takes `mob` and `obj` exactly, not `mobs` and `objs`.
 
 See also: [OLC](OLC), [OLC-Resets](OLC-Resets), [OLC-Line-Editor](OLC-Line-Editor), [Area-Format](Area-Format), [Writing-Player-Text](Writing-Player-Text).

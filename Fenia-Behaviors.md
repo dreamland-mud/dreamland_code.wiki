@@ -1,7 +1,7 @@
 > **TL;DR:** A behavior is a named bundle of Fenia triggers, default properties and a help article. You create it once with `bedit`, write its trigger files, and attach it to any number of mobs, items or rooms. Only some triggers reach behaviors. The table below is built from the C++ dispatch sites.
 > **Use when:** you share one scenario between many prototypes, attach or detach a behavior, or need to know whether a given trigger works on a behavior.
 > **Source of truth:** `dreamland_code/plug-ins/loadsave/behavior_utils.cpp` (`behavior_trigger`), `plug-ins/feniaroot/behaviorwrapper.cpp`, `plug-ins/olc/bedit.cpp`, `plug-ins/olc/olcstate.cpp` (`editBehaviors`), `dreamland_world/behaviors/*.xml`, `dreamland_world/fenia.examples/behavior/`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467. Private script repositories were read for behaviour only.
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only.
 
 Triggers and their arguments are on [Fenia-Triggers](Fenia-Triggers). This page covers what is specific to behaviors.
 
@@ -120,12 +120,14 @@ Dispatch is **per event**, not universal. A behavior method fires only where the
 | mob | `onDescr` | `mob, ch`. Returns a hint line shown under the mob description on `look`. |
 | mob | any name fired by a Fenia command script with `mob.trigger("Name", ...)` | arguments as that script passes them |
 | item | `onSpec`, `onArea` | `obj` |
+| item | `onGet` | `obj, ch`. The item entered ch's inventory: `get` from the floor or a corpse, `give` and `request` with ch the receiver, `obj.trigger("Get")`. Return true to stop the rest of the get chain. |
 | item | `onDrop` | `obj, ch` |
 | item | `onLook` | `obj, ch, keyword`. After the text was shown, append only. |
 | item | `onUse` | `obj, ch, argument` |
 | item | `onPut`, `onCantPut` | `container, ch, obj` and `container, ch, obj, pocket, verbose` |
 | item | `onFetch`, `onCantFetch` | `container, ch, obj` and `container, ch, obj, pocket` |
 | item | `onEquip`, `onRemove` | `obj, ch` |
+| item | `onWear` | `obj, ch`. ch put the item on through the wear path: the `wear` command, a mob arming itself, a reset re-equipping a mob. Login and `obj.equip` fire only `onEquip`. Hang affects in `onEquip`. |
 | item | `onPourOn` | `item, ch, out, liqname, amount` |
 | item | `onPourGround` | `out, ch, liqname, amount` |
 | item | `onFight` | `obj, ch` |
@@ -136,7 +138,7 @@ Dispatch is **per event**, not universal. A behavior method fires only where the
 
 Things that **do not** reach a behavior:
 
-- `onGet`, `onWear`, `onDeath`, `onKill`, `onCantLeave`, `onCommand`, `onTell`, `onSafe`, `onSocial`, `onEmote`, `onExamine`. For items, `onGet` and `onWear` are not dispatched. Use `onEquip` instead of `onWear`. For `onGet` use a prototype trigger.
+- `onDeath`, `onKill`, `onCantLeave`, `onCommand`, `onTell`, `onSafe`, `onSocial`, `onEmote`, `onExamine`.
 - `onTell` as a separate trigger: a behavior `onTell` loads and never fires. Use `onSpeech` on the behavior, or keep `onTell` as a prototype trigger.
 - `onExamine`. `examine` calls only the C++ behavior class, so a Fenia `onExamine` on a behavior never runs. `onLook` does fire, but only after the main text.
 - Anything not in the table. Before you rely on a trigger, search the C++ for `behavior_trigger(` with its name.

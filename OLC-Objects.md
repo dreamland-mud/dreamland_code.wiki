@@ -1,7 +1,7 @@
 > **TL;DR:** `oedit` edits an object prototype. Item type decides what the five value fields `v0` to `v4` mean, and `show` prints their meaning for the current type. Stat bonuses are affects added with `addaffect`. The old `set obj` and `string obj` commands are gone.
 > **Use when:** you create or change an item, set its type values, add stat bonuses or skill bonuses, cap how many copies may exist, or need to change flags on a loaded item.
 > **Source of truth:** `plug-ins/olc/oedit.cpp`, `plug-ins/olc/ovalues.cpp` (values per type), `plug-ins/loadsave/affects.cpp` (applying affects), `plug-ins/fight_core/itemeconomy.cpp` (weight and cost), `src/core/object.cpp` (`getsValueFromProto`).
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce
 
 ## Entering the editor
 
@@ -168,7 +168,7 @@ The `limit` and `maxHere` numbers of a reset are another thing: they control how
 
 ## Changing a loaded item from a script
 
-The old immortal commands `set obj` and `string obj` no longer exist, and `help set obj` is outdated. For a prototype use `oedit`. For one loaded item, a Fenia script can write the fields `extra_flags`, `wear_flags` and `value0` to `value4`:
+The old immortal commands `set obj` and `string obj` no longer exist. For a prototype use `oedit`. For one loaded item, a Fenia script can write the fields `extra_flags`, `wear_flags` and `value0` to `value4`:
 
 ```javascript
 var bag; bag = ch.get_obj_carry("bag");
