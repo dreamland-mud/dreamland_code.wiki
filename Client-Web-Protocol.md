@@ -1,7 +1,7 @@
 > **TL;DR:** The web client and the server talk over one WebSocket with JSON frames `{"command": name, "args": [...]}` in both directions. The server sends text (`console_out`), a state object after every command (`prompt`) and about thirty other events. The client sends typed lines (`console_in`) and about twenty settings and editor commands. Output text carries a few HTML-like tags that the client turns into links, menus and colours.
 > **Use when:** you write a client for DreamLand, add a server event or an RPC command, change what a prompt field holds, or emit a web tag from C++ or Fenia.
-> **Source of truth:** `mudjs/src/websock.js` (transport), `mudjs/src/manip.js` (tags), `plug-ins/iomanager/descriptor.cpp` (`wsHandlePayload`, `RPCRUN`), `plug-ins/iomanager/interprethandler.cpp` (`build_prompt`), `plug-ins/web/impl.cpp` and `plug-ins/comm/who.cpp` (prompt listeners), `plug-ins/output/mudtags.cpp` (tag output)
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, mudjs 990bf6d (event and command lists generated from both trees)
+> **Source of truth:** `mudjs/src/websock.js` (transport), `mudjs/src/manip.js` (tags), `plug-ins/iomanager/descriptor.cpp` (`wsHandlePayload`, `RPCRUN`), `plug-ins/iomanager/interprethandler.cpp` (`build_prompt`), `plug-ins/web/impl.cpp` and `plug-ins/comm/who.cpp` (prompt listeners), `plug-ins/output/mudtags.cpp` (tag output), `plug-ins/descriptor/websocketrpc.cpp` (`WebList`, list frames)
+> **Verified:** 2026-11-04 against dreamland_code 64cc9099, mudjs 990bf6d (event and command lists generated from both trees)
 
 ## Transport
 
@@ -12,7 +12,7 @@
 - The client names itself by version. The server's first frames are `version` (`["DreamLand Web Client/2.1", nonce]`) and `msp` (`[true]`). If the version string differs from the one built into the client, the client prints a message, drops its resume token and closes. Bump both strings together when the protocol breaks.
 - The first frame the client sends on a fresh socket is the answer to the codepage menu: `console_in` with `1`, which selects KOI8-R, the encoding the client decodes (`telnet.js` maps KOI8 letters back to telnet byte names). A client of your own can pick `7` for UTF-8 instead. The language menu that follows is a normal game prompt.
 
-Some commands need no character and work at the login prompt: `console_in`, `resume`, `account_enter`, `chat_subscribe`, `ping`, `check_name`, `client_src`. Every other command is looked up in the RPC registry and needs a logged-in character. Without one the server logs "no character for non-console-in RPC" and ignores the frame.
+Some commands need no character and work at the login prompt: `console_in`, `resume`, `account_enter`, `chat_subscribe`, `list_subscribe`, `ping`, `check_name`, `client_src`. Every other command is looked up in the RPC registry and needs a logged-in character. Without one the server logs "no character for non-console-in RPC" and ignores the frame.
 
 ## Session resume
 
@@ -28,7 +28,7 @@ The client also sends `ping` every 25 seconds while in the world and after retur
 
 ## Server to client: events
 
-Generated from the handlers in `mudjs/src` and checked against the C++ senders. Names ending in `_data`/`_saved` are built from the request name in C++ (`<name>_get` answers `<name>_data`, `<name>_put` answers `<name>_saved`).
+Generated from the handlers in `mudjs/src` and checked against the C++ senders. `list` is the exception: mudjs has no handler for it yet. Names ending in `_data`/`_saved` are built from the request name in C++ (`<name>_get` answers `<name>_data`, `<name>_put` answers `<name>_saved`).
 
 | Event | Arguments | Meaning |
 |---|---|---|
@@ -49,6 +49,7 @@ Generated from the handlers in `mudjs/src` and checked against the C++ senders. 
 | `account_chars` | {current, account, chars} | Characters of the account. |
 | `chat` | object | One chat message: `id` (channel command name, stable across languages), `kind` (room, personal, area, world, race, group, mob, quest), `dir` (`in` or `out`), `text` (as printed, with colour tags), `at` (unix time), `peer` (`{name, anon, npc, key}`), and `area`, `quest`, `step` where they apply. Sent only after `chat_subscribe`. |
 | `chat_state` | {on, playing, who} | Answer to `chat_subscribe`. |
+| `list` | object | Structured copy of a list a command prints. See [List frames](#list-frames). Sent only after `list_subscribe`. |
 | `config_schema` | object | Settings schema and current values. |
 | `config_state` | object | Full settings state, also sent on login. |
 | `config_changed` | {key, value} | A setting changed (from the game or another tab). |
@@ -72,6 +73,7 @@ Generated from the handlers in `mudjs/src` and checked against the C++ senders. 
 | `check_name` | candidate name | Character-less. Availability only. |
 | `client_src` | label | Character-less. The `?src=` label of the link the visitor came by, kept for newcomer reports. Up to 32 characters of `a-z 0-9 - _`. |
 | `chat_subscribe` | `1` or `off` | Character-less. |
+| `list_subscribe` | none or `off` | Character-less. Turns `list` frames on for this socket, or off. No answer frame. |
 | `account_chars` | none | |
 | `config_schema` | none | |
 | `config_set` | key, value | |
@@ -90,6 +92,28 @@ Generated from the handlers in `mudjs/src` and checked against the C++ senders. 
 | `widget_help` | what, arg | `what` is `quest`, `affects` or `whois` (name of up to 32 letters). Runs the info command and returns the text as `widget_help_result`. It is not a second `console_in`. |
 
 New server-side RPC commands are one `RPCRUN(name)` block (`rpccommandmanager.h`) that receives the character and a list of string arguments.
+
+## List frames
+
+A client that sent `list_subscribe` gets a `list` frame from these commands: `skills`, `glist` (all groups, or one group), `help` with several matches, `socials`, `commands` (both views), `vault`, the note boards' `list`, `areas` and `quest request`. The text output does not change. The frame arrives before the text, because the text goes through the output buffer.
+
+```json
+{"kind": "skills", "title": "", "rows": [{
+  "label": "bash, 75%", "id": "bash", "section": "6",
+  "data": {"level": 6, "available": true, "learned": 75, "real": 75, "moves": 13},
+  "actions": [{"verb": "practice", "cmd": "practice bash"}, {"verb": "help", "cmd": "help 676"}]
+}]}
+```
+
+- `kind` names the list: `skills`, `glist`, `group`, `help`, `socials`, `commands`, `vault`, `notes`, `areas`, `quest_request`.
+- `label`, `title` and `section` are in the reader's language, colour codes stripped. `id`, `section` and `data` are optional.
+- `cmd` uses English command names, so it works in every language.
+- Verbs in use: `help`, `read`, `practice`, `open`, `do`, `social_at`, `get`, `filter`, `request`. A client shows its own label for a verb it knows and the plain command otherwise. `open` and `filter` answer with another list. `social_at` still needs a target name appended.
+- Reserved for future lists, not sent yet: `look`, `whois`, `tell`, `path`, `buy`.
+- `vault` rows with a `section` are type filters, rows without one are stored items.
+- `data` keys by kind: `skills` has `level` and `available` always, plus `learned`, `real` and `mana` or `moves` when available. `group` has `usable`. `areas` has `low` and `high` for areas with levels. `vault` item rows have `level`. `notes` has `unread`.
+
+C++: `WebList` in `plug-ins/descriptor/websocketrpc.h` (`row`, `action`, `data`, `send`, `active`). It checks the subscription itself. Fenia has no way to send this frame yet: `ch.writeWSCommand` accepts only scalar arguments and does not check `list_subscribe`.
 
 ## Prompt fields
 
