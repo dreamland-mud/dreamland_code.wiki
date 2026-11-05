@@ -1,7 +1,7 @@
 > **TL;DR:** The web client and the server talk over one WebSocket with JSON frames `{"command": name, "args": [...]}` in both directions. The server sends text (`console_out`), a state object after every command (`prompt`) and about thirty other events. The client sends typed lines (`console_in`) and about twenty settings and editor commands. Output text carries a few HTML-like tags that the client turns into links, menus and colours.
 > **Use when:** you write a client for DreamLand, add a server event or an RPC command, change what a prompt field holds, or emit a web tag from C++ or Fenia.
 > **Source of truth:** `mudjs/src/websock.js` (transport), `mudjs/src/manip.js` (tags), `plug-ins/iomanager/descriptor.cpp` (`wsHandlePayload`, `RPCRUN`), `plug-ins/iomanager/interprethandler.cpp` (`build_prompt`), `plug-ins/web/impl.cpp` and `plug-ins/comm/who.cpp` (prompt listeners), `plug-ins/output/mudtags.cpp` (tag output), `plug-ins/descriptor/websocketrpc.cpp` (`WebList`, list frames)
-> **Verified:** 2026-11-04 against dreamland_code 64cc9099, mudjs 990bf6d (event and command lists generated from both trees)
+> **Verified:** 2026-11-04 against dreamland_code 64cc9099, mudjs 990bf6d (event and command lists generated from both trees); `run_left`, `config_state` and `config_changed` rows 2026-11-05 against dreamland_code f0587220
 
 ## Transport
 
@@ -51,9 +51,10 @@ Generated from the handlers in `mudjs/src` and checked against the C++ senders. 
 | `chat_state` | {on, playing, who} | Answer to `chat_subscribe`. |
 | `list` | object | Structured copy of a list a command prints. See [List frames](#list-frames). Sent only after `list_subscribe`. |
 | `config_schema` | object | Settings schema and current values. |
-| `config_state` | object | Full settings state, also sent on login. |
-| `config_changed` | {key, value} | A setting changed (from the game or another tab). |
+| `config_state` | {playing, who, screenreader} | Sent on entering the world (`playing: 1`, the character's name, `screenreader: 1` or `0`) and on leaving it (`playing: 0` only). |
+| `config_changed` | {key, value} | A setting changed (from the game or another tab). Sent only after the client asked for `config_schema`, except `screenreader`, which is always sent. |
 | `config_result` | {key, ...} | Answer to `config_set`. |
+| `run_left` | {path} | A run stopped. `path` is the rest of the speedwalk as `run` takes it (`3n2eN`), empty when the run finished. A run dropped without a stop message (input flush, a trap) sends nothing. Written straight to the socket, so it arrives before the room text of the same pulse. |
 | `aliases_char` / `aliases_acct` / `aliases_acct_saved` | object | Aliases of the character and of the account. |
 | `macros_data` / `macros_saved` | object | Macros. |
 | `triggers_data` / `triggers_saved` | object | Client triggers. |
