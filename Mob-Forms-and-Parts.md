@@ -1,13 +1,13 @@
 > **TL;DR:** A mob's body is a set of forms (what kind of creature it is) and parts (what it has). Forms grant parts, flags, immunities and movement style. Parts decide worn slots, which skills work, what falls off at death and what can be chopped off. A race lists forms, and a mob prototype adds or removes bits on top.
 > **Use when:** you pick a race or forms for a mob, add or remove a body part, wonder why a mob cannot kick, wear a ring or leave a corpse, or read `form` and `parts` in `medit`.
 > **Source of truth:** `dreamland_world/fight/mob_forms.json` (the model), `src/core/body.cpp` (`Body::resolve`, steps 0 to 11), `src/core/mobindexbody.cpp` (`resolveBody`, `deriveNumbers`), `src/bits.conf` (`form_flags`, `part_flags`), `plug-ins/fight/fight_death.cpp`, `plug-ins/movement/walkment.cpp`, `plug-ins/movement/exitsmovement.cpp`.
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467
+> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467. Formless-race rule and the medit `Body` line re-verified 2026-11-05 against dreamland_code 11240f72 (`resolveBody`, `deriveNumbers`, `medit.cpp` show)
 
 ## The model
 
 - A **form** is a named kind of body: `biped`, `quadruped`, `mammal`, `skeletal`, `hoofed` and so on. The model has 27 forms.
 - A **part** is a body part bit: `head`, `legs`, `wings`, `claws`, `cold_blood` and so on. 30 parts exist.
-- A **race** (see `raceedit`) lists forms. A race with a `forms` list uses the body model described here. Other races use the old rule: the mob's flags are the race's flags plus the mob's additions minus its removals.
+- A **race** (see `raceedit`) lists forms. A race with a `forms` list uses the body model described here. A race without forms (today only `unique`) keeps an authored body, and the resolver does not run for it. Each flag set is the race's flags plus the mob's additions minus its removals, with the same `reviewed` gate on removals of affect, detection, immunity, resistance and vulnerability bits. The authored form and part bits are kept and the runtime rules below still read them, but no parts, slots, tricks, flag bits or movement style are derived from them. Worn slots are the race's slots. The tier does not pick off bits by count for it, but off bits a tier grants outright are added as they are (a slow mob still never turns fast). AC comes from the tier curve like for any mob, with an armor factor of 1.0.
 - A **mob prototype** adds or removes forms, parts and flags on top of its race. The XML for that is `<form add="..." del="..."/>`, `<parts add del/>`, `<act add del/>` and so on. Typing a flag in `medit` toggles it and the editor records the difference.
 
 Everything is computed again each time a mob prototype is built, at boot and at `done` in `medit`.
@@ -132,7 +132,7 @@ Every body also has the slots light, waist, about and float (a fish has no float
 | Edible | Not `construct`, `skeletal`, `mist`, `instant_decay` or `magical`. |
 | Can hold cards | `sentient` and has hands. |
 | Bloodless | No heart and no `cold_blood` part, or form `skeletal`, `construct` or `mist`. |
-| Armor | Each form has an armor factor (default 3). The body factor is the highest of its forms and scales the armor of the mob: `1 + 0.07 * (factor - 3)`. A blob is 0.86, a human 1.0, a crustacean 1.49. |
+| Armor | Each form has an armor factor (default 3). The body factor is the highest of its forms and scales the armor of the mob: `1 + 0.07 * (factor - 3)`. A blob is 0.86, a human 1.0, a crustacean 1.49. A race without forms gets 1.0. |
 
 Movement style follows the forms. The engine picks flying for a flying creature, riding for one with hooves, slinking for one with no legs and swimming where a mob swims. The words in the messages come from the most specific form, in this order: blob, worm, bird, snake, fish, insect, spider, crustacean, quadruped, biped. A mob with hooves that walks on its own "gallops" (four hooves) or "clatters" (two hooves). A race can override the word with `moveverb`.
 
@@ -174,6 +174,6 @@ reviewed aff
 - The mob's race gives the starting body. Add only what makes this mob different.
 - `form` and `part` toggle. A bit that the race gives and you toggle off is recorded as a removal.
 - A removal of an affect, detection, immunity, resistance or vulnerability bit works only after `reviewed` names that set.
-- After `done` the editor `show` line `Body` says whether the model is active and lists the worn slots, the movement word, the armor factor and the allowed tricks.
+- After `done` the editor `show` line `Body` lists the worn slots, the movement word, the armor factor and the allowed tricks.
 
 See also: [OLC-Mobiles](OLC-Mobiles), [OLC-Other-Editors](OLC-Other-Editors), [Data-Configs](Data-Configs), [Mechanics-World](Mechanics-World).
