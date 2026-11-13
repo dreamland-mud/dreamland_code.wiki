@@ -33,6 +33,7 @@ GMCP starts when the client answers the server's `IAC WILL GMCP` with `DO GMCP`.
 | `External.Discord.Status` | when it changes | Level and profession, zone, fighting or not, group size, session start. Never the character name, because Discord shows it to friends. |
 | `Comm.Channel.Text` | each chat message | The web chat frame plus `channel` (the channel id) and `talker` (the peer's name). See the `chat` event in [Client-Web-Protocol](Client-Web-Protocol#server-to-client-events). |
 | `Room.Info` | on entering a room and on entering the game | `{num, name, area, map, exits}`: room vnum, names in the player's language, the zone's map page URL, and exits as `{direction letter: target vnum}` limited to what the player can see. |
+| `Char.Combat` | when it changes | `{fighting, name, health}`: whether the player is fighting, the opponent's name as the player sees it, and its health in percent. An unseen opponent is the game's "someone" in the player's language, a doppelganger shows the face it copied. Out of combat only `{fighting: false}`. The package does not read this message yet: its enemy bar takes the health percent from the `fight` prompt field and shows no name. |
 
 The panel merges `Dreamland.Prompt` into its own table: a block that is not in the message has not changed. A block value of `none` means "empty, hide the panel".
 
@@ -99,7 +100,7 @@ The game server reads that version (a file refreshed periodically from the `gh-p
 
 ## Other GMCP clients
 
-Any client that negotiates GMCP gets the same messages, so a different front end needs only a handler for `Dreamland.Prompt`, `Char.Vitals`, `Room.Info` and `Comm.Channel.Text`. TinTin++ and other telnet clients also work without GMCP, as plain text clients. See [Clients](Clients).
+Any client that negotiates GMCP gets the same messages, so a different front end needs only a handler for `Dreamland.Prompt`, `Char.Vitals`, `Char.Combat`, `Room.Info` and `Comm.Channel.Text`. TinTin++ and other telnet clients also work without GMCP, as plain text clients. See [Clients](Clients).
 
 ## See also
 
