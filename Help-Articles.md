@@ -84,14 +84,14 @@ Player categories, in display order: `start`, `char`, `combat`, `skills`, `magic
 | `start` | Getting started | the ordered newbie reading path |
 | `char` | Your character | stats, alignment, ethos, death, experience, remort, followers |
 | `combat` | Combat | damage, accuracy, lag, fleeing, PK |
-| `skills` | Skills and learning | skills, practice, languages |
+| `skills` | Skills and learning | skills, skill groups, practice, languages |
 | `magic` | Spells and magic | spells and how to cast |
-| `classes` | Classes | professions, skill groups, per-class skill lists |
-| `races` | Races | races and aptitudes |
+| `classes` | Classes | professions, per-class skill lists |
+| `races` | Races | playable races and aptitudes |
 | `gods` | Gods and religions | religions, cults, the Eight Paths |
 | `items` | Items and economy | equipment, containers, shops, crafts, behaviors |
 | `quests` | Quests | quests, questors, global quests |
-| `world` | World and travel | zones, atlas, movement |
+| `world` | World and travel | zones, atlas, movement, non-player races |
 | `society` | Players and clans | clans, groups, laws |
 | `comm` | Communication and settings | channels, configs |
 | `socials` | Socials | emotes |
@@ -102,7 +102,7 @@ How the category is decided, in this order:
 
 1. A player key in the persistent `labels` attribute.
 2. A non-player key there.
-3. The labels the engine assigns itself when it loads the article: `spell` gives `magic`, `social` gives `socials`, `race` or `raceaptitude` gives `races`, `religion` gives `gods`, `class` or `skillgroup` gives `classes`, `craft`, `craftskill` or `item` gives `items`, `clanskill`, `cardskill`, `language` or `skill` gives `skills`, `area` gives `world`, `clan` gives `society`. The order matters: a spell also carries `skill`, so `spell` is tested first.
+3. The labels the engine assigns itself when it loads the article: `spell` gives `magic`, `social` gives `socials`, `mobrace` (a non-player race) gives `world`, `race` or `raceaptitude` gives `races`, `religion` gives `gods`, `class` gives `classes`, `skillgroup` gives `skills`, `craft`, `craftskill` or `item` gives `items`, `clanskill`, `cardskill`, `language` or `skill` gives `skills`, `area` gives `world`, `clan` gives `society`. The order matters: a spell also carries `skill`, so `spell` is tested first.
 4. A label ending in `-skills` gives `classes`.
 
 So embedded articles need no label. Only standalone concept and command articles are labelled by hand. Engine labels (`spell`, `cmd`, `race`) cannot be removed by editing XML and should not be written there. Two facet tokens are written by hand after the category: `clan` (the filter `help clan <word>` depends on it) and `hub`.
