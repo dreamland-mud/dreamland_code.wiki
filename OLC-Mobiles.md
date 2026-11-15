@@ -92,7 +92,7 @@ Tier also adds the affect `sanctuary` from `elite` up and the act `warrior` from
 | `clan <name>` | Clan of the mob. |
 | `behaviors <names>`, `props <behavior> <prop> <value>` | Attach behaviors and set their properties. |
 | `fenia <trigger>` | Opens the trigger editor, see [Fenia-Triggers](Fenia-Triggers). |
-| `oldbehavior pet\|leveladaptivepet\|trainer\|savedcreature`, `oldbehavior clear`, `oldbehavior web` | Legacy engine behaviors. |
+| `oldbehavior trainer\|savedcreature`, `oldbehavior clear`, `oldbehavior web` | Legacy engine behaviors. Shop pets use behaviors instead: `pet` (adaptive via `props pet adaptive 1`), mounts `pet battlehorse`, rats `rat`. |
 | `reviewed <aff det imm res vuln>` | Removals (`del`) on the affect, detection, immunity, resistance and vulnerability sets are ignored until the set is named here. |
 | `copy param\|desc\|behavior <vnum>` | Copies one group of fields from another mob. |
 | `list` | Rooms where this mob has a reset. |
