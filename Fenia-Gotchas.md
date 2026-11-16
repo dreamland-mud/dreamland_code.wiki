@@ -67,7 +67,7 @@ Language rules behind many entries are on [Fenia-Language](Fenia-Language). Styl
 | `.config(name)` arrays are the opposite: `for (v in cfg.values)` throws and `arr[i]` with a bare variable throws, but `arr[i + 0]` works `(measured live)`. | Walk with `for (i = 0; i < arr.size(); i = i + 1) { v = arr[i + 0]; }`. A helper shared by lists and config arrays needs two versions. |
 | `.Map()` with a numeric key throws: `m[vnum]`. | Use a string key `m["" + vnum]`, or `.Array()`. |
 | A `.Map()` with a key that is not a legal XML name (starts with a digit, has a space or Cyrillic) saves, then fails to load at the next boot. Every read throws `Object not recovered` `(measured live)`. It does not show on a hot reload. | Keep `.Map()` keys Latin identifiers. Use `.Array()` for anything else. |
-| `.Map()` has no `keys`. | `.Array()` has `keys` and `values`. `.Map()` has `fieldKeys`. |
+| `.Map()` has no `keys`: `for (k in m.keys)` throws `Null pointer dereference` `(measured live 2026-11-16)`. Easy to miss on a `.Map()` stored in a character field next to an engine map such as `ch.craftProfessions`, which does have `keys`. | `.Array()` has `keys` and `values`. `.Map()` has `fieldKeys`. |
 | Built-in members win over data. A key or helper named `clear`, `size` or `api` in a `.Map()`, or `clear`, `keys`, `size` in an `.Array()`, is shadowed. `.tmp.ns.clear()` wipes the whole namespace. | Never name a helper `clear`. |
 | `.Array()` removal: `a[key] = null` removes the key. Calling `a.clear()` to undo one entry wipes every record on a shared array. | Assign `null` to the one key. |
 | `list.sub(x)` mutates the list in place. | Use it on the fresh list that `room.ppl` returns, which is a copy. |
