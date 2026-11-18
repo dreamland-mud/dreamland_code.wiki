@@ -1,6 +1,6 @@
 > **TL;DR:** OLC is the in-game editor plugin. Each editor is a state that adds its own commands on top of the normal ones and has a `done` command. There are 23 entry commands. The area editor, `alist`, `asave`, `olchelp`, `security` and `olcvnum` are described here, every other editor has its own page.
 > **Use when:** you need the editor model, an entry command, the list of flag tables (`olchelp`), the area editor commands, how to save, or how builder rights work.
-> **Source of truth:** `plug-ins/olc/olcstate.h` and `olcstate.cpp` (editor model), `plug-ins/olc/olc.cpp` (`edit`, `alist`, `abc`), `aedit.cpp`, `olc_save.cpp`, `olc_act.cpp` (`olchelp`), `security.cpp`. The list of entry commands is every `CMD(` line under `plug-ins/olc`.
+> **Source of truth:** `plug-ins/olc/olcstate.h` and `olcstate.cpp` (editor model, journal hook), `plug-ins/olc/olcops.cpp` and `olcservlet.cpp` (headless batch API, journal), `plug-ins/olc/olc.cpp` (`edit`, `alist`, `abc`), `aedit.cpp`, `olc_save.cpp`, `olc_act.cpp` (`olchelp`), `security.cpp`. The list of entry commands is every `CMD(` line under `plug-ins/olc`.
 > **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce
 
 ## How an editor works
@@ -176,6 +176,46 @@ The rule that decides whether you may touch a vnum or an area:
 - security above 9: everything.
 
 `olcvnum ... set` refuses a range that overlaps one the player already has. The `<security>` value stored in the range is not read by the editors. `olcvnum ... create` makes a sandbox area of 100 vnums called `<player name>.are`, with security 9, in a free range starting at vnum 100000 or above, and grants the player that range.
+
+## Edit journal
+
+Every editor command that changes something is written to the edit journal, whether it was typed in game or sent through the headless API. One JSON line per command goes to `olc-journal.log` in the same directory as the immortal command log (`var/log/` by default), and one line goes to the `secure` wiznet channel.
+
+```text
+{"time":"2026-11-17T23:15:02Z","actor":"Builder","profile":"immortal","source":"editor","kind":"room","vnum":3001,"cmd":"runame","args":"Temple"}
+```
+
+| Field | Meaning |
+|---|---|
+| `time` | UTC, ISO 8601. |
+| `actor` | Character name, or the name the API caller passed. |
+| `profile` | `immortal` in game, `agent` or `immortal` through the API. |
+| `source` | `editor` (typed in game), `api` (`/olc` batch), `servlet` (the older single-command endpoints). |
+| `kind`, `vnum` | `room`, `mob` or `obj` and the vnum. Other editors write `olc` and 0. |
+| `cmd`, `args` | The editor command and its argument line. A pasted body and lines typed in the line editor are not journaled. |
+
+## Headless batch API
+
+The `/olc` servlet runs a batch of editor commands without a character online. It takes the operator token. Each op opens a fresh editor state, runs one command, keeps the edit and closes the state, exactly as an immortal typing the command and `done`.
+
+```text
+{"ops":[
+  {"kind":"room","action":"set","vnum":3001,"field":"desc","lang":"ru","value":"..."},
+  {"kind":"obj","action":"cmd","vnum":3010,"cmd":"level 5"}],
+ "dryRun":false,"verbose":false,"profile":"agent","actor":"Builder"}
+```
+
+| Action | Does |
+|---|---|
+| `get` | Room XML. Rooms only for now. |
+| `cmd` | One editor command line in `cmd`. `text` fills the edit buffer for a `paste` form (`rudesc paste`, `north rudesc paste`, `ed paste <keyword>`). |
+| `set` | `field` and `value`, `lang` `en`, `ru` or `ua` for text fields. `name`, `short`, `long`, `desc`, `sound` and `smell` go in through `paste`, so a value that starts with `copy` or `web` is safe. Other fields run as `<field> <value>`. A `set` the editor turns down is an error. |
+
+The batch stops at the first failing op unless the op has `"continueOnError": true`. The answer lists the changed vnums, the errors and, per op, whether it changed anything. The editor echo comes back only for ops that changed nothing, or for every op with `verbose`.
+
+Refused through the API: `create`, `done`, `cancel`, `pastedone`, a bare direction (it would move the actor), a `paste` without `text`. Text arrives as UTF-8: typographic punctuation (ellipsis, dashes, curly quotes, guillemets, the modifier apostrophe, no-break space) becomes ASCII, any other character that KOI8-U lacks is refused, because the converter would cut the text at that point. `behaviors` adds instead of replacing: `behaviors shopper` adds, `behaviors -shopper` removes, `behaviors = a b` sets the list as typed. Kept behaviors keep their props.
+
+`dryRun` checks every op (vnum, command, refusals) and applies nothing. It is not a trial run: room commands edit the prototype directly, so there is nothing to try them on.
 
 ## Pitfalls
 
