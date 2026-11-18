@@ -192,7 +192,7 @@ Every editor command that changes something is written to the edit journal, whet
 | `profile` | `immortal` in game, `agent` or `immortal` through the API. |
 | `source` | `editor` (typed in game), `api` (`/olc` batch), `servlet` (the older single-command endpoints). |
 | `kind`, `vnum` | `room`, `mob` or `obj` and the vnum. Other editors write `olc` and 0. |
-| `cmd`, `args` | The editor command and its argument line. A pasted body and lines typed in the line editor are not journaled. |
+| `cmd`, `args` | The editor command and its argument line. A pasted body, lines typed in the line editor and `done` are not journaled. |
 
 ## Headless batch API
 
@@ -209,11 +209,11 @@ The `/olc` servlet runs a batch of editor commands without a character online. I
 |---|---|
 | `get` | Room XML. Rooms only for now. |
 | `cmd` | One editor command line in `cmd`. `text` fills the edit buffer for a `paste` form (`rudesc paste`, `north rudesc paste`, `ed paste <keyword>`). |
-| `set` | `field` and `value`, `lang` `en`, `ru` or `ua` for text fields. `name`, `short`, `long`, `desc`, `sound` and `smell` go in through `paste`, so a value that starts with `copy` or `web` is safe. Other fields run as `<field> <value>`. A `set` the editor turns down is an error. |
+| `set` | `field` and `value`, `lang` `en`, `ru` or `ua` for text fields. `name`, `short`, `long`, `desc`, `sound` and `smell` (also written `rudesc`, `uaname` and so on) go in through `paste`, so a value that starts with `copy` or `web` is safe. An empty value is refused, `"clear": true` empties a text field. Other fields run as `<field> <value>`. A `set` the editor turns down is an error. |
 
-The batch stops at the first failing op unless the op has `"continueOnError": true`. The answer lists the changed vnums, the errors and, per op, whether it changed anything. The editor echo comes back only for ops that changed nothing, or for every op with `verbose`.
+The batch stops at the first failing op unless the op has `"continueOnError": true`. An internal error in one op is reported as that op's error, the ops before it stay in the changed list. The answer lists the changed vnums, the errors and, per op, whether it changed anything. The editor echo comes back only for ops that changed nothing, or for every op with `verbose`.
 
-Refused through the API: `create`, `done`, `cancel`, `pastedone`, a bare direction (it would move the actor), a `paste` without `text`. Text arrives as UTF-8: typographic punctuation (ellipsis, dashes, curly quotes, guillemets, the modifier apostrophe, no-break space) becomes ASCII, any other character that KOI8-U lacks is refused, because the converter would cut the text at that point. `behaviors` adds instead of replacing: `behaviors shopper` adds, `behaviors -shopper` removes, `behaviors = a b` sets the list as typed. Kept behaviors keep their props.
+Refused through the API: `create`, `done`, `cancel`, `pastedone`, a bare direction (it would move the actor), a `paste` without `text`, and a command line of 1024 bytes or more (the editors copy it into fixed buffers; send long text with `set` or `text`). Arguments of `cmd` keep their trailing whitespace, so a description set inline keeps its final line break. Text arrives as UTF-8: typographic punctuation (ellipsis, dashes, curly quotes, guillemets, the modifier apostrophe, no-break space) becomes ASCII, any other character that KOI8-U lacks is refused, because the converter would cut the text at that point. `behaviors` adds instead of replacing: `behaviors shopper` adds, `behaviors -shopper` removes, a two-word name is removed as `-'random weapon'` or `'-random weapon'`, `behaviors = a b` sets the list as typed. Kept behaviors keep their props.
 
 `dryRun` checks every op (vnum, command, refusals) and applies nothing. It is not a trial run: room commands edit the prototype directly, so there is nothing to try them on.
 
