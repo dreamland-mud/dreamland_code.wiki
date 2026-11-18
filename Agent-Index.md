@@ -61,6 +61,7 @@
 - [OLC-Resets](OLC-Resets): A room has an ordered list of resets.
 - [OLC-Line-Editor](OLC-Line-Editor): Multi-line text in OLC (room and object descriptions, helps, extra descriptions) is edited in a line editor modelled on Unix `ed`, or in a browser editor (`webedit`) in the web client.
 - [OLC-Other-Editors](OLC-Other-Editors): Besides rooms, mobs and objects, OLC has editors for help articles, skills, skill groups, commands, socials, races, religions, behaviors, config files and area quests.
+- [OLC-Batch-API](OLC-Batch-API): `/olc` is an administrative HTTP endpoint that runs a batch of typed OLC operations without anyone in the game.
 - [Area-Format](Area-Format): An area is one XML file with six sections: header, helps, mobiles, objects, rooms and quests.
 - [Area-Quests](Area-Quests): An area quest is a list of steps stored in the area file.
 - [Mob-Forms-and-Parts](Mob-Forms-and-Parts): A mob's body is a set of forms (what kind of creature it is) and parts (what it has).

@@ -31,6 +31,7 @@
 - [OLC Resets](OLC-Resets)
 - [OLC Line Editor](OLC-Line-Editor)
 - [OLC Other Editors](OLC-Other-Editors)
+- [OLC Batch API](OLC-Batch-API)
 - [Area Format](Area-Format)
 - [Area Quests](Area-Quests)
 - [Mob Forms and Parts](Mob-Forms-and-Parts)

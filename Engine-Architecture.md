@@ -144,7 +144,7 @@ Rules:
 
 ## HTTP API
 
-If `apiPort` is non-zero the core opens an HTTP server and a `ServletManager`. Plugins register servlets under a URL prefix. Several are public read-only JSON (who is online, a character profile, the bug list). Others are administrative and need a token that is kept in the misc directory. The administrative endpoints are not documented here.
+If `apiPort` is non-zero the core opens an HTTP server and a `ServletManager`. Plugins register servlets under a URL prefix. Several are public read-only JSON (who is online, a character profile, the bug list). Others are administrative and need a token that is kept in the misc directory. The administrative endpoints are not documented here, except the OLC batch endpoint, see [OLC-Batch-API](OLC-Batch-API).
 
 ## See also
 

@@ -1,7 +1,7 @@
 > **TL;DR:** OLC is the in-game editor plugin. Each editor is a state that adds its own commands on top of the normal ones and has a `done` command. There are 23 entry commands. The area editor, `alist`, `asave`, `olchelp`, `security` and `olcvnum` are described here, every other editor has its own page.
 > **Use when:** you need the editor model, an entry command, the list of flag tables (`olchelp`), the area editor commands, how to save, how builder rights work, or what the edit journal records.
 > **Source of truth:** `plug-ins/olc/olcstate.h` and `olcstate.cpp` (editor model, journal hook), `plug-ins/olc/olcops.cpp` (journal), `plug-ins/olc/olc.cpp` (`edit`, `alist`, `abc`), `aedit.cpp`, `olc_save.cpp`, `olc_act.cpp` (`olchelp`), `security.cpp`. The list of entry commands is every `CMD(` line under `plug-ins/olc`.
-> **Verified:** 2026-11-18 against dreamland_code 198de3ea, dreamland_world a35c62ce
+> **Verified:** 2026-11-18 against dreamland_code 319967e7, dreamland_world a35c62ce
 
 ## How an editor works
 
@@ -190,8 +190,8 @@ Every editor command that changes something is written to the edit journal, whet
 | `time` | UTC, ISO 8601. |
 | `actor` | Character name. Through the endpoints, the name the caller passed, `ServletBot` if none. |
 | `profile` | `immortal` in game, `agent` or `immortal` through the API. |
-| `source` | `editor` (typed in game), `api` or `servlet` (the administrative endpoints). |
-| `kind`, `vnum` | `room`, `mob` or `obj` and the vnum. Other editors write `olc` and 0. |
+| `source` | `editor` (typed in game) or `api` (the [OLC-Batch-API](OLC-Batch-API) endpoint). Older lines may say `servlet`, from single-editor endpoints that were removed. |
+| `kind`, `vnum` | `room`, `mob`, `obj`, `area` or `quest` and that vnum; `reset` and the room vnum for reset ops of the batch endpoint. Other editors write `olc` and 0. |
 | `cmd`, `args` | The editor command and its argument line, cut at 500 bytes. A pasted body, lines typed in the line editor and `done` are not journaled. |
 
 ## Pitfalls
@@ -202,4 +202,4 @@ Every editor command that changes something is written to the edit journal, whet
 - Changing an object type with `oedit type` clears `v0` to `v4`.
 - Editor command lookup is prefix based and order dependent. If a short command does the wrong thing, type it in full.
 
-See also: [Building](Building), [OLC-Rooms](OLC-Rooms), [OLC-Mobiles](OLC-Mobiles), [OLC-Objects](OLC-Objects), [Area-Format](Area-Format).
+See also: [Building](Building), [OLC-Batch-API](OLC-Batch-API), [OLC-Rooms](OLC-Rooms), [OLC-Mobiles](OLC-Mobiles), [OLC-Objects](OLC-Objects).
