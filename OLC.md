@@ -1,7 +1,7 @@
 > **TL;DR:** OLC is the in-game editor plugin. Each editor is a state that adds its own commands on top of the normal ones and has a `done` command. There are 23 entry commands. The area editor, `alist`, `asave`, `olchelp`, `security` and `olcvnum` are described here, every other editor has its own page.
 > **Use when:** you need the editor model, an entry command, the list of flag tables (`olchelp`), the area editor commands, how to save, or how builder rights work.
 > **Source of truth:** `plug-ins/olc/olcstate.h` and `olcstate.cpp` (editor model, journal hook), `plug-ins/olc/olcops.cpp` and `olcservlet.cpp` (headless batch API, journal), `plug-ins/olc/olc.cpp` (`edit`, `alist`, `abc`), `aedit.cpp`, `olc_save.cpp`, `olc_act.cpp` (`olchelp`), `security.cpp`. The list of entry commands is every `CMD(` line under `plug-ins/olc`.
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce
+> **Verified:** 2026-11-18 against dreamland_code 198de3ea, dreamland_world a35c62ce
 
 ## How an editor works
 
