@@ -1,7 +1,7 @@
 > **TL;DR:** `/olc` is an administrative HTTP endpoint that runs a batch of typed OLC operations without anyone in the game: create, read, edit and delete rooms, mob and object prototypes, resets, area headers and area quests. It drives the same editors as the in-game commands, so the result is what a builder typing those commands would get. Every change goes to the edit journal.
 > **Use when:** you write a tool or script that builds or edits areas from outside the game, or you need to know what an op does, what it refuses and what comes back.
 > **Source of truth:** `plug-ins/olc/olcops.h` and `olcops.cpp` (`OlcOps::apply`), `plug-ins/olc/olcvalidate.h` and `olcvalidate.cpp` (validators), `plug-ins/olc/olcservlet.cpp` (endpoint, refusals), `plug-ins/servlets/servlet_utils.cpp` (`servlet_auth_ops`), `plug-ins/olc/olc.cpp` (`olc_create_vnum`), `plug-ins/olc/resetops.h`, `plug-ins/olc/redit.cpp` (room delete), `plug-ins/olc/aedit.cpp` (area refusals), `plug-ins/olc/qedit.cpp` (`qedit_step_pairing`)
-> **Verified:** 2026-11-18 against dreamland_code 319967e7; validators against PR #2002 (91d47ab7), not yet merged
+> **Verified:** 2026-11-18 against dreamland_code 319967e7; validators against PR #2002 (9b73106d), not yet merged
 
 ## Calling it
 
@@ -19,8 +19,8 @@
 | `dryRun` | Check every op, apply nothing (see [Dry run](#dry-run)). |
 | `verbose` | Editor output for every op, not only for ops that changed nothing. Also lists info findings and raises the findings cap. |
 | `save` | After a real batch that changed something, write the changed areas (`asave changed`). Without it the minute autosave writes them. |
-| `strict` | Validator warnings become errors (agent profile). See [Validators](#validators). |
-| `profile` | `agent` (default), `immortal` or `player`. Recorded in the journal; decides what a validator finding means, see [Profiles](#profiles). |
+| `strict` | Validator warnings become errors and every finding is listed (agent profile). See [Validators](#validators). |
+| `profile` | `agent` (default) or `immortal`. Recorded in the journal; decides what a validator finding means, see [Profiles](#profiles). `player` is refused until it has a field whitelist. |
 | `actor` | Name written to the journal. |
 
 The batch stops at the first failing op unless that op has `continueOnError: true`. Ops before the failure stay applied.
@@ -123,7 +123,7 @@ After the ops, every prototype the batch changed (a reset counts as its room, an
 | `power.spell_price` | A granted skill or charged spell with no price in `fight/spell_value.json`, so the measure cannot see it. |
 | `power.mob_numbers` | Mob hit, damage, mana, hitroll or AC that differ from what `fight/mob_tiers.json` derives: a hand edit that the next rebuild or boot discards. |
 
-Info findings are listed only with `verbose`. The list is capped at 200 (2000 with `verbose`); `findingsSummary` always counts every finding by severity and check, `findingsHidden` says how many were not listed.
+`findingsSummary` always counts every finding by severity and check. `findings` lists the findings of `validate` targets always, and those of prototypes the batch edited only with `verbose` or `strict`: an old area carries a backlog of warnings that would otherwise come back with every one-word fix. Info findings need `verbose`. The list is capped at 200 (2000 with `verbose`); `findingsHidden` says how many were not listed.
 
 ### validate
 
@@ -135,9 +135,9 @@ Info findings are listed only with `verbose`. The list is capped at 200 (2000 wi
 |---|---|---|
 | `immortal` | warnings | |
 | `agent` | warnings; errors with `strict: true` | |
-| `player` | errors | Refuses subcommands that set a number, flag, power source or script (level, dice, AC, hitroll, affects, values, grants, cost, weight, behaviors, props, fenia, flags and the like, matched after abbreviation), `put`, deleting a whole prototype, and every area, reset and quest write. |
+| `player` | refused | The whole batch is refused until the profile has a whitelist of fields a player may build. |
 
-An error sets `ok` to false, adds a batch error (`"op": -1`) and skips `save`. Nothing is rolled back: the editors change prototypes in place, so the edits stay in memory and the minute autosave writes them like any other change.
+An error sets `ok` to false, adds a batch error (`"op": -1`), skips `save` and answers `"saved": []`. Nothing is rolled back: the editors change prototypes in place, so the edits stay in memory and the minute autosave writes them like any other change.
 
 ## Text and refusals
 
