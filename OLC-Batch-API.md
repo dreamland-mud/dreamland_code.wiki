@@ -1,7 +1,7 @@
 > **TL;DR:** `/olc` is an administrative HTTP endpoint that runs a batch of typed OLC operations without anyone in the game: create, read, edit and delete rooms, mob and object prototypes, resets, area headers and area quests. It drives the same editors as the in-game commands, so the result is what a builder typing those commands would get. Every change goes to the edit journal.
 > **Use when:** you write a tool or script that builds or edits areas from outside the game, or you need to know what an op does, what it refuses and what comes back.
-> **Source of truth:** `plug-ins/olc/olcops.h` and `olcops.cpp` (`OlcOps::apply`), `plug-ins/olc/olcservlet.cpp` (endpoint, refusals), `plug-ins/servlets/servlet_utils.cpp` (`servlet_auth_ops`), `plug-ins/olc/olc.cpp` (`olc_create_vnum`), `plug-ins/olc/resetops.h`, `plug-ins/olc/redit.cpp` (room delete), `plug-ins/olc/aedit.cpp` (area refusals), `plug-ins/olc/qedit.cpp` (`qedit_step_pairing`)
-> **Verified:** 2026-11-18 against dreamland_code 319967e7
+> **Source of truth:** `plug-ins/olc/olcops.h` and `olcops.cpp` (`OlcOps::apply`), `plug-ins/olc/olcvalidate.h` and `olcvalidate.cpp` (validators), `plug-ins/olc/olcservlet.cpp` (endpoint, refusals), `plug-ins/servlets/servlet_utils.cpp` (`servlet_auth_ops`), `plug-ins/olc/olc.cpp` (`olc_create_vnum`), `plug-ins/olc/resetops.h`, `plug-ins/olc/redit.cpp` (room delete), `plug-ins/olc/aedit.cpp` (area refusals), `plug-ins/olc/qedit.cpp` (`qedit_step_pairing`)
+> **Verified:** 2026-11-18 against dreamland_code 319967e7; validators against PR #2002 (91d47ab7), not yet merged
 
 ## Calling it
 
@@ -10,16 +10,17 @@
 ```json
 {"bottype": "telegram", "token": "<admin token>",
  "args": {"ops": [ ... ], "dryRun": false, "verbose": false, "save": false,
-          "profile": "agent", "actor": "Builder"}}
+          "strict": false, "profile": "agent", "actor": "Builder"}}
 ```
 
 | Argument | Meaning |
 |---|---|
 | `ops` | Array of operations, run in order. Strings UTF-8. |
 | `dryRun` | Check every op, apply nothing (see [Dry run](#dry-run)). |
-| `verbose` | Editor output for every op, not only for ops that changed nothing. |
+| `verbose` | Editor output for every op, not only for ops that changed nothing. Also lists info findings and raises the findings cap. |
 | `save` | After a real batch that changed something, write the changed areas (`asave changed`). Without it the minute autosave writes them. |
-| `profile` | `agent` (default) or `immortal`. Recorded in the journal. `player` is refused. |
+| `strict` | Validator warnings become errors (agent profile). See [Validators](#validators). |
+| `profile` | `agent` (default), `immortal` or `player`. Recorded in the journal; decides what a validator finding means, see [Profiles](#profiles). |
 | `actor` | Name written to the journal. |
 
 The batch stops at the first failing op unless that op has `continueOnError: true`. Ops before the failure stay applied.
@@ -27,16 +28,19 @@ The batch stops at the first failing op unless that op has `continueOnError: tru
 ## Response
 
 ```json
-{"ok": true, "dryRun": false, "profile": "agent",
+{"ok": true, "dryRun": false, "profile": "agent", "strict": false,
  "changed": [{"kind": "room", "vnum": 12}],
  "errors": [{"op": 3, "error": "..."}],
  "warnings": ["..."],
+ "findings": [{"severity": "warning", "check": "text.lang", "kind": "room", "vnum": 12,
+               "field": "desc", "lang": "ua", "message": "RU text has no UA version"}],
+ "findingsSummary": {"warning text.lang": 1}, "findingsHidden": 0,
  "results": [{"op": 0, "ok": true, "kind": "room", "vnum": 12, "changed": true,
               "data": {}, "xml": "...", "output": "...", "step": 0}],
  "skipped": 0, "saved": ["limbo.are.xml"]}
 ```
 
-`data`, `xml`, `output`, `step` and a result's `changed` appear only where they apply (no `changed` on a `get` or in a dry run). `output` is the editor's text with colours stripped. A reset op reports its room in `changed`. `skipped` counts the ops after a failure. An error that belongs to the whole batch (empty `ops`, a refused profile, a failed save) has `"op": -1`. Warnings name trouble the batch left behind, such as a quest whose steps no longer pair up. Nothing is rolled back for a warning.
+`data`, `xml`, `output`, `step` and a result's `changed` appear only where they apply (no `changed` on a `get` or in a dry run). `output` is the editor's text with colours stripped. A reset op reports its room in `changed`. `skipped` counts the ops after a failure. An error that belongs to the whole batch (empty `ops`, a refused profile, a failed save) has `"op": -1`. Warnings name trouble the batch left behind, such as a quest whose steps no longer pair up. Findings come from the [validators](#validators). Nothing is rolled back, for a warning or for an error.
 
 ## Ops
 
@@ -94,6 +98,46 @@ Addressed by the quest vnum. See [Area-Quests](Area-Quests) for what the fields 
 | `delete` | The quest. Its scripted step handlers stay and have to be removed separately. |
 
 After a real batch every quest it touched is checked for the step pairing rule: step N ends and step N+1 begins on the same target, the end trigger starts with `on` and the next begin trigger is the same name with `post`. A break comes back as a warning.
+
+## Validators
+
+After the ops, every prototype the batch changed (a reset counts as its room, an area op as the area header) and every prototype a `validate` op named goes through a chain of read-only checks. A finding is `{severity, check, kind, vnum, field?, lang?, message}`. The checks set `warning` or `info`; the [profile](#profiles) can turn warnings into errors.
+
+| Check | Reports |
+|---|---|
+| `structure.vnum_range` | A prototype outside its area's vnum range. |
+| `structure.exit` | An exit or extra exit to a room that does not exist. |
+| `structure.reset` | A reset naming a mob, object or room that does not exist or is deleted. |
+| `structure.keyword` | A mob or object with no keyword; an extra description with an empty keyword, or with no Latin word while it has English text, or no Cyrillic word while it has Russian or Ukrainian text. |
+| `structure.keyword_lang` | A door or extra exit keyword filled in some languages and empty in others. |
+| `structure.kw_collision` | A room extra description and an extra exit share a keyword word, so `look` reaches only one of them. |
+| `structure.eexit_msg` | Extra exit movement messages: `%4` with no noun, a case the noun's declension lacks, an unnumbered placeholder, a trailing full stop, a Russian reflexive ending in the Ukrainian line. |
+| `text.charset` | A byte that is neither ASCII nor a KOI8 letter. |
+| `text.mixed_script` | Latin and Cyrillic letters in one word. Markup glued to a word (`{hh1078`, `%1$G`, `$n`) is stripped first. |
+| `text.lang` | Russian text with no English or Ukrainian version (name, short, long, description). |
+| `text.colour` | A colour opened and never reset with `{x`. |
+| `text.length` | Visible length over the cap: room name 60, short 100, long line 200, keywords 80, description 2500. |
+| `text.kw_in_long` | A mob's long line or an object's ground line holds none of its own keywords in that language (declension endings allowed). |
+| `text.dash` | Info: a spaced single hyphen; the house dash is ` -- `. |
+| `power.measure` | An object's measure in M above the legendary tier window for its level. Weapons (their base dice sit outside the window) and random items are skipped. See [Item-Power](Item-Power). |
+| `power.spell_price` | A granted skill or charged spell with no price in `fight/spell_value.json`, so the measure cannot see it. |
+| `power.mob_numbers` | Mob hit, damage, mana, hitroll or AC that differ from what `fight/mob_tiers.json` derives: a hand edit that the next rebuild or boot discards. |
+
+Info findings are listed only with `verbose`. The list is capped at 200 (2000 with `verbose`); `findingsSummary` always counts every finding by severity and check, `findingsHidden` says how many were not listed.
+
+### validate
+
+`{"kind": "room" | "mob" | "obj", "action": "validate", "vnum": N}` checks one prototype; `{"kind": "area", "action": "validate", "vnum": <area vnum>}` checks the area header and every room, mob and object of the area. It applies nothing, writes no journal line and runs in a dry run too. This is the audit entry point.
+
+### Profiles
+
+| Profile | Findings | Also |
+|---|---|---|
+| `immortal` | warnings | |
+| `agent` | warnings; errors with `strict: true` | |
+| `player` | errors | Refuses subcommands that set a number, flag, power source or script (level, dice, AC, hitroll, affects, values, grants, cost, weight, behaviors, props, fenia, flags and the like, matched after abbreviation), `put`, deleting a whole prototype, and every area, reset and quest write. |
+
+An error sets `ok` to false, adds a batch error (`"op": -1`) and skips `save`. Nothing is rolled back: the editors change prototypes in place, so the edits stay in memory and the minute autosave writes them like any other change.
 
 ## Text and refusals
 
