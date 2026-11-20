@@ -58,7 +58,7 @@
 - [OLC-Rooms](OLC-Rooms): `redit` edits a room prototype in place.
 - [OLC-Mobiles](OLC-Mobiles): `medit` edits a mob prototype.
 - [OLC-Objects](OLC-Objects): `oedit` edits an object prototype.
-- [OLC-Resets](OLC-Resets): A room has an ordered list of resets.
+- [OLC-Resets](OLC-Resets): A room has an ordered list of resets, run top to bottom every time its area resets.
 - [OLC-Line-Editor](OLC-Line-Editor): Multi-line text in OLC (room and object descriptions, helps, extra descriptions) is edited in a line editor modelled on Unix `ed`, or in a browser editor (`webedit`) in the web client.
 - [OLC-Other-Editors](OLC-Other-Editors): Besides rooms, mobs and objects, OLC has editors for help articles, skills, skill groups, commands, socials, races, religions, behaviors, config files and area quests.
 - [OLC-Batch-API](OLC-Batch-API): `/olc` is an administrative HTTP endpoint that runs a batch of typed OLC operations without anyone in the game.

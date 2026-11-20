@@ -76,7 +76,7 @@ Addressed by the room vnum. Same code as the in-game `resets` command, see [OLC-
 | Action | What it does |
 |---|---|
 | `get` | The room's resets as JSON. |
-| `add` | `mob` [+ `max` for the area-wide limit, `maxRoom`], or `obj` + `to`: `room` (default), `inside` (+ `container`, `limit`, `count`), or a wear location for the mob of the reset before it (`none` = carried). `max`, `maxRoom`, `limit` and `count` default to 1; `limit: 0` means no limit. `after: <n>` places the new reset after reset n, 0 = first; without it the reset is appended. |
+| `add` | `mob` [+ `max` for the world-wide limit, `maxRoom`], or `obj` + `to`: `room` (default), `inside` (+ `container`, `limit`, `count`), or a wear location for the mob of the reset before it (`none` = carried). `max`, `maxRoom`, `limit` and `count` default to 1; `limit: 0` means no limit. `after: <n>` places the new reset after reset n, 0 = first; without it the reset is appended. |
 | `delete` | `number`, counted from 1 as `resets` shows them. |
 | `set` | `number`, `field` (`flag`, `rand`, `tier`, `wearloc`) and `value`. |
 | `randomize` | Shuffle the room's exits on every reset. |

@@ -99,7 +99,7 @@ An area is due when it has aged at least 3 steps and one of these holds:
 - it is 31 steps old, whatever happens
 - the reset was forced (boot)
 
-After a reset a popular area is put back at age 13, so it is due again two steps later. Any other area gets a random age from 0 to 3, and if no player is inside it is also marked empty, which means only the 31-step rule applies until someone visits.
+After a reset a popular area is put back at age 13, so it is due again one step later while no player is inside, or two steps later with players inside. Any other area gets a random age from 0 to 3, and if no player is inside it is also marked empty, which means only the 31-step rule applies until someone visits.
 
 ## Calendar
 

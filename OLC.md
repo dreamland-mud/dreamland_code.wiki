@@ -117,7 +117,7 @@ You may open an area only if its vnum range overlaps one of your granted ranges,
 | `levels <low> <high>` | Recommended character levels. |
 | `behavior` | Opens the line editor for the legacy area behavior XML. `behavior clear` removes it. |
 | `quest` | `quest create [vnum]`, `quest delete <vnum>`, `quest <vnum>`. Opens `qedit`. See [Area-Quests](Area-Quests). |
-| `reset` | Resets the whole area now. |
+| `reset` | Resets the whole area now. `reset purge` first clears the rooms with no player in them, see [OLC-Resets](OLC-Resets#area-wide-tools). |
 | `create` | Starts a new area. |
 | `dump` | Prints the editor's internal state (debug). |
 | `done`, `cancel` | Keep or drop the edit. |
