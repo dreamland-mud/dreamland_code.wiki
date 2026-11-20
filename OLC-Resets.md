@@ -28,11 +28,11 @@ resets void
 | Form | Result |
 |---|---|
 | `mob <vnum> [world] [room]` | Adds a mob line. `world` is the most copies of this mob that may exist in the whole world, `room` the most in this room. Both default to 1. The mob must exist. |
-| `obj <vnum> <wear location>` | Gives the item to the mob of the nearest `mob` line above. With the wear location `none` the mob carries it in the inventory (a `give` line). With any other location the mob wears or wields it (an `equip` line). `? wearloc` lists the locations. |
-| `obj <vnum> inside <container>` | Puts the item into a container. The container must be of type `container`. `limit` is the world count above which the chance to create it drops, `count` is how many of this item the container is filled up to. Default 1 and 1. |
+| `obj <vnum> <wear location>` | Gives the item to the mob of the nearest `mob` line above. With the wear location `none` the mob carries it in the inventory (a `give` line). With any other location the mob wears or wields it (an `equip` line). `olchelp wearloc` lists the locations. |
+| `obj <vnum> inside <container>` | Puts the item into a container. The container must be of type `container`. `limit` is the world count at which the chance to create it drops, `count` is how many of this item the container is filled up to. Default 1 and 1. |
 | `obj <vnum> room` | Puts the item on the floor of the room (a `drop` line). |
 | `<number> delete` | Removes the line. |
-| `<number> flag <flags>` | Toggles reset flags: `always`, `never` (`? reset_flags`). Running it twice clears the flag again. |
+| `<number> flag <flags>` | Toggles reset flags: `always`, `never` (`olchelp reset_flags`). Running it twice clears the flag again. |
 | `<number> rand <kind>` | Marks a weapon line as random loot, see [Random weapons](#random-weapons). |
 | `<number> tier <1-5>` | Best weapon tier of a random line. |
 | `<number> wear <location>` | Changes the wear location of a `give` or `equip` line. Switching between `none` and a real slot turns a `give` into an `equip` and back. |
@@ -68,7 +68,7 @@ The [batch endpoint](OLC-Batch-API#reset) edits resets with no one in the game: 
 
 An area reset runs every room of the area in vnum order. For each room, in this order:
 
-1. If it is raining and the room is outdoors, tracks in the room are wiped.
+1. If it is raining and the room is outdoors, the room's track history drops its oldest entry, and only when it holds more than 10 entries. Rain does not wipe the tracks, even though awake players standing outdoors in the area who know `track` above 50 percent are told it washed all of them away.
 2. Every exit and extra exit goes back to the state saved in the area file: doors close and lock again as built, even if a player is standing next to them.
 3. Mobs that already stand in the room get their missing gear back, see [Mobs that are already there](#mobs-that-are-already-there).
 4. The reset list runs from top to bottom.
@@ -101,7 +101,7 @@ So a `give` that follows a successful `drop` or `put` goes to whatever mob was c
 
 ### Containers
 
-A `put` line looks for its container by vnum in this order: on the floor of the room, one level deep inside floor containers, then in the inventory and equipment of every mob in the room. It takes the first match. If two mobs in the room carry the same bag, the first one found gets the items, not necessarily the mob above the line.
+A `put` line looks for its container by vnum in one pass over the floor: each floor item, then the items directly inside it, then the next floor item. So a matching bag inside the first chest wins over a matching bag lying on the floor after that chest. Only then does it search the inventory and equipment of every mob in the room. It takes the first match. If two mobs in the room carry the same bag, the first one found gets the items, not necessarily the mob above the line.
 
 With several vnums on one line the reset picks one at random for each item it creates, and does not pick the same vnum twice until only one is left. Duplicates in the list collapse (it is a set), so a vnum cannot be weighted by repeating it.
 
@@ -157,7 +157,7 @@ After the list, a mob created by a reset with the act flag `ranger` or `thief` t
 The full schedule is on [Engine-Time-and-Pulses](Engine-Time-and-Pulses#area-resets). What a builder needs:
 
 - The area clock ticks every 110 seconds. After a reset an area waits 1 to 3 ticks before anything else can happen.
-- An area that a mortal visited since its last reset resets once no mortal is inside it, or after 15 ticks (about 27 minutes) even with mortals inside. The first mortal to enter a quiet area restarts its clock from 0.
+- An area that a mortal visited since its last reset resets once no mortal is inside it, or 12 to 15 ticks (about 22 to 27 minutes) after its last reset even with mortals inside. The first mortal to enter a quiet area restarts its clock from 0.
 - An area nobody visited resets after 28 to 31 ticks (about an hour).
 - A visited `popular` area resets every tick while it is empty and every second tick while mortals are inside.
 - Due areas reset one per quiet pulse, so they do not all land at once. At boot every area is queued with a forced reset.
@@ -181,7 +181,7 @@ The full schedule is on [Engine-Time-and-Pulses](Engine-Time-and-Pulses#area-res
 | Mobs with the `nopurge` flag or carrying an item that is kept | |
 | Player corpses, owned items, items with a global limit, `nopurge` items and containers holding any of those | |
 
-Rooms with a player in them are skipped whole. Items a removed mob dropped on the way out are judged by the same rules. Saved rooms are written right after the sweep, so a persisted shop or room does not bring the removed things back at the next boot.
+Rooms with a player in them are skipped whole, and immortals count as players here, so the room you stand in is not cleared. Items a removed mob dropped on the way out are judged by the same rules. Saved rooms are written right after the sweep, so a persisted shop or room does not bring the removed things back at the next boot.
 
 ## Random weapons
 
@@ -228,7 +228,7 @@ Door states are not reset lines in the file. The state a door returns to at ever
 - A `world` limit of 0 or a `room` limit below 1 creates nothing. Use -1 for "no world limit". The room limit has no such value.
 - A `<put>` with several vnums keeps its whole list through `asave` and autosave. The `resets` listing shows the lowest vnum and the others on an `or:` line. `resets search`, `oedit list` and the item search find the line by any of its vnums.
 - A mob that is saved with its room is restored at boot from the saved copy. A new `give` or `equip` line will not reach it, and deleting its `mob` line will not remove it: [OLC-Mobiles](OLC-Mobiles#mobs-that-persist).
-- `give` lines of a mob that is not in the list above them do nothing and print "No Previous Mobile" in the list.
+- The list prints "No Previous Mobile" for a `give` or `equip` with no `mob` line above it, and also for one that follows a `drop` line. The first kind does nothing. The second lands on the last mob created, see [Chaining](#chaining).
 - `resets <index> obj ... inside` fails if the container prototype is not of type `container`.
 - `resets void` shuffles all six exits. To shuffle only the four compass exits, set `maxDoor="4"` in the area file.
 - Door state lines (`D`) can still show in the list format, but the XML does not store them and `resets` cannot create them. Doors reset from the exit flags.
