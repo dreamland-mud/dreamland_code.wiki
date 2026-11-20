@@ -1,7 +1,7 @@
-> **TL;DR:** An area is one XML file with six sections: header, helps, mobiles, objects, rooms and quests. Every player-facing string exists in three languages, as one element per language with an `l` attribute. The file is read once at boot and rewritten whole by every save.
+> **TL;DR:** An area is one XML file with six sections: header, helps, mobiles, objects, rooms and quests. Every player-facing string exists in three languages, as one element per language with an `l` attribute. The file is read once at boot and rewritten whole by every save, and every loaded area file in the repository is kept in exactly the form a save writes.
 > **Use when:** you edit area XML by hand or by script, write a tool that reads areas, or need to know what an element means, how names and keywords are matched, or why a vnum seems to exist twice.
-> **Source of truth:** `plug-ins/areas/xmlarea.h`, `xmlroom.h`, `xmlmobilefactory.h`, `xmlobjectfactory.h`, `xmlmisc.h` (the fields), `plug-ins/areas/load_xml.cpp` (loading), `src/xml/xmlmultistring.cpp` (languages), `src/l10n/flexer.cpp` (case forms), `plug-ins/help/areahelp.cpp` (the area help article). The area repository itself is the best set of examples.
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_areas 6a04168
+> **Source of truth:** `plug-ins/areas/xmlarea.h`, `xmlroom.h`, `xmlmobilefactory.h`, `xmlobjectfactory.h`, `xmlmisc.h` (the fields), `plug-ins/areas/load_xml.cpp` (loading), `src/xml/xmlmultistring.cpp` (languages), `src/l10n/flexer.cpp` (case forms), `plug-ins/help/areahelp.cpp` (the area help article), `src/xml/xmldocument.cpp` (save form, apostrophe rule), `plug-ins/olc/olc_impl.cpp` (round trip). The area repository itself is the best set of examples.
+> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_areas 6a04168. Canonical form and Editing by hand: 2026-11-20 against dreamland_code e10ccd0d, dreamland_areas 96e9edc
 
 ## Files and loading
 
@@ -229,10 +229,29 @@ A mob, object or room can carry behaviors:
 - Scripts of the prototype (`onGreet` and the rest) are not stored in the area file. They live in the Fenia script store, attached to the vnum.
 - In a loaded object, the properties live on the prototype and not on the copy, so scripts read them through the prototype.
 
+## Canonical form
+
+Since 2026-11-20 every area file listed in `area.lst.xml` is byte-for-byte what the server writes when it saves that area untouched. Commit `760cf87` rewrote all of them into that form. It is listed in `.git-blame-ignore-revs`, so `git blame` skips it. Files in the repository that the list does not name (`donjon.are.xml`, `area150.are.xml`) are never loaded or saved and are not in this form.
+
+What the save does, among other things, and so what the files look like:
+
+- Elements in alphabetical order, nodes sorted by vnum as strings (1, 10, 100, 101).
+- Only `&amp;` and `&lt;` escaped in text. Quotes and `>` are written as plain characters.
+- The Ukrainian apostrophe is U+02BC (`ʼ`). The server holds text in KOI8, which has no such character, so load turns it into an ASCII `'`. The save puts it back wherever an ASCII `'` sits between two Cyrillic letters, skipping colour codes and the pipes of case forms. Quotes and English text keep the ASCII `'`.
+- Leading whitespace of a text (spaces, tabs, newlines) is dropped at load.
+- A Russian mob long description and a Russian object description lose their trailing newlines and spaces, and any `(keyword)` group (a parenthesis followed by a Latin letter) together with the space before it.
+
+A file that comes back from a save with different bytes was changed by someone, or the save lost something. There is no third, cosmetic kind of difference left to explain away.
+
+### Round trip
+
+The `roundtrip` boot option (add it to `<options>` in `etc/dreamland.xml`, and take it out afterwards: the server keeps its options and would save and exit on every start) loads the world, saves every area file once and shuts down. Run it on a scratch copy of the areas and diff against the input. It also rewrites `area.lst.xml`. An empty diff means the change survives a load and a save as written. A non-empty diff shows what the next save of that area would write instead, which is usually the form to commit.
+
 ## Editing by hand
 
 - Prefer the in-game editors. Edit a file by hand only for bulk changes, and make sure the server will not save that area over your change before the next boot.
-- Use an XML parser. Keep the elements in alphabetical order: the server writes them that way, so a diff stays small.
-- After a hand edit, boot a local server and read the log. A malformed area stops the boot.
+- Use an XML parser, and write the result in the form above.
+- Before you commit, run a round trip on the edited files and commit what it writes. A file that is not in canonical form shows up as changed after the first save on the server.
+- A malformed area stops the boot: read the log of the round-trip run.
 
 See also: [Building](Building), [OLC](OLC), [OLC-Rooms](OLC-Rooms), [Text-Markup](Text-Markup), [Writing-Player-Text](Writing-Player-Text).

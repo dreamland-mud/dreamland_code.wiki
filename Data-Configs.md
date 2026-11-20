@@ -91,7 +91,7 @@ Encoding: XML files declare their own encoding. Nearly all are UTF-8. `bugtracke
 | Field | Meaning |
 |---|---|
 | `pulsePerSecond`, `pulseViolence`, `pulseMobile`, `pulseTick` | timing, see [Engine-Time-and-Pulses](Engine-Time-and-Pulses) |
-| `options` | server flags: `pk`, `log_all`, `log_imm`, `wizlock`, `newlock`, `save_objs`, `save_mobs`, `shutdown`, `buildplot`, `log_comm` |
+| `options` | server flags: `pk`, `log_all`, `log_imm`, `wizlock`, `newlock`, `save_objs`, `save_mobs`, `shutdown`, `buildplot`, `log_comm`, `roundtrip` (save every area once at boot and shut down, see [Area-Format](Area-Format#round-trip)) |
 | `basePath`, `tablePath`, `miscPath`, `libexecPath`, `dbPath` | runtime directories. `tablePath` is where `dreamland_world` is mounted |
 | `areaDir`, `areaListFile`, `savedDir` | area files, the list of areas to load, saved rooms and mobs |
 | `playerDir`, `playerDeleteDir`, `playerRemortDir`, `playerBackupDir`, `tempFile` | player files and their backups |
