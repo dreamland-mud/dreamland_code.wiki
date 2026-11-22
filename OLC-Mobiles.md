@@ -1,7 +1,7 @@
 > **TL;DR:** `medit` edits a mob prototype. Hit points, damage, mana, armor, hitroll and wealth are not set by hand: the engine derives them at boot from level, tier, race and form, and any value you type is overwritten. What you choose is level, tier, race, flags, descriptions, behaviors and scripts. Shops are edited with `shopedit`.
 > **Use when:** you create or change a mob, pick its tier or race, give it a trainer or shop role, or wonder why `hitdice` and `armor` have no effect.
-> **Source of truth:** `plug-ins/olc/medit.cpp`, `src/core/mobindexbody.cpp` (`deriveNumbers`, `resolveBody`), `src/core/mobtiers.cpp`, `dreamland_world/fight/mob_tiers.json`, `dreamland_world/commands/fenia/shopedit.xml`.
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b
+> **Source of truth:** `plug-ins/olc/medit.cpp`, `src/core/mobindexbody.cpp` (`deriveNumbers`, `resolveBody`), `src/core/mobtiers.cpp`, `dreamland_world/fight/mob_tiers.json`, `dreamland_world/commands/fenia/shopedit.xml`, `plug-ins/olc/olc.cpp` (`olc_cases_command`, `olc_cases_propose`)
+> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b; case forms against dreamland_code 56b4dcdc (2026-11-22)
 
 ## Entering the editor
 
@@ -63,6 +63,7 @@ Tier also adds the affect `sanctuary` from `elite` up and the act `warrior` from
 |---|---|
 | `name`, `uaname`, `runame` | Keywords the player types (`kill guard`). One list of words per language. |
 | `short`, `uashort`, `rushort` | Short description, "the city guard". Russian and Ukrainian use the Flexer case form, see [Area-Format](Area-Format). |
+| `cases`, `cases ok`, `cases ok ru` or `ua` | Case forms of the Russian and Ukrainian short, see [OLC-Objects](OLC-Objects#case-forms). For a mob the forms follow its sex and `number`. |
 | `long`, `ualong`, `rulong` | Line shown in the room. |
 | `desc`, `uadesc`, `rudesc` | Text shown by `look <mob>`. |
 | `smell`, `uasmell`, `rusmell` | Text shown by `smell <mob>`. |

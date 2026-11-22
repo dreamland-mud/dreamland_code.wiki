@@ -1,7 +1,7 @@
 > **TL;DR:** OLC is the in-game editor plugin. Each editor is a state that adds its own commands on top of the normal ones and has a `done` command. There are 23 entry commands. The area editor, `alist`, `asave`, `olchelp`, `security` and `olcvnum` are described here, every other editor has its own page.
 > **Use when:** you need the editor model, an entry command, the list of flag tables (`olchelp`), the area editor commands, how to save, how builder rights work, or what the edit journal records.
 > **Source of truth:** `plug-ins/olc/olcstate.h` and `olcstate.cpp` (editor model, journal hook), `plug-ins/olc/olcops.cpp` (journal), `plug-ins/olc/olc.cpp` (`edit`, `alist`, `abc`), `aedit.cpp`, `olc_save.cpp`, `olc_act.cpp` (`olchelp`), `security.cpp`. The list of entry commands is every `CMD(` line under `plug-ins/olc`.
-> **Verified:** 2026-11-18 against dreamland_code 319967e7, dreamland_world a35c62ce
+> **Verified:** 2026-11-18 against dreamland_code 319967e7, dreamland_world a35c62ce; list edits with `+name` and `-name` against dreamland_code 56b4dcdc (2026-11-22)
 
 ## How an editor works
 
@@ -36,6 +36,7 @@ An area is marked as changed after every successful edit command. Changed areas 
 - Names, descriptions and other text exist per language. The English command has no prefix, the Ukrainian one starts with `ua` and the Russian one with `ru`: `name`, `uaname`, `runame`.
 - **Flag commands toggle.** `flags indoors dark` flips both bits. Typing a flag that is already set removes it. The editor prints the new value.
 - **Value commands set.** `sector forest`, `sex male`, `level 30`. A call with no argument prints the usage and the table to look in.
+- **List commands take `+name` and `-name`.** Some fields hold several names from a list: `professions`, `practicer`, `affects`, `noaffects` and `religion` in `medit`, `classes` and `hometowns` in `qedit`, `races`, `classes`, `clans`, `praces`, `pclasses` and `pclans` in `reledit`, the same kind of fields in `skedit` and `raceedit`. A bare list replaces the whole field: `professions warrior thief`. `+name` adds one name and `-name` removes one, the rest stays: `professions +cleric`. The name may hold spaces (`hunts +storm giant` in `raceedit`), and an exact name wins over a prefix. `redit guilds -name` removes one guild (a bare name or `+name` adds one), `medit reviewed +aff` and `reviewed -aff` change one set. The web drop-downs send these forms.
 - **Text commands** (`desc`, `name`, `long`, `short` and so on) share one set of subcommands:
 
 | You type | Result |

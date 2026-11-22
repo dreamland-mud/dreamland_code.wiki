@@ -1,7 +1,7 @@
 > **TL;DR:** `oedit` edits an object prototype. Item type decides what the five value fields `v0` to `v4` mean, and `show` prints their meaning for the current type. Stat bonuses are affects added with `addaffect`. The old `set obj` and `string obj` commands are gone.
 > **Use when:** you create or change an item, set its type values, add stat bonuses or skill bonuses, cap how many copies may exist, or need to change flags on a loaded item.
-> **Source of truth:** `plug-ins/olc/oedit.cpp`, `plug-ins/olc/ovalues.cpp` (values per type), `plug-ins/loadsave/affects.cpp` (applying affects), `plug-ins/fight_core/itemeconomy.cpp` (weight and cost), `src/core/object.cpp` (`getsValueFromProto`).
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce
+> **Source of truth:** `plug-ins/olc/oedit.cpp`, `plug-ins/olc/ovalues.cpp` (values per type), `plug-ins/loadsave/affects.cpp` (applying affects), `plug-ins/fight_core/itemeconomy.cpp` (weight and cost), `src/core/object.cpp` (`getsValueFromProto`), `plug-ins/olc/olc.cpp` (`olc_cases_command`, `olc_cases_propose`)
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce; case forms against dreamland_code 56b4dcdc (2026-11-22)
 
 ## Entering the editor
 
@@ -31,6 +31,7 @@ edit object [...]
 |---|---|
 | `name`, `uaname`, `runame` | Keywords the player types (`get sword`). |
 | `short`, `uashort`, `rushort` | Short description. English has no article: "iron sword", not "an iron sword". Russian and Ukrainian use the Flexer case form, see [Area-Format](Area-Format). |
+| `cases`, `cases ok`, `cases ok ru` or `ua` | Case forms of the Russian and Ukrainian short, see [Case forms](#case-forms). For an item the forms follow its grammatical gender. |
 | `long`, `ualong`, `rulong` | Line shown on the floor. |
 | `sound`, `uasound`, `rusound` | Text shown by `listen <item>`. |
 | `smell`, `uasmell`, `rusmell` | Text shown by `smell <item>`. |
@@ -66,6 +67,17 @@ The server computes weight and cost from the item's stats (see [Item-Power](Item
 - `cost` is the most the item may cost. The price used is the lower of the computed one and your number (and a global cap). An item with scripts and no stats the model can read keeps your number.
 
 `show` prints the set value and the computed value side by side.
+
+## Case forms
+
+A Russian or Ukrainian short typed as a bare word (`ржавый меч`) reads the same in every case: "ты берешь ржавый меч" works, "ты бьешь ржавый меч" does not. The editors help write the Flexer form.
+
+- `done` in `oedit` or `medit` looks at a Russian or Ukrainian short that this session changed and that has no case forms (no `|`). It prints the six proposed cases and how to apply them. Nothing is written by `done`. A short nobody touched gets no proposal.
+- `cases` prints the six cases of both shorts, and a proposal for a short without forms.
+- `cases ok` writes the proposed forms into a short that has none. A short that already has forms is left alone, and the editor says so.
+- `cases ok ru` or `cases ok ua` declines that short again from its first form and replaces whatever forms it had.
+
+The proposal is a guess from a morphology dictionary. Read it before you apply it: names with a title (a role word before a name), words used only in the plural and hyphenated words can come out wrong. Type such forms by hand. A short with no Cyrillic is skipped. A short with colour codes is not declined, and neither is one whose proposal would change its first form: type their forms by hand too.
 
 ## Values per item type
 

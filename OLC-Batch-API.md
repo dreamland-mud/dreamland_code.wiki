@@ -1,7 +1,7 @@
 > **TL;DR:** `/olc` is an administrative HTTP endpoint that runs a batch of typed OLC operations without anyone in the game: create, read, edit and delete rooms, mob and object prototypes, resets, area headers and area quests. It drives the same editors as the in-game commands, so the result is what a builder typing those commands would get. Every change goes to the edit journal.
 > **Use when:** you write a tool or script that builds or edits areas from outside the game, or you need to know what an op does, what it refuses and what comes back.
 > **Source of truth:** `plug-ins/olc/olcops.h` and `olcops.cpp` (`OlcOps::apply`), `plug-ins/olc/olcvalidate.h` and `olcvalidate.cpp` (validators), `plug-ins/olc/olcservlet.cpp` (endpoint, refusals), `plug-ins/servlets/servlet_utils.cpp` (`servlet_auth_ops`), `plug-ins/olc/olc.cpp` (`olc_create_vnum`), `plug-ins/olc/resetops.h`, `plug-ins/olc/redit.cpp` (room delete), `plug-ins/olc/aedit.cpp` (area refusals), `plug-ins/olc/qedit.cpp` (`qedit_step_pairing`)
-> **Verified:** 2026-11-18 against dreamland_code 319967e7; validators against PR #2002 (9b73106d), not yet merged
+> **Verified:** 2026-11-18 against dreamland_code 319967e7; validators against PR #2002 (9b73106d), not yet merged; case-form proposals against dreamland_code 56b4dcdc (2026-11-22)
 
 ## Calling it
 
@@ -56,6 +56,8 @@ Every op has `kind` and `vnum`. `action` defaults to `cmd`. Where a vnum is expe
 | `cmd` | One editor command line in `cmd`, such as `"sector forest"` or `"flags indoors"`. `text` fills the editor buffer for a paste form: `"rudesc paste"`, `"north rudesc paste"`, `"ed paste fountain"`. |
 | `delete` | Without a part: the prototype. A mob or object is marked deleted and leaves the area file on the next save; existing copies stay in the world. Parts: `exit: "north"` (both sides; `unlink: true` removes only this side), `eexit: <keyword>` (rooms only), `ed: <keyword>` (rooms and objects; mobs have no extra descriptions). |
 | `put` | `xml`: a whole prototype in the area file format, for example the output of a `get` with `format: "xml"`. A mob or object is created or fully replaced, and its copies in the world follow as after `done`. A room is only created under a free vnum, and its exits and resets must point at vnums that exist. |
+
+When `cmd` or `set` ops leave a mob or object with a Russian or Ukrainian short that they changed and that has no case forms, the proposed forms are added to the `output` of the last op on that vnum, as `done` prints them in the game. Nothing is written: send `{"kind": "obj", "vnum": N, "cmd": "cases ok"}` (or `cases ok ru`, `cases ok ua`) to apply them, see [OLC-Objects](OLC-Objects#case-forms). A dry run proposes nothing. A `put` is taken as written and never gets a proposal: run `cases` on it.
 
 A room delete is refused while any of these hold:
 
