@@ -1,7 +1,7 @@
 > **TL;DR:** Every event a Fenia script can hook, by entity: mobs, items, rooms, affect handlers, areas, global events, AI decisions, and the functions the engine calls by name. Tables are generated from the C++ call sites. Triggers named `on...` run inside the command, `post...` runs after it in its own thread.
 > **Use when:** you choose which trigger to bind, need its arguments or return value, or wonder how often it fires.
 > **Source of truth:** `dreamland_code/src/core/fenia/wrappertarget.h` (`FENIA_*_CALL`), `plug-ins/system/fenia_utils.cpp` (`fenia_trigger`, `gprog`), `plug-ins/loadsave/behavior_utils.cpp`, `plug-ins/updates/update.cpp`, and the `mprog_*`, `oprog_*`, `rprog_*` functions across `plug-ins/`. Templates in `dreamland_world/fenia.examples`
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only. Global trigger table, tell order and `onPreOrder` re-checked against dreamland_code f55846ff (2026-11-23).
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only. Global trigger table, tell order and `onPreOrder` re-checked against dreamland_code f55846ff (2026-11-23). Affect `onDescrChar` read from dreamland_code c4b3694a (2026-11-24).
 
 The tables below were produced by scanning every `FENIA_CALL`, `FENIA_NDX_CALL`, `FENIA_VOID_CALL`, `FENIA_STR_CALL`, `FENIA_NUM_CALL`, `gprog`, `gprog_nocatch` and `ai_trigger` site in `src/` and `plug-ins/`, then reading the call sites. They list what the C++ engine fires. Scripts can fire more through `x.trigger("Name", ...)`, see [Fired by command scripts](#fired-by-command-scripts). Argument names come from the C++ variables and from the templates in `fenia.examples`. In Fenia you may name parameters freely.
 
@@ -203,11 +203,12 @@ An affect handler belongs to a skill or spell name: `.AffectHandler("poison").on
 - A handler that returns `false` lets the built-in C++ handler for that affect run next. Return `true` to replace it.
 - Several affects of the same type with the same remaining duration in a row fire the handler **once**, not once per affect. This applies to every affect trigger.
 - `onDescr` replaces the room description. It gets the viewer, not the room (use `ch.in_room`). Return the old text plus your addition. An empty result means "no change".
-- Room `onDescr` handlers run first, then each affect's `onDescr` over the accumulated text.
+- Room `onDescr` handlers run first, then each room affect's `onDescr` over the accumulated text, then each `onDescrChar` of an affect on the looker (`do_look_auto` in `plug-ins/comm/look.cpp`).
 
 | Trigger | Arguments | Result | Fires when |
 |---|---|---|---|
 | `onDescr` | `ch, af, roomDescription` | string | A room affect. The room description is being shown to ch. Return the old description plus your addition. Returning less wipes the text. |
+| `onDescrChar` | `ch, af, roomDescription` | string | An affect on the looker, not on the room. The room description is being shown to ch (not in brief mode), after the room affects' `onDescr` changed it. Return the whole new description. An empty result means no change. Never return `false` or a number: it is printed as the room text. |
 | `onDispel` | `ch, af` | bool | An attempt to dispel the affect from ch. |
 | `onEntryChar` | `ch, af` | bool | The character carrying the affect entered a room. |
 | `onEntryRoom` | `room, af, walker, movetype, danger` | bool | walker entered the room that carries the affect. |
