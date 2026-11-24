@@ -1,7 +1,7 @@
 > **TL;DR:** A behavior is a named bundle of Fenia triggers, default properties and a help article. You create it once with `bedit`, write its trigger files, and attach it to any number of mobs, items or rooms. Only some triggers reach behaviors. The table below is built from the C++ dispatch sites.
 > **Use when:** you share one scenario between many prototypes, attach or detach a behavior, or need to know whether a given trigger works on a behavior.
-> **Source of truth:** `dreamland_code/plug-ins/loadsave/behavior_utils.cpp` (`behavior_trigger`), `plug-ins/feniaroot/behaviorwrapper.cpp`, `plug-ins/olc/bedit.cpp`, `plug-ins/olc/olcstate.cpp` (`editBehaviors`), `dreamland_world/behaviors/*.xml`, `dreamland_world/fenia.examples/behavior/`
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only.
+> **Source of truth:** `dreamland_code/plug-ins/loadsave/behavior_utils.cpp` (`behavior_trigger`, `behavior_trigger_str`, `behavior_notify`), `plug-ins/feniaroot/behaviorwrapper.cpp`, `plug-ins/olc/bedit.cpp`, `plug-ins/olc/olcstate.cpp` (`editBehaviors`), `dreamland_world/behaviors/*.xml`, `dreamland_world/fenia.examples/behavior/`
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only. Dispatch table rebuilt against dreamland_code f55846ff (2026-11-23).
 
 Triggers and their arguments are on [Fenia-Triggers](Fenia-Triggers). This page covers what is specific to behaviors.
 
@@ -105,14 +105,18 @@ To check from a script: `mob.hasBehavior("fido")`, `obj.hasBehavior("name")`, `r
 
 ## Which triggers reach behaviors
 
-Dispatch is **per event**, not universal. A behavior method fires only where the C++ code for that command calls `behavior_trigger`. This table is built from the call sites.
+Dispatch is **per event**, not universal. A behavior method fires only where the C++ code for that command calls `behavior_trigger`, `behavior_trigger_str` or `behavior_notify`. This table is built from the call sites.
 
 | Entity | Triggers a behavior can define | Arguments (entity first) |
 |---|---|---|
 | mob | `onSpec` | `mob`. Skipped in an area marked empty. |
 | mob | `onArea` | `mob`. Once per tick. |
 | mob | `onGreet` | `mob, walker` |
-| mob | `onSpeech` | `mob, talker, msg`. Fires for `say` in the room and for a `tell` to the mob. |
+| mob | `onTell` | `mob, talker, msg`. A `tell` to the mob. Runs before the behavior `onSpeech` and before every prototype handler. Return true to stop the rest. |
+| mob | `onSpeech` | `mob, talker, msg`. Fires for `say` in the room and for a `tell` to the mob, after a behavior `onTell` that returned nothing. |
+| mob | `onPreOrder` | `mob, master, text`. master gave the mob an order, `text` as typed, before it is read as a command. Return true when the handler took the order and answered the master. |
+| mob | `onDeath` | `mob, killer`. Notification only, after every handler that could cancel the death declined. The return value is ignored. `killer` may be null. A handler that extracts the mob ends the death handling there. |
+| mob | `onStopfol` | `mob, master`. Notification only, the return value is ignored. A handler that extracts the mob skips the rest of the stop-following code. |
 | mob | `onBribe` | `mob, giver, gold, silver` |
 | mob | `onGive` | `mob, ch, obj` |
 | mob | `onFight` | `mob, victim` |
@@ -122,6 +126,8 @@ Dispatch is **per event**, not universal. A behavior method fires only where the
 | item | `onSpec`, `onArea` | `obj` |
 | item | `onGet` | `obj, ch`. The item entered ch's inventory: `get` from the floor or a corpse, `give` and `request` with ch the receiver, `obj.trigger("Get")`. Return true to stop the rest of the get chain. |
 | item | `onDrop` | `obj, ch` |
+| item | `onEat` | `obj, ch`. ch ate the item: a pill, or food through the `eat` command. The stomach is already filled. Return true to keep the item. |
+| item | `onCanDress` | `obj, ch, victim`. ch puts the item on a mob, or takes it off one (`wear <item> on <mob>`, `remove <item> from <mob>`). Return true to allow it. |
 | item | `onLook` | `obj, ch, keyword`. After the text was shown, append only. |
 | item | `onUse` | `obj, ch, argument` |
 | item | `onPut`, `onCantPut` | `container, ch, obj` and `container, ch, obj, pocket, verbose` |
@@ -138,14 +144,13 @@ Dispatch is **per event**, not universal. A behavior method fires only where the
 
 Things that **do not** reach a behavior:
 
-- `onDeath`, `onKill`, `onCantLeave`, `onCommand`, `onTell`, `onSafe`, `onSocial`, `onEmote`, `onExamine`.
-- `onTell` as a separate trigger: a behavior `onTell` loads and never fires. Use `onSpeech` on the behavior, or keep `onTell` as a prototype trigger.
+- `onKill`, `onCantLeave`, `onCommand`, `onSafe`, `onSocial`, `onEmote`, `onExamine`.
 - `onExamine`. `examine` calls only the C++ behavior class, so a Fenia `onExamine` on a behavior never runs. `onLook` does fire, but only after the main text.
-- Anything not in the table. Before you rely on a trigger, search the C++ for `behavior_trigger(` with its name.
+- Anything not in the table. Before you rely on a trigger, search the C++ for `behavior_trigger(`, `behavior_trigger_str(` and `behavior_notify(` with its name.
 
 Two practical rules follow:
 
-1. A migration from prototype triggers to a behavior can end up hybrid: `onGreet` and `onSpec` on the behavior, `onTell` and `onSafe` still on the prototype. Check each trigger with a real action in the game. `hasBehavior` returning true proves nothing about dispatch.
+1. A migration from prototype triggers to a behavior can end up hybrid: `onGreet` and `onSpec` on the behavior, `onKill` and `onSafe` still on the prototype. Check each trigger with a real action in the game. `hasBehavior` returning true proves nothing about dispatch.
 2. For generated text that must answer `look` or `read` (a book that lists its pages, a board), use a **prototype** `onExtraDescr` or `onExamine`, not a behavior. Answer only your own keywords.
 
 Behavior triggers also come in `post` form. A `post` trigger runs after the command in its own thread. A behavior with only a `post<Event>` and no `on<Event>` cannot suppress the underlying C++ command, whatever it returns.

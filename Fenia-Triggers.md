@@ -1,7 +1,7 @@
 > **TL;DR:** Every event a Fenia script can hook, by entity: mobs, items, rooms, affect handlers, areas, global events, AI decisions, and the functions the engine calls by name. Tables are generated from the C++ call sites. Triggers named `on...` run inside the command, `post...` runs after it in its own thread.
 > **Use when:** you choose which trigger to bind, need its arguments or return value, or wonder how often it fires.
 > **Source of truth:** `dreamland_code/src/core/fenia/wrappertarget.h` (`FENIA_*_CALL`), `plug-ins/system/fenia_utils.cpp` (`fenia_trigger`, `gprog`), `plug-ins/loadsave/behavior_utils.cpp`, `plug-ins/updates/update.cpp`, and the `mprog_*`, `oprog_*`, `rprog_*` functions across `plug-ins/`. Templates in `dreamland_world/fenia.examples`
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only.
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only. Global trigger table, tell order and `onPreOrder` re-checked against dreamland_code f55846ff (2026-11-23).
 
 The tables below were produced by scanning every `FENIA_CALL`, `FENIA_NDX_CALL`, `FENIA_VOID_CALL`, `FENIA_STR_CALL`, `FENIA_NUM_CALL`, `gprog`, `gprog_nocatch` and `ai_trigger` site in `src/` and `plug-ins/`, then reading the call sites. They list what the C++ engine fires. Scripts can fire more through `x.trigger("Name", ...)`, see [Fired by command scripts](#fired-by-command-scripts). Argument names come from the C++ variables and from the templates in `fenia.examples`. In Fenia you may name parameters freely.
 
@@ -78,6 +78,7 @@ Fired for the mob the trigger sits on. The first argument is that mob (`mob`). S
 | `onLook` | `mob, looker, victim` | ignored | Fires for both looker and the character being looked at. The mob may be either. |
 | `onMakeLove` | `mob, victim` | bool | The mob is the initiator of the make-love command with victim. `true` cancels it. |
 | `onOrder` | `mob, master, cmdName, cmdArgs` | ignored | The mob has just run a command ordered by master. |
+| `onPreOrder` | `mob, master, text` | bool | master gave the mob an order, `text` as typed, before it is read as a command. `true`: the order was taken. Runs after the behavior `onPreOrder` and the global one. |
 | `onPut` | `self, ch, obj, container` | bool | The mob put obj into container. ch is the mob itself. |
 | `onQuest` | `mob, client, cmd, args` | ignored | client ran `quest cmd args` near a questor mob. |
 | `onReturn` | `mob` | bool | The `return` command of a mob that a character has switched into. `true` cancels the return. |
@@ -95,6 +96,7 @@ Fired for the mob the trigger sits on. The first argument is that mob (`mob`). S
 
 Notes:
 - `onSpeech` also fires for a private `tell` sent to a mob in the same room, after `onTell` if that returned nothing.
+- The full order for a `tell` to a mob: area quest speech steps first, which never stop the chain. Then behavior `onTell`, behavior `onSpeech`, instance and prototype `onTell`, and last instance and prototype `onSpeech`. The area quest steps and the last pair run only when the mob is awake and in the same room. Among the others, the first that returns true stops the chain, so a behavior can answer a tell and leave a `say` alone. A `reply` takes the same path, from any room.
 - Triggers that only older documentation mentions, such as `onStealItem`, are fired neither by the engine nor by the game scripts.
 - `onSafe` is asked for both sides of an attack: once on the attacker and once on the victim.
 
@@ -105,7 +107,7 @@ The first argument is the item the trigger sits on (`obj`), or the container for
 | Trigger | Arguments | Result | Fires when |
 |---|---|---|---|
 | `onArea` | `obj` | bool | Once per tick (60 s). `true` skips the standard timer handling. |
-| `onCanDress` | `obj, ch, victim` | bool | ch asks to dress victim with this item. `true` forbids it. |
+| `onCanDress` | `obj, ch, victim` | bool | ch puts the item on a mob, or takes it off one (`wear <item> on <mob>`, `remove <item> from <mob>`). `true` allows it. |
 | `onCantEquip` | `obj, ch` | bool | ch tries to wear or wield this item. `true` forbids it. |
 | `onCantFetch` | `container, ch, obj, pocket` | bool | ch tries to take obj out of this container (from pocket). `true` forbids it. |
 | `onCantGet` | `obj, ch` | bool | ch tries to pick the item up. `true` forbids it. |
@@ -284,6 +286,7 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 |---|---|---|
 | `onAccountEnter` | `ch` | a character enters the world through an account |
 | `onAchievement` | `ch, id` | an achievement is awarded |
+| `onBloodDrink` | `ch, victim` | a vampire drinks victim's blood. `true` means the blood does not heal. Called on a combat path, see below. |
 | `onCharDelete` | `name` | a player file is deleted |
 | `onCharRename` | `oldName, newName` | a player is renamed (lower-case names) |
 | `onConnect` | `ch` | a player's connection reaches the playing state |
@@ -292,23 +295,36 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | `onElementalEffectRoom` | `element, source, room, power` | an elemental effect hits a room |
 | `onEquipWornBuff` | `obj, ch` | an item with a `wornbuff` property was worn |
 | `onGangChefLoot` | `ch, killer` | the gang chef's bounty is created |
+| `onGive` | `mob, ch, obj` | ch gave obj to a mob, after every prototype and behavior handler let it pass. The last word for any NPC. |
+| `onHandoff` | `ch, obj, name, host, seconds` | a player got an item that another player, `name` from `host`, dropped or put away `seconds` ago, within 6 hours. |
+| `onHelpMiss` | `ch, query` | a `help` query found nothing at all, after the miss line was printed and the query was logged. Not for numbered queries like `2.word`. The return value is ignored. |
 | `onInit` | `mob` | a mob instance was just created |
+| `onKnockdown` | `victim, ch` | a whip lash is about to knock victim down. `true` keeps victim standing. |
 | `onLeaveWorld` | `ch, reason` | a player leaves. `reason` is `quit`, `switch`, `reboot` or `extract`. The first three fire before the save, `extract` after it. |
+| `onMasterSwitch` | `ch, victim` | a mob fighting a pet may switch to the pet's master. `true` lets it switch. |
+| `onMobKill` | `killer, victim` | a mob killed a character. A mob victim with prototype vnum below 100 does not count. |
 | `onObjBreak` | `obj` | an item with a `stones` property is destroyed by combat damage or desert melt |
 | `onObjDecay` | `obj` | the decay timer of an item with a `stones` property ran out |
 | `onPanicYell` | `ch, victim, msgBlind, msg, label` | a panicked character calls for help |
 | `onPetGrowth` | `pet, key, delta` | a charmed pet grew a parameter on a kill |
+| `onPetName` | `ch, who, word, latin, taken` | `name <who> <word>`, where `who` is the first word as typed (a string, the engine does not look the pet up) and is not a full language name. `latin` is `word` transliterated. `taken` is empty when the name is free, `reserved` when the name lists refuse it, `player` when a player has it. `true` handled it. |
 | `onPortalEnter` | `ch, portal, toRoom` | a character steps into a portal |
 | `onPortalRandomRoom` | `ch, portal, room` | a random-destination portal picked a room |
-| `onQuestStart`, `onQuestComplete`, `onQuestCooldown` | `ch, quest` | area quest events |
+| `onPostDeath` | `victim, killer, label, sparring` | a player's death is certain: penalties, corpse and the move to the altar are done. Player victims only. `sparring` is 1 in a sparring area. |
+| `onPreOrder` | `mob, master, text` | master gave an order, before it is read as a command, after the behavior `onPreOrder`. `true`: the order was taken. |
+| `onQuestStart`, `onQuestComplete` | `ch, quest` | area quest events |
+| `onQuestCooldown` | `ch, quest, minutes` | a player tried to start an area quest they cancelled less than an hour ago, and only that cooldown stops them. `minutes` is the whole minutes left, rounded up. |
 | `onQuestStepEnd` | `ch, quest, step` | an area quest step ended |
+| `onRemort` | `ch` | ch's life ends in a remort, before the new life takes over its string attributes. |
+| `onSacrilege` | `ch, obj, clan` | ch sacrificed a clan relic. `clan` is the clan name, a string. The relic is destroyed without payout and respawns on its altar. |
 | `onSpec` | `ch` | every 4 s for each player |
 | `onSpeech` | `ch, msg` | a character spoke with `say` |
+| `onUnknownCommand` | `ch, cmd, args` | a player's input matched no command. `true` answered it, the hint list is skipped. |
 | `onUnseenEntry` | `ch, walker, movetype` | a player in the room cannot see the walker who came in |
 | `onWeaponCrit` | `ch, victim, wield, dam` | a critical slash or pierce landed |
 | `onWeaponEffect` | `ch, victim, wield, dam, skillName` | a weapon with a special effect hit |
 
-`onWeaponEffect`, `onWeaponCrit`, `onElementalEffect`, `onElementalEffectRoom` and `onUnseenEntry` are called on combat paths and let a death exception travel up to the fight round. A handler that kills its target must not wrap the kill in `try`.
+`onWeaponEffect`, `onWeaponCrit`, `onElementalEffect`, `onElementalEffectRoom`, `onUnseenEntry` and `onBloodDrink` are called on combat paths and let a death exception travel up to the fight round. A handler that kills its target must not wrap the kill in `try`.
 
 ## AI decisions
 

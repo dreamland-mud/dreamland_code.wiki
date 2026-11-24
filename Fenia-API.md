@@ -1,7 +1,7 @@
 > **TL;DR:** Fenia's API is the set of C++ wrappers in `plug-ins/feniaroot`. It is documented by the running game itself: call `api()` on any value, read the generated page, or grep the wrapper source. This page says where to look and lists the root members and the public helper library.
 > **Use when:** you need the name, arguments or result of a field or method, want to discover what an object offers, or look for a helper before you write one.
 > **Source of truth:** `dreamland_code/plug-ins/feniaroot/*wrapper.cpp`, `root.cpp`, `tableswrapper.cpp`, `src/core/fenia/` (lists, containers, scheduler), `dreamland_fenia_public/utils/`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b. Root member lists and the helper index were generated from those sources on that date.
+> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b. Root member lists and the helper index were generated from those sources on that date. Root methods regenerated, help and path methods added against dreamland_code f55846ff (2026-11-23).
 
 Do not write an API call from memory. Names drift, and a wrong name fails only when the line runs. Look it up first.
 
@@ -66,20 +66,22 @@ Methods and constructors:
 Affect, AffectHandler, Area, AreaQuest, Array, AutoQuest, Behavior, Bonus, Clan,
 CraftProfession, FeniaCommand, Hometown, Language, Liquid, List, Map, Material, Player,
 Profession, Race, Religion, Skill, SkillCommand, SkillGroup, Spell, Wearloc, WordEffect,
-_, abs, accountChars, add, api, apply, arg_is, arg_is_gold, arg_is_silver,
-arg_is_strict, armorReductionAt, bestWeaponClass, chance, chanceOneOf, clearGuts,
-codesource, config, configReload, craftRollArmor, craftRollWeapon, create_money, date,
-declineUa, dice, discord, discord_clan, discord_wiznet, div, eval, findPlayer,
-find_profession, finger, fmt, fmtLang, gecho, generateWeapon, getCurrentTime,
-get_area_index, get_char_world, get_mob_index, get_obj_index, get_obj_world_unique,
-get_random_room, get_random_room_vanish, get_room_index, help, imbueMagic, infonet,
-infonetML, interpolate, isset_bit, itemAutoCost, itemCombatPoints, itemCost, itemOneM,
-itemPoints, itemProcPoints, itemScore, itemWeight, itemWindowCurve, loadConfig,
-logNotice, makeShort, max, min, mm, mult, number_percent, number_range, obj_by_id,
-object, object2, power, print, questScroll, randomLiquid, randomWeaponTier,
-randomizeArmor, randomizeMagic, randomizeNamedArmor, randomizeWeapon, repr, saveConfig,
-savesChanceAt, savesModel, set_bit, set_bit_number, skills, spells, sqrt, sub, sync,
-telegram, toHitModel, unset_bit, urange, weaponBaseRoll, weaponRefitBase, webcmd, wiznet
+_, abs, accountChars, add, aiRequest, api, apply, arg_is, arg_is_gold, arg_is_silver,
+arg_is_strict, armorReductionAt, attackDamage, bestWeaponClass, chance, chanceOneOf,
+clearGuts, codesource, config, configReload, craftRollArmor, craftRollWeapon,
+create_money, date, declineUa, dice, discord, discord_clan, discord_wiznet, div, eval,
+findPlayer, find_profession, finger, fmt, fmtLang, gecho, generateWeapon,
+getCurrentTime, get_area_index, get_char_world, get_mob_index, get_obj_index,
+get_obj_world_unique, get_random_room, get_random_room_vanish, get_room_index, help,
+helpTitle, imbueMagic, infonet, infonetML, interpolate, isset_bit, itemApplyPoints,
+itemAutoCost, itemCombatPoints, itemCost, itemFlagPoints, itemOneM, itemPoints,
+itemProcPoints, itemScore, itemWeight, itemWindowCurve, loadConfig, logNotice,
+makeShort, max, min, mm, mult, number_percent, number_range, obj_by_id, object, object2,
+power, print, questScroll, randomLiquid, randomWeaponTier, randomizeArmor,
+randomizeMagic, randomizeNamedArmor, randomizeWeapon, repr, saveConfig, savesChanceAt,
+savesModel, set_bit, set_bit_number, skills, spells, sqrt, sub, subclassWeaponFits,
+supporterUntil, sync, telegram, toHitModel, unset_bit, urange, weaponBase,
+weaponBaseRoll, weaponRefitBase, webcmd, wiznet
 ```
 
 Fields:
@@ -98,6 +100,8 @@ Notes on a few of them:
 - **Rational arithmetic:** `.add`, `.sub`, `.mult`, `.div`, `.power` take numbers or numeric strings and return exact rationals as strings. Use them where you need fractions. `+` with a rational string truncates.
 - **Bits:** `.set_bit(mask, bit)`, `.unset_bit(mask, bit)`, `.isset_bit(mask, bit)`, `.set_bit_number(mask, n)`.
 - **Time:** `.hour`, `.day`, `.month`, `.year`, `.season`, `.sunlight` (0 night, 1 dawn, 2 day, 3 dusk), `.sky` (0 clear, 1 cloudy, 2 rain, 3 storm), `.current_time`, `.world_time`.
+- **Help:** `.helpTitle(id, ch)` is the title of help article `id` in ch's language, or null when the article does not exist, is an alias or ch cannot see it.
+- **Paths:** `room.speedwalkToArea(area[, walker])` takes an area prototype (`.get_area_index("midgaard.are")`) and returns the line the `path` command prints: the run word and a `{hs` speedwalk link (see [Text-Markup](Text-Markup)) to the nearest room of the area, in walker's language, Russian when no walker is given. It is text to show, not input for `run`. It is empty when there is no way or the room is already in the area. It follows doors only, not portals or extra exits, refuses locked doors and with a walker enters only rooms that walker may enter. `area.getSpeedwalk(lang)` is the speedwalk from the area header (from the central square of Midgaard), 0 EN, 1 RU, 2 UA, empty when unset.
 - **Lookup:** `.get_mob_index`, `.get_obj_index`, `.get_room_index`, `.get_area_index`, `.get_char_world` (see the warning below), `.get_random_room`, `.players`, `.char_list`, `.object_list`, `.mob_index_list`, `.obj_index_list`, `.rooms`.
 - **Config:** `.config("fight/mob_tiers")` gives read-only access to a JSON config by name. `.configReload(name)` re-reads a few of the fight configs. Numbers there are integers.
 - **Output:** `.fmt(fmt, args...)` formats like `act`. `.fmtLang(lang, fmt, args...)` renders in a fixed language (0 EN, 1 RU, 2 UA). `.mm(en, ru, ua)` builds a message from three explicit texts. `._("ru text")` looks the text up in the translation catalog, and the result is a message object, not a string. `.webcmd(ch, cmd, label)` makes a clickable link in the web client.
