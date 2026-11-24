@@ -208,7 +208,7 @@ An affect handler belongs to a skill or spell name: `.AffectHandler("poison").on
 | Trigger | Arguments | Result | Fires when |
 |---|---|---|---|
 | `onDescr` | `ch, af, roomDescription` | string | A room affect. The room description is being shown to ch. Return the old description plus your addition. Returning less wipes the text. |
-| `onDescrChar` | `ch, af, roomDescription` | string | An affect on the looker, not on the room. The room description is being shown to ch (not in brief mode), after the room affects' `onDescr` changed it. Return the whole new description. An empty result means no change. Never return `false` or a number: it is printed as the room text. |
+| `onDescrChar` | `ch, af, roomDescription` | string | An affect on the looker, not on the room. The room description is being shown to ch (an automatic look in brief mode skips it), after the room affects' `onDescr` changed it. Return the whole new description. An empty result means no change. Never return `false` or a number: it is printed as the room text. |
 | `onDispel` | `ch, af` | bool | An attempt to dispel the affect from ch. |
 | `onEntryChar` | `ch, af` | bool | The character carrying the affect entered a room. |
 | `onEntryRoom` | `room, af, walker, movetype, danger` | bool | walker entered the room that carries the affect. |
