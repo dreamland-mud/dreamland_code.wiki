@@ -1,7 +1,7 @@
 > **TL;DR:** Every event a Fenia script can hook, by entity: mobs, items, rooms, affect handlers, areas, global events, AI decisions, and the functions the engine calls by name. Tables are generated from the C++ call sites. Triggers named `on...` run inside the command, `post...` runs after it in its own thread.
 > **Use when:** you choose which trigger to bind, need its arguments or return value, or wonder how often it fires.
 > **Source of truth:** `dreamland_code/src/core/fenia/wrappertarget.h` (`FENIA_*_CALL`), `plug-ins/system/fenia_utils.cpp` (`fenia_trigger`, `gprog`), `plug-ins/loadsave/behavior_utils.cpp`, `plug-ins/updates/update.cpp`, and the `mprog_*`, `oprog_*`, `rprog_*` functions across `plug-ins/`. Templates in `dreamland_world/fenia.examples`
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only. Global trigger table, tell order and `onPreOrder` re-checked against dreamland_code f55846ff (2026-11-23). Affect `onDescrChar` read from dreamland_code c4b3694a (2026-11-24).
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only. Global trigger table, tell order and `onPreOrder` re-checked against dreamland_code f55846ff (2026-11-23). Affect `onDescrChar` read from dreamland_code c4b3694a (2026-11-24). Global `onWrite` read from dreamland_code cc0018ec (2026-11-24).
 
 The tables below were produced by scanning every `FENIA_CALL`, `FENIA_NDX_CALL`, `FENIA_VOID_CALL`, `FENIA_STR_CALL`, `FENIA_NUM_CALL`, `gprog`, `gprog_nocatch` and `ai_trigger` site in `src/` and `plug-ins/`, then reading the call sites. They list what the C++ engine fires. Scripts can fire more through `x.trigger("Name", ...)`, see [Fired by command scripts](#fired-by-command-scripts). Argument names come from the C++ variables and from the templates in `fenia.examples`. In Fenia you may name parameters freely.
 
@@ -324,6 +324,7 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | `onUnseenEntry` | `ch, walker, movetype` | a player in the room cannot see the walker who came in |
 | `onWeaponCrit` | `ch, victim, wield, dam` | a critical slash or pierce landed |
 | `onWeaponEffect` | `ch, victim, wield, dam, skillName` | a weapon with a special effect hit |
+| `onWrite` | `ch, nail, target, args` | ch typed `write <target> <args>` and no carried item answers to `target`. `nail` is the first of the wielded, held and second-wielded items when it is a nail or a pierce or slash weapon, otherwise `null`. `args` is the rest of the line, web markup stripped. `true`: ch got an answer. Otherwise the engine says ch does not have that. |
 
 `onWeaponEffect`, `onWeaponCrit`, `onElementalEffect`, `onElementalEffectRoom`, `onUnseenEntry` and `onBloodDrink` are called on combat paths and let a death exception travel up to the fight round. A handler that kills its target must not wrap the kill in `try`.
 

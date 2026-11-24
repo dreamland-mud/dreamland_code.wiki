@@ -1,7 +1,7 @@
 > **TL;DR:** Worked examples and short recipes for Fenia in the current style: a mob with random actions, an exit redirect, a delayed conversation, a global trigger, a thread, and about twenty one-screen tasks. Vnums are public Midgaard and library vnums or marked placeholders.
 > **Use when:** you know what you want a mob, item or room to do and need a working shape to start from.
 > **Source of truth:** the examples were checked against the API (`dreamland_code/plug-ins/feniaroot/*wrapper.cpp`) and the public repositories `dreamland_world/areas.local`, `dreamland_fenia_public`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b. The examples were read against the source and the API lookup. They were not all run on a live server.
+> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b. The examples were read against the source and the API lookup. They were not all run on a live server. The temporary room description recipe read from dreamland_code cc0018ec (2026-11-24).
 
 **Conventions.** Strings in the examples are plain English so they stay readable. Shipped scripts wrap every player-facing string in `._("source text")`, where the source is Russian and the EN and UA texts come from the translation catalog, see [L10n-Fenia](L10n-Fenia). The first example shows the explicit form `.mm(en, ru, ua)`, which needs no catalog. Message formats are explained on [Output-Format](Output-Format). Every name used here was checked with the API lookup on [Fenia-API](Fenia-API). Pauses are in pulses, four to the second.
 
@@ -376,6 +376,26 @@ else
         return "In the eyepiece you see green meadows.";
     return null;
 }
+```
+
+### A temporary note on a room
+
+`room.tempDescrSet(keyword, text, mark)` puts an extra description on a room without touching the area file. `look`, `read` and `examine` find it after the room's own extra descriptions, and only by whole words of `keyword`, so `look w` still reaches the west exit. `mark` is a line shown under the room description while the note exists, or `null` for none. `text` and `mark` take a string or `.mm(en, ru, ua)`. `room.tempDescrGet(keyword[, lang])` returns the text in one language (0 en, 1 ru, 2 ua, default ru) or `null`. `room.tempDescrClear(keyword)` removes the note and returns `true` if it was there. Two traps (exact keyword string, exit words) are on [Fenia-Gotchas](Fenia-Gotchas#triggers-and-dispatch).
+
+Temporary descriptions live only in memory. A reboot or a reload of the `loadsave` plugin empties them, so keep your own copy in `.tmp` and put it back when `tempDescrGet` returns `null`, as the game's wall graffiti (`write wall + <text>`) does from an area `onUpdate` trigger (see [Fenia-Triggers](Fenia-Triggers#area-triggers)).
+
+```javascript
+var room;
+room = .get_room_index(30001);                                 // placeholder vnum
+room.tempDescrSet("sign вывеска вивіска",
+    .mm("The sign says: closed for inventory.",
+        "На вывеске написано: закрыто на учет.",
+        "На вивісці написано: зачинено на облік."),
+    .mm("A (sign) hangs over the counter.",
+        "Над прилавком висит (вывеска).",
+        "Над прилавком висить (вивіска)."));
+// later
+room.tempDescrClear("sign вывеска вивіска");      // the same exact string
 ```
 
 ### Player attributes

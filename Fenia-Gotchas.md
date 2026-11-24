@@ -1,7 +1,7 @@
 > **TL;DR:** Traps that make Fenia code fail without a stack trace, each with its fix. Most of them are silent: the handler stops, the log gets one line, the player sees nothing.
 > **Use when:** you write or review Fenia, or a script "loads fine and does nothing".
 > **Source of truth:** `dreamland_code/src/fenia/` (parser, registers, scopes), `plug-ins/feniaroot/` (wrappers), `plug-ins/skills_impl/feniaskillaction.cpp`, `plug-ins/output/msgformatter.cpp`
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b. Entries marked `(measured live ...)` came from a test on the running game. Entries marked `(unverified)` are carried over from maintainer notes. The behavior dispatch entry re-checked against dreamland_code f55846ff (2026-11-23).
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b. Entries marked `(measured live ...)` came from a test on the running game. Entries marked `(unverified)` are carried over from maintainer notes. The behavior dispatch entry re-checked against dreamland_code f55846ff (2026-11-23). The temporary room description entries read from dreamland_code cc0018ec (2026-11-24).
 
 Fenia gives no stack traces. When a handler throws, the engine logs `Exception calling Fenia prog <name>` and goes on. After any deploy of risky code, trigger the path once and look for that line in the log. A parse check alone does not catch runtime errors.
 
@@ -108,6 +108,8 @@ Language rules behind many entries are on [Fenia-Language](Fenia-Language). Styl
 | A behavior with only a `post<X>` trigger cannot suppress the C++ command whatever it returns. | Define the `on<X>` trigger. |
 | Not every trigger reaches behaviors. A behavior `onKill`, `onCommand` or `onExamine` loads and never fires. | See the table on [Fenia-Behaviors](Fenia-Behaviors#which-triggers-reach-behaviors). |
 | `onExtraDescr` is polled for every carried item before the room. A handler that answers any word steals `look sword` from another item. | Answer only your own keywords. Put searching on `use <item> <word>`. |
+| A temporary room description (`room.tempDescrSet`) is looked up before extra exits and directions. If one of its keyword words is a direction word, `door` or `дверь`, a door keyword or an extra exit name, `look <word>` shows your text and never reaches the exit. | Keep direction words, `door` and `дверь` out of the keyword everywhere, and door or extra exit names out of it in rooms that have them. |
+| `room.tempDescrGet` and `room.tempDescrClear` match the keyword string exactly, not word by word. `tempDescrGet("wall")` gives `null` for a description set with `"doodles wall"`. | Keep the exact keyword string you passed to `tempDescrSet` and use it for both. `tempDescrSet` trims spaces at both ends and the other two do not, so keep the string trimmed. |
 | A room `onSpec` or `onDiveUpdate` posted live may start firing only after the room registry is rebuilt, about every 10 minutes. | Wait, or reload after a restart. |
 | A behavior `onSpec` is skipped for mobs in an area marked empty. A prototype `onSpec` is not. | Put logic that must run without players on the prototype. |
 | A handler returning a non-empty string or a non-zero number from a `bool` trigger counts as `true`. Returning an object throws. | Return `true`, `false` or nothing. |
