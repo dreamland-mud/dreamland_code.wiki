@@ -111,7 +111,7 @@ A client that sent `list_subscribe` gets a `list` frame from these commands: `sk
 - `cmd` uses English command names, so it works in every language.
 - Verbs in use: `help`, `read`, `practice`, `open`, `do`, `social_at`, `get`, `filter`, `request`. A client shows its own label for a verb it knows and the plain command otherwise. `open` and `filter` answer with another list. `social_at` still needs a target name appended.
 - Reserved for future lists, not sent yet: `look`, `whois`, `tell`, `path`, `buy`.
-- `vault` rows with a `section` are type filters, rows without one are stored items.
+- `vault` rows with a `section` are type filters. The row with id `next` and verb `open` asks for the next page. It is missing on the last page and when the search word holds a quote mark. Every other row is a stored item. A list with more than one page has the title `Vault, page X of Y` in the reader's language. The pick list that `vault get <word>` prints when several items match sends no frame, because a client refreshes a list by repeating the command that opened it.
 - `data` keys by kind: `skills` has `level` and `available` always, plus `learned`, `real` and `mana` or `moves` when available. `group` has `usable`. `areas` has `low` and `high` for areas with levels. `vault` item rows have `level`. `notes` has `unread`.
 
 C++: `WebList` in `plug-ins/descriptor/websocketrpc.h` (`row`, `action`, `data`, `send`, `active`). It checks the subscription itself. Fenia has no way to send this frame yet: `ch.writeWSCommand` accepts only scalar arguments and does not check `list_subscribe`.
