@@ -96,7 +96,7 @@ Fired for the mob the trigger sits on. The first argument is that mob (`mob`). S
 
 Notes:
 - `onSpeech` also fires for a private `tell` sent to a mob in the same room, after `onTell` if that returned nothing.
-- The full order for a `tell` to a mob: area quest speech steps first, which never stop the chain. Then behavior `onTell`, behavior `onSpeech`, instance and prototype `onTell`, and last instance and prototype `onSpeech`. The area quest steps and the last pair run only when the mob is awake and in the same room. Among the others, the first that returns true stops the chain, so a behavior can answer a tell and leave a `say` alone. A `reply` takes the same path, from any room.
+- The full order for a `tell` to a mob: area quest speech steps first, which never stop the chain. Then behavior `onTell`, behavior `onSpeech`, instance and prototype `onTell`, and last instance and prototype `onSpeech`. The area quest steps and the last pair run only when the mob is awake and in the same room. Among the others, the first that returns true stops the chain, so a behavior can answer a tell and leave a `say` alone. Then the C++ behavior `tell`, and last the global `onTell` (see Global triggers) for a player's line nobody took. A `reply` takes the same path, from any room.
 - Triggers that only older documentation mentions, such as `onStealItem`, are fired neither by the engine nor by the game scripts.
 - `onSafe` is asked for both sides of an attack: once on the attacker and once on the victim.
 
@@ -320,6 +320,7 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | `onSacrilege` | `ch, obj, clan` | ch sacrificed a clan relic. `clan` is the clan name, a string. The relic is destroyed without payout and respawns on its altar. |
 | `onSpec` | `ch` | every 4 s for each player |
 | `onSpeech` | `ch, msg` | a character spoke with `say` |
+| `onTell` | `mob, ch, msg` | the last step of a player's `tell` to an awake mob in the same room, when nothing took the line: no handler returned true, no area quest step began or ended, and the player is not on a quest step that ends on speech at this mob. It still runs after a handler that answered and returned false or nothing, after `post` handlers and after the C++ behavior `tell`. Return `true` only when the player will get an answer: the engine then points the player's `reply` at the mob. |
 | `onUnknownCommand` | `ch, cmd, args` | a player's input matched no command. `true` answered it, the hint list is skipped. |
 | `onUnseenEntry` | `ch, walker, movetype` | a player in the room cannot see the walker who came in |
 | `onWeaponCrit` | `ch, victim, wield, dam` | a critical slash or pierce landed |
