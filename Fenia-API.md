@@ -87,11 +87,12 @@ weaponBaseRoll, weaponRefitBase, webcmd, wiznet
 Fields:
 
 ```text
-areaIndexes, areaQuests, autoQuests, behaviors, boot_time, buildplot, char_list, clanNames,
-current_time, current_time_millis, day, day_of_epoch, feniadbStats, hometowns, hour,
-materials, merchant_bank, mob_index_list, month, nanny, obj_index_list, object_list,
-options, pcraces, playerNames, player_kills, players, professions, races, religions,
-rooms, rooms_rain, scheduler, season, sky, sunlight, tables, tmp, world_time, year
+areaIndexes, areaQuests, autoQuests, behaviors, boot_time, buildplot, char_list,
+clanNames, current_time, current_time_millis, day, day_of_epoch, feniadbStats,
+hometowns, hour, materials, merchant_bank, mob_index_list, month, nanny, obj_index_list,
+object_list, options, pcraces, playerNames, player_kills, players, professions, races,
+religions, rooms, rooms_rain, scheduler, season, sky, sunlight, tables, tmp, world_time,
+year
 ```
 
 Notes on a few of them:
@@ -99,7 +100,7 @@ Notes on a few of them:
 - **Random and math:** `.chance(x)` is true with probability `x` percent. `.chanceOneOf(n)` is true once in `n`. `.number_percent()` is 1 to 100. `.number_range(a, b)`, `.dice(n, sides)`, `.max`, `.min`, `.abs`, `.urange(lo, x, hi)` (clamp), `.interpolate(x, x1, x2, y1, y2)`, `.sqrt`. For luck-aware rolls use `.tmp.chance(base, ch)`.
 - **Rational arithmetic:** `.add`, `.sub`, `.mult`, `.div`, `.power` take numbers or numeric strings and return exact rationals as strings. Use them where you need fractions. `+` with a rational string truncates.
 - **Bits:** `.set_bit(mask, bit)`, `.unset_bit(mask, bit)`, `.isset_bit(mask, bit)`, `.set_bit_number(mask, n)`.
-- **Time:** `.hour`, `.day`, `.month`, `.year`, `.season`, `.sunlight` (0 night, 1 dawn, 2 day, 3 dusk), `.sky` (0 clear, 1 cloudy, 2 rain, 3 storm), `.current_time`, `.world_time`. `.boot_time` is when the server process started, in the same seconds as `.current_time`. It changes with every reboot and crash restart, never with a plugin reload, so a value stamped with it tells whether it was written under the running boot.
+- **Time:** `.hour`, `.day`, `.month`, `.year`, `.season`, `.sunlight` (0 night, 1 dawn, 2 day, 3 dusk), `.sky` (0 clear, 1 cloudy, 2 rain, 3 storm), `.current_time`, `.world_time`. `.boot_time` is when the server process started, in Unix seconds, like `.current_time`. It changes with every reboot and crash restart, never with a plugin reload, so a value stamped with it tells whether it was written under the running boot.
 - **Help:** `.helpTitle(id, ch)` is the title of help article `id` in ch's language, or null when the article does not exist, is an alias or ch cannot see it.
 - **Paths:** `room.speedwalkToArea(area[, walker])` takes an area prototype (`.get_area_index("midgaard.are")`) and returns the line the `path` command prints: the run word and a `{hs` speedwalk link (see [Text-Markup](Text-Markup)) to the nearest room of the area, in walker's language, Russian when no walker is given. It is text to show, not input for `run`. It is empty when there is no way or the room is already in the area. It follows doors only, not portals or extra exits, refuses locked doors and with a walker enters only rooms that walker may enter. `area.getSpeedwalk(lang)` is the speedwalk from the area header (from the central square of Midgaard), 0 EN, 1 RU, 2 UA, empty when unset.
 - **Lookup:** `.get_mob_index`, `.get_obj_index`, `.get_room_index`, `.get_area_index`, `.get_char_world` (see the warning below), `.get_random_room`, `.players`, `.char_list`, `.object_list`, `.mob_index_list`, `.obj_index_list`, `.rooms`.
