@@ -1,7 +1,7 @@
 > **TL;DR:** Fenia's API is the set of C++ wrappers in `plug-ins/feniaroot`. It is documented by the running game itself: call `api()` on any value, read the generated page, or grep the wrapper source. This page says where to look and lists the root members and the public helper library.
 > **Use when:** you need the name, arguments or result of a field or method, want to discover what an object offers, or look for a helper before you write one.
 > **Source of truth:** `dreamland_code/plug-ins/feniaroot/*wrapper.cpp`, `root.cpp`, `tableswrapper.cpp`, `src/core/fenia/` (lists, containers, scheduler), `dreamland_fenia_public/utils/`
-> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b. Root member lists and the helper index were generated from those sources on that date. Root methods regenerated, help and path methods added against dreamland_code f55846ff (2026-11-23). `boot_time` added against dreamland_code 3030faff (2026-11-27).
+> **Verified:** 2026-11-02 against dreamland_code 88da8302, dreamland_world 43880467, dreamland_fenia_public c28874b. Root member lists and the helper index were generated from those sources on that date. Root methods regenerated, help and path methods added against dreamland_code f55846ff (2026-11-23). `boot_time` added against dreamland_code 3030faff (2026-11-27). Area prototype and area handle rows split against dreamland_code 2e66d8f0 (2026-11-29).
 
 Do not write an API call from memory. Names drift, and a wrong name fails only when the line runs. Look it up first.
 
@@ -28,7 +28,8 @@ In the wrapper source, `NMI_GET` is a readable field, `NMI_SET` a writable one, 
 | item prototype | `.get_obj_index(vnum)` | `objindexwrapper.cpp` |
 | mob prototype | `.get_mob_index(vnum)` | `mobindexwrapper.cpp` |
 | room | `.get_room_index(vnum)`, `ch.in_room` | `roomwrapper.cpp` |
-| area prototype | `.get_area_index("midgaard.are")`, `.Area(file)` | `areaindexwrapper.cpp` |
+| area prototype | `.get_area_index("midgaard.are")`, `room.area`, `obj_index.area` | `areaindexwrapper.cpp` |
+| area handle (`filename`, `name`, `nameForLang`, `area_flag`, the vnum range and `players`, but no `rooms` or `getName`. A new object on every call, so `==` is always false) | `.Area(file)`, `mob_index.area` | `structwrappers.cpp` |
 | affect | `.Affect()` | `affectwrapper.cpp` |
 | skill, spell, skill command, affect handler | `.Skill(n)`, `.Spell(n)`, `.SkillCommand(n)`, `.AffectHandler(n)` | `skillwrapper.cpp`, `spellwrapper.cpp`, `skillcommandwrapper.cpp`, `affecthandlerwrapper.cpp` |
 | behavior | `.Behavior(name)` | `behaviorwrapper.cpp` |

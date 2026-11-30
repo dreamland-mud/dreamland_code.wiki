@@ -1,7 +1,7 @@
 > **TL;DR:** Traps that make Fenia code fail without a stack trace, each with its fix. Most of them are silent: the handler stops, the log gets one line, the player sees nothing.
 > **Use when:** you write or review Fenia, or a script "loads fine and does nothing".
 > **Source of truth:** `dreamland_code/src/fenia/` (parser, registers, scopes), `plug-ins/feniaroot/` (wrappers), `plug-ins/skills_impl/feniaskillaction.cpp`, `plug-ins/output/msgformatter.cpp`
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b. Entries marked `(measured live ...)` came from a test on the running game. Entries marked `(unverified)` are carried over from maintainer notes. The behavior dispatch entry re-checked against dreamland_code f55846ff (2026-11-23). The temporary room description entries read from dreamland_code cc0018ec (2026-11-24).
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b. Entries marked `(measured live ...)` came from a test on the running game. Entries marked `(unverified)` are carried over from maintainer notes. The behavior dispatch entry re-checked against dreamland_code f55846ff (2026-11-23). The temporary room description entries read from dreamland_code cc0018ec (2026-11-24). The mob prototype `area` and `ptc(x)` entries read from dreamland_code 2e66d8f0 and measured live (2026-11-29).
 
 Fenia gives no stack traces. When a handler throws, the engine logs `Exception calling Fenia prog <name>` and goes on. After any deploy of risky code, trigger the path once and look for that line in the log. A parse check alone does not catch runtime errors.
 
@@ -31,7 +31,8 @@ Language rules behind many entries are on [Fenia-Language](Fenia-Language). Styl
 |---|---|
 | `if (obj)` throws for `null` and for any object. Only numbers and strings convert to boolean. | `if (obj != null)`. |
 | `count + "x "` throws, because the number on the left tries to convert the string. `"2" + 2` is `"22"` and `2 + "2"` is `4`. | Start with a string: `"" + count + "x "`, or `.fmt("%dx %s", count, name)`. |
-| `ptc(x)` throws when `x` is `null` or an object. A number prints fine. | Check `!= null`. Convert with `"" + x`. |
+| `ptc(x)` throws when `x` is `null` or an object. A number prints fine. `"" + x` converts a number but throws on an object too. | Check `!= null`. Print a field of the object, such as `x.name`. |
+| `mob_index.area == room.area` is always false, and so is `mob_index.area == mob_index.area`. A mob prototype's `area` builds a new `.Area` handle on every read (the `area` getter in `plug-ins/feniaroot/mobindexwrapper.cpp`). `room.area` and `obj_index.area` return the shared area prototype, a different type: it has `rooms` and `getName`, the `.Area` handle does not. | Compare file names: `mob.in_room.area.filename == mob.pIndexData.area.filename`. |
 | Numbers are 32-bit integers. `/` truncates. A float literal does not exist, and `.config(...)` data has no floats. `0.5` reads as `0`. | Scale up: centi-units, permille. |
 | `ch.id` and `obj.id` are decimal **strings**. A literal of 14 digits is truncated to garbage by the lexer, and comparing a number to a string id throws. | Keep ids as strings: `"" + id`. Never filter by numeric id. |
 | Comparing a Cyrillic literal from a UTF-8 file with a runtime name stored in KOI8-R is never equal `(measured live 2026-09-10)`. | Match on a non-name property, or on keywords with `is_name`. |
