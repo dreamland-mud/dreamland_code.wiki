@@ -182,6 +182,9 @@ The nonce exists because player-typed text can reach other players with tags int
 - Anything the player must do stays reachable as typed text. A click is a shortcut.
 - A new `cmd` shape for `<hc>` needs an entry in `SAFE_HC_COMMANDS`, anchored and as narrow as the command that emits it.
 - Strip `{h` tags from any text a player typed before sending it to other players.
+- A `[cmd=]` link carries the nonce of one socket: send it to the player it was built for only, never to a room or a channel. Anyone who reads the nonce can forge links for that player.
+- Never put a link inside another link's label.
+- Never use `$1` with a label that holds player text: the label becomes part of the command, and a `|` in it chains a second command.
 
 ## See also
 
