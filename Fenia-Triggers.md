@@ -1,7 +1,7 @@
 > **TL;DR:** Every event a Fenia script can hook, by entity: mobs, items, rooms, affect handlers, areas, global events, AI decisions, and the functions the engine calls by name. Tables are generated from the C++ call sites. Triggers named `on...` run inside the command, `post...` runs after it in its own thread.
 > **Use when:** you choose which trigger to bind, need its arguments or return value, or wonder how often it fires.
 > **Source of truth:** `dreamland_code/src/core/fenia/wrappertarget.h` (`FENIA_*_CALL`), `plug-ins/system/fenia_utils.cpp` (`fenia_trigger`, `gprog`), `plug-ins/loadsave/behavior_utils.cpp`, `plug-ins/updates/update.cpp`, and the `mprog_*`, `oprog_*`, `rprog_*` functions across `plug-ins/`. Templates in `dreamland_world/fenia.examples`
-> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only. Global trigger table, tell order and `onPreOrder` re-checked against dreamland_code f55846ff (2026-11-23). Affect `onDescrChar` read from dreamland_code c4b3694a (2026-11-24). Global `onWrite` read from dreamland_code cc0018ec (2026-11-24). Global `onPlayerHelp` read from dreamland_code 515c10fe (2026-11-26).
+> **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce. Private script repositories were read for behaviour only. Global trigger table, tell order and `onPreOrder` re-checked against dreamland_code f55846ff (2026-11-23). Affect `onDescrChar` read from dreamland_code c4b3694a (2026-11-24). Global `onWrite` read from dreamland_code cc0018ec (2026-11-24). Global `onPlayerHelp` read from dreamland_code 515c10fe (2026-11-26). Global `onAccountDetach` and `onAccountMerge` read from dreamland_code 1bf2fbca (2026-12-01).
 
 The tables below were produced by scanning every `FENIA_CALL`, `FENIA_NDX_CALL`, `FENIA_VOID_CALL`, `FENIA_STR_CALL`, `FENIA_NUM_CALL`, `gprog`, `gprog_nocatch` and `ai_trigger` site in `src/` and `plug-ins/`, then reading the call sites. They list what the C++ engine fires. Scripts can fire more through `x.trigger("Name", ...)`, see [Fired by command scripts](#fired-by-command-scripts). Argument names come from the C++ variables and from the templates in `fenia.examples`. In Fenia you may name parameters freely.
 
@@ -286,6 +286,8 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | Trigger | Arguments | Fires when |
 |---|---|---|
 | `onAccountEnter` | `ch` | a character enters the world through an account |
+| `onAccountDetach` | `name, account` | a character was taken off its account by an immortal (`account admin detach`, `.accountDetach`). `name` is the character's name, `account` the id it left. Not fired for a character that had no account. The return value is ignored. |
+| `onAccountMerge` | `from, into` | account `from` was merged into `into` (`account admin merge`, `.accountMerge`). Its characters are already on `into` when the trigger runs, whether or not `from` is deleted afterwards. The return value is ignored. |
 | `onAchievement` | `ch, id` | an achievement is awarded |
 | `onBloodDrink` | `ch, victim` | a vampire drinks victim's blood. `true` means the blood does not heal. Called on a combat path, see below. |
 | `onCharDelete` | `name` | a player file is deleted |
