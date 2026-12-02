@@ -116,7 +116,6 @@ cp gosha.xml var/db/backup
 
 ```text
 profile recover gosha
-finger gosha
 ```
 
 `profile backup <name>` does the reverse and saves both profiles into those folders. `profile undelete` and `profile unremort` restore from the delete and remort folders. A new character can also be created the normal way through port 9000, which runs the creation dialog from the seeded Fenia database (unverified here, the dialog was not run for this page).

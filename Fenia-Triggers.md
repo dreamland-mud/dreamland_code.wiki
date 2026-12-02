@@ -286,8 +286,8 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | Trigger | Arguments | Fires when |
 |---|---|---|
 | `onAccountEnter` | `ch` | a character enters the world through an account |
-| `onAccountDetach` | `name, account` | a character was taken off its account by an immortal (`account admin detach`, `.accountDetach`). `name` is the character's name, `account` the id it left. Not fired for a character that had no account. The return value is ignored. |
-| `onAccountMerge` | `from, into` | account `from` was merged into `into` (`account admin merge`, `.accountMerge`). Its characters are already on `into` when the trigger runs, whether or not `from` is deleted afterwards. The return value is ignored. |
+| `onAccountDetach` | `name, account` | a character was taken off its account by an immortal (`.accountDetach`). `name` is the character's name, `account` the id it left. Not fired for a character that had no account. The return value is ignored. |
+| `onAccountMerge` | `from, into` | account `from` was merged into `into` (`.accountMerge`). Its characters are already on `into` when the trigger runs, whether or not `from` is deleted afterwards. The return value is ignored. |
 | `onAchievement` | `ch, id` | an achievement is awarded |
 | `onBloodDrink` | `ch, victim` | a vampire drinks victim's blood. `true` means the blood does not heal. Called on a combat path, see below. |
 | `onCharDelete` | `name` | a player file is deleted |
