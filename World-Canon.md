@@ -38,7 +38,7 @@ These are map labels, not zones. They come from the world atlas notes and no zon
 | Sea of the Golden Circle | Море Золотого Круга | Море Золотого Кола |
 | Bloody Sea | Кровавое море | Криваве Море |
 | Dragon Sea | Море Дракона | Море Дракона |
-| Western Ocean | Западный Океан | Західний Океан |
+| Western Ocean | Западный океан | Західний океан |
 | Frozen Sea | Ледовитое море | Льодовите море |
 | Reaches of Chaos | Пространства Хаоса | Простори Хаосу |
 | Dark River | Темная Река | Темна Ріка |
