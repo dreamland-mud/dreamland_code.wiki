@@ -27,7 +27,7 @@
 
 Danger markers on the atlas: `tough` means hard for a beginner alone, `deadly` means very dangerous even for a group.
 
-### Seas
+### Seas and rivers
 
 These are map labels, not zones. They come from the world atlas notes and no zone file holds them (unverified against code).
 
@@ -39,6 +39,8 @@ These are map labels, not zones. They come from the world atlas notes and no zon
 | Bloody Sea | Кровавое море | Криваве Море |
 | Dragon Sea | Море Дракона | Море Дракона |
 | Reaches of Chaos | Пространства Хаоса | Простори Хаосу |
+| Dark River | Темная Река | Темна Ріка |
+| Ishtar River | Река Иштар | Ріка Іштар |
 
 ## Zones
 
