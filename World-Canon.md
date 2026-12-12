@@ -1,7 +1,7 @@
 > **TL;DR:** The canonical names of DreamLand in English, Russian and Ukrainian: the world and its regions, every zone, the 13 classes, 23 playable races, the Eight Paths and Path of Freedom, 44 gods and cults, 10 clans. Use these spellings in every new text. No plot or quest detail is on this page.
 > **Use when:** you write or translate any player text, a help article, a map label or a message, and need the exact name of a place, class, race, god or Path.
 > **Source of truth:** area files (`<areadata><name>`), `dreamland_world/professions`, `races`, `religions`, `clans`, `helps/anatolia.xml` (Paths, help 81), `helps/help.xml`, `commands/fenia/map.xml` (atlas, help 224). Tables below were generated from those files.
-> **Verified:** 2026-11-02 against dreamland_world 43880467, dreamland_areas 6a04168, dreamland_code 88da8302
+> **Verified:** 2026-11-02 against dreamland_world 43880467, dreamland_code 88da8302. Seas and zones: 2026-12-12 against dreamland_areas 1dd6e37, dreamland_world 83859e46
 
 ## Rules
 
@@ -25,20 +25,15 @@
 - Below Midgaard lie sewers, catacombs and a metro. Above it, the Naris Chain leads to the cloud zones.
 - Every major city has a suburb zone where wealthy characters build houses.
 
-Danger markers on the atlas: `tough` means hard for a beginner alone, `deadly` means very dangerous even for a group.
+Danger markers on the atlas: `tough` means hard for a beginner alone, `deadly` means very dangerous even for a group. A zone takes the marker next to its name. Without one, it takes the marker at the start of its atlas line, unless the line reaches it through another zone (after "with an exit", "with exits" or "with a descent"). A zone the atlas does not mark is `deadly` when its area flag is `deadly`.
 
 ### Seas and rivers
 
-These are map labels, not zones. They come from the world atlas notes and no zone file holds them (unverified against code).
+Five seas are zones of their own, listed under Seas around Thera below. The waters here are not zones. The Wine-Dark Sea is sailed inside Old Troya, the Frozen Sea inside Pirate Iceberg and the Ishtar River inside New Thalos. The Reaches of Chaos is a map label only.
 
 | EN | RU | UA |
 |---|---|---|
-| Dead Sea | Мертвое море | Мертве Море |
 | Wine-Dark Sea | Виноцветное море | Винноколірне Море |
-| Sea of the Golden Circle | Море Золотого Круга | Море Золотого Кола |
-| Bloody Sea | Кровавое море | Криваве Море |
-| Dragon Sea | Море Дракона | Море Дракона |
-| Western Ocean | Западный океан | Західний океан |
 | Frozen Sea | Ледовитое море | Льодовите море |
 | Reaches of Chaos | Пространства Хаоса | Простори Хаосу |
 | Dark River | Темная Река | Темна Ріка |
@@ -46,7 +41,7 @@ These are map labels, not zones. They come from the world atlas notes and no zon
 
 ## Zones
 
-Grouped by the region of the atlas. The last group holds clan halls, suburbs and zones that are not on the atlas. Hidden and system zones are left out. Levels are the area's level range.
+Grouped by the region of the atlas. The last group holds clan halls, suburbs and zones the atlas does not link. Hidden and system zones are left out. Levels are the area's level range.
 
 ### In Midgaard
 
@@ -59,21 +54,22 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 | Chessboard | Шахматная Доска | Шахова Дошка | 10-35 |  |
 | Circus | Цирк | Цирк | 1-12 |  |
 | City Dump | Городская Свалка | Міське Звалище | 1-100 |  |
-| Dangerous Neighborhood | Опасный Район | Небезпечний Район | 5-15 |  |
+| Dangerous Neighborhood | Опасный Район | Небезпечний Район | 5-15 | deadly |
 | Divided Souls | Разделенные Души | Розділені Душі | 45-90 | deadly |
 | Dylan Area | Зона Дилана | Зона Ділана | 15-25 | tough |
-| Graveyard | Кладбище | Кладовище | 5-10 |  |
+| Graveyard | Кладбище | Кладовище | 5-10 | tough |
 | Library | Библиотека | Бібліотека | 1-100 |  |
 | Machine Dreams | Машинные Мечты | Машинні Мрії | 1-10 |  |
 | Midgaard | Мидгаард | Мідгаард | 1-20 |  |
 | MUD School | Старая Школа Новичков | Школа Новачків | 1-5 |  |
 | Newbie Zone | Зона Новичков | Зона Новачків | 1-10 |  |
 | Prairie | Прерии | Прерія | 5-60 |  |
-| Prison of Midgaard | Тюрьма | Вʼязниця | 30-65 |  |
+| Prison of Midgaard | Тюрьма | Вʼязниця | 30-65 | deadly |
 | Quifael Area | Дом Куифаэля | Маєток Куіфаеля | 0-0 |  |
 | Redferne Residence | Резиденция Редферна | Резиденція Редферна | 1-100 |  |
 | Sewers | Канализация | Каналізація | 7-30 | tough |
 | Skies of Midgaard | Небеса Мидгаарда | Небеса Мідгаарда | 5-10 |  |
+| Southern Midgaard | Южный Мидгаард | Південний Мідгаард | 1-20 |  |
 | Temple of Tananda | Храм Тананды | Храм Тананди | 1-100 |  |
 | Temple of the Rat God | Храм Крысиного Бога | Храм Щурячого Бога | 1-110 |  |
 | Temple of Themis | Храм Фемиды | Храм Феміди | 1-100 |  |
@@ -86,10 +82,10 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 
 | EN | RU | UA | Levels | Danger |
 |---|---|---|---|---|
-| Arcadia | Аркадия | Аркадія | 30-90 |  |
+| Arcadia | Аркадия | Аркадія | 30-90 | deadly |
 | Cloudy Mountain | Облачная Гора | Хмарна Гора | 40-100 |  |
-| Dragon Spyre | Пик Драконов | Пік Драконів | 30-65 | deadly |
-| Drakyri Isle | Остров Дракири | Острів Дракирі | 65-90 |  |
+| Dragon Spyre | Пик Драконов | Пік Драконів | 30-65 | tough |
+| Drakyri Isle | Остров Дракири | Острів Дракирі | 65-90 | deadly |
 | Firetop Mountain | Огненная Гора | Вогняна Гора | 10-20 |  |
 | King Castle | Королевский замок | Королівський Замок | 30-50 |  |
 | Mirkwood | Лихолесье | Лихолісся | 10-20 |  |
@@ -136,7 +132,6 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 | Gnome Village | Деревня Гномов | Село Гномів | 5-15 |  |
 | Goblin Nation | Земля гоблинов | Земля Гоблінів | 10-25 |  |
 | Holy Grove | Священная Роща | Священний Гай | 5-20 |  |
-| Moehewa | Мохива | Мохіва | 0-0 |  |
 | New Thalos | Новый Талос | Новий Талос | 10-35 |  |
 | Nirvana | Нирвана | Нірвана | 30-35 | tough |
 | Old Thalos | Старый Талос | Старий Талос | 1-30 |  |
@@ -149,23 +144,25 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 | EN | RU | UA | Levels | Danger |
 |---|---|---|---|---|
 | Aarakokran City | Ааракокран | Ааракокран | 15-30 |  |
-| Caverns | Пещеры | Печери | 25-45 |  |
-| Coven | Шабаш | Шабаш | 25-35 |  |
+| Anon Walls | Стены Анона | Стіни Анона | 50-65 |  |
+| Caverns | Пещеры | Печери | 25-45 | deadly |
+| Coven | Шабаш | Шабаш | 25-35 | tough |
 | Drow City | Город Дроу | Місто Дроу | 15-25 | deadly |
-| Elemental Canyon | Каньон Стихий | Каньйон Стихій | 5-30 |  |
-| Isles of Pirate Lords | Пиратские Острова | Піратські Острови | 40-90 |  |
-| Lich Tower | Башня Лича | Башта Ліча | 45-75 |  |
+| Elemental Canyon | Каньон Стихий | Каньйон Стихій | 5-30 | tough |
+| Hell | Ад | Пекло | 32-51 | deadly |
+| Lich Tower | Башня Лича | Башта Ліча | 45-75 | deadly |
+| Pirate Iceberg | Пиратский айсберг | Піратський айсберг | 80-90 | deadly |
 | Ruins of Thalos | Руины Старого Талоса | Руїни Старого Талоса | 10-25 |  |
 | The City of Anon | Город Анон | Місто Анон | 50-70 |  |
-| The Keep of Mahn-Tor | Махʼн-Тор | Махʼн-Тор | 15-35 |  |
-| Wyvern Tower | Вивернова Башня | Вивернова Башта | 5-30 |  |
+| The Keep of Mahn-Tor | Махʼн-Тор | Махʼн-Тор | 15-35 | tough |
+| The Village of Anon | Деревня Анон | Село Анон | 50-100 |  |
+| Wyvern Tower | Вивернова Башня | Вивернова Башта | 5-30 | tough |
 
 ### Southern Thera
 
 | EN | RU | UA | Levels | Danger |
 |---|---|---|---|---|
 | Amber Castle | Замок Амбера | Замок Амбера | 10-30 |  |
-| Descent to Hell | Ад | Пекло | 32-51 | deadly |
 | Emerald Forest | Изумрудный Лес | Смарагдовий Ліс | 15-50 | tough |
 | Faerie Ring | Кольцо Фей | Кільце Фей | 10-15 |  |
 | Goblin Stronghold | Крепость Гоблинов | Твердиня Гоблінів | 10-20 | deadly |
@@ -180,10 +177,11 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 
 | EN | RU | UA | Levels | Danger |
 |---|---|---|---|---|
-| Arachnos | Арахнос | Арахнос | 10-25 |  |
+| Arachnos | Арахнос | Арахнос | 10-25 | tough |
 | Cannabis | Каннабис | Каннабіс | 40-60 |  |
 | Ciquala Lair | Логовище Сайкуалы | Лігво Сайкуали | 40-62 | deadly |
 | Dragon Castle | Замок Драконов | Замок Драконів | 5-30 | tough |
+| Flying Island | Летучий остров | Летючий острів | 70-80 | deadly |
 | Galaxy | Галактика | Галактика | 20-30 | tough |
 | Greater Gerighelm | Герихельм | Геригельм | 1-30 |  |
 | Haon Dor | Хаон Дор | Хаон Дор | 5-10 |  |
@@ -191,17 +189,29 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 | Kurgan Mount Doom | Гора Смерти | Гора Смерті | 45-65 | deadly |
 | Lair of Jher | Логово Джэра | Лігво Джера | 35-55 | deadly |
 | Magic Forest | Волшебный Лес | Чарівний Ліс | 25-40 |  |
-| Old Marsh | Старая Топь | Старе Болото | 15-25 |  |
+| Old Marsh | Старая Топь | Старе Болото | 15-25 | tough |
 | Prison of Gerighelm | Темница Герихельма | Темниця Геригельма | 50-100 | deadly |
 | Shire | Шир | Шир | 5-35 |  |
 | The Abyss | Бездна | Безодня | 40-55 | deadly |
-| The Keep of the Warlock | Тайное Убежище Колдуна | Таємне Сховище Чарівника | 20-30 |  |
+| The Keep of the Warlock | Тайное Убежище Колдуна | Таємне Сховище Чарівника | 20-30 | tough |
 | Trillium Caverns | Трельские Пещеры | Трельські Печери | 55-90 | deadly |
-| Troll Den | Пещера Троллей | Лігво Тролів | 10-15 |  |
+| Troll Den | Пещера Троллей | Лігво Тролів | 10-15 | tough |
 | Valley of the Titans | Долина Титанов | Долина Титанів | 25-50 |  |
-| Westland | Вестландия | Вестландія | 40-90 |  |
+| Westland | Вестландия | Вестландія | 40-90 | deadly |
 | Yggdrasil | Иггдрасиль | Іґґдрасіль | 20-50 | tough |
 | Zav Temple | Храм Зава | Храм Зава | 10-50 |  |
+
+### Seas around Thera
+
+One ring of sea around the continent. Boats are hired in the harbours.
+
+| EN | RU | UA | Levels | Danger |
+|---|---|---|---|---|
+| Bloody Sea | Кровавое море | Криваве море | 30-55 | tough |
+| Dead Sea | Мертвое море | Мертве море | 30-60 | tough |
+| Dragon Sea | Море Дракона | Море Дракона | 10-35 |  |
+| Sea of the Golden Circle | Море Золотого Круга | Море Золотого Кола | 5-25 |  |
+| Western Ocean | Западный океан | Західний океан | 25-50 | tough |
 
 ### Clan halls, suburbs and other zones
 
@@ -209,18 +219,19 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 |---|---|---|---|---|
 | "Dancing Bear" tavern | Таверна "Танцующий Медведь" | Таверна "Танцюючий Ведмідь" | 10-100 |  |
 | Amber | Амбер | Амбер | 1-100 |  |
-| Anon Walls | Стены Анона | Стіни Анона | 50-65 |  |
+| Arena | Арена | Арена | 1-5 |  |
 | Chocolate Factory | Шоколадная Фабрика | Шоколадна Фабрика | 20-70 |  |
 | Galeon | Галеон | Галеон | 1-5 |  |
 | Ghost Cavern | Пещера Призраков | Печера Привидів | 10-100 |  |
+| Isles of Pirate Lords | Пиратские Острова | Піратські Острови | 40-70 |  |
 | Lions Lair | Львиное Логово | Левине Лігво | 10-100 |  |
 | Masquerade | Маскарад | Маскарад | 1-5 |  |
+| Moehewa | Мохива | Мохіва | 1-5 |  |
 | Outsider tavern | Кабачок Одиночек | Кабачок Одинаків | 10-100 |  |
 | Palace of The Rulers | Дворец Правителей | Палац Правителів | 10-100 |  |
 | Ruins of the Arcane Tower | Руины башни магов | Руїни башти магів | 95-100 | deadly |
 | Sad Songs and Waltzes | Песни и пляски | Пісні та танці | 20-70 |  |
 | Shalafi Tower | Башня Шалафи | Башта Шалафі | 10-100 |  |
-| Southern Midgaard | Южный Мидгаард | Південний Мідгаард | 1-20 |  |
 | Suburb of Drow City | Пригород Города Дроу | Передмістя Міста Дроу | 1-100 |  |
 | Suburb of Gerighelm | Пригород Герихельма | Передмістя Геригельма | 1-100 |  |
 | Suburb of New Ofcol | Пригород Нового Офкола | Передмістя Нового Офкола | 1-100 |  |
@@ -233,7 +244,6 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 | The Cavern of Martial Arts | Пещера Клана Ярости | Печера Клану Ярості | 10-100 |  |
 | The Circle of Chaos | Круг Хаоса | Коло Хаосу | 10-100 |  |
 | The City of Amber | Город Амбер | Місто Амбер | 60-80 |  |
-| The Village of Anon | Деревня Анон | Село Анон | 50-100 |  |
 | Unknown Land | Неизвестная Земля | Невідома Земля | 10-100 |  |
 
 ## Classes
