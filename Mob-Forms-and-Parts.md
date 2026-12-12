@@ -5,7 +5,7 @@
 
 ## The model
 
-- A **form** is a named kind of body: `biped`, `quadruped`, `mammal`, `skeletal`, `hoofed` and so on. The model has 27 forms.
+- A **form** is a named kind of body: `biped`, `quadruped`, `humanoid`, `skeletal`, `hoofed` and so on. The model has 27 forms.
 - A **part** is a body part bit: `head`, `legs`, `wings`, `claws`, `cold_blood` and so on. 30 parts exist.
 - A **race** (see `raceedit`) lists forms. A race with a `forms` list uses the body model described here. A race without forms (today only `unique`) keeps an authored body, and the resolver does not run for it. Each flag set is the race's flags plus the mob's additions minus its removals, with the same `reviewed` gate on removals of affect, detection, immunity, resistance and vulnerability bits. The authored form and part bits are kept and the runtime rules below still read them, but no parts, slots, tricks, flag bits or movement style are derived from them. Worn slots are the race's slots. The tier does not pick off bits by count for it, but off bits a tier grants outright are added as they are (a slow mob still never turns fast). AC comes from the tier curve like for any mob, with an armor factor of 1.0.
 - A **mob prototype** adds or removes forms, parts and flags on top of its race. The XML for that is `<form add="..." del="..."/>`, `<parts add del/>`, `<act add del/>` and so on. Typing a flag in `medit` toggles it and the editor records the difference.
@@ -17,7 +17,7 @@ Everything is computed again each time a mob prototype is built, at boot and at 
 | Group | Rule |
 |---|---|
 | `lower` | The lower body: `biped`, `quadruped`, `insect`, `spider`, `snake`, `fish`. At most one. |
-| `upper` | The upper body, stacks on a lower body: `mammal`, `winged`, `crustacean`. Several allowed. |
+| `upper` | The upper body, stacks on a lower body: `humanoid`, `winged`, `crustacean`. Several allowed. |
 | `full` | A whole body, replaces lower and upper forms: `worm`, `blob`, `bird`, `dragon`. |
 | `functional` | Stacks freely: `poison`, `magical`, `instant_decay`, `nonadoptable`, `sentient`, `skeletal`, `vampire`, `construct`, `hoofed`, `mist`, `canine`, `feline`, `amphibian`, `reptile`. |
 
@@ -30,7 +30,7 @@ For one mob, `Body::resolve` runs these steps:
 1. Collect forms: the race's, plus the prototype's additions, minus its removals. Rename old forms, drop deleted ones, add implied forms. Warn when two lower bodies or a full body plus other bodies are mixed.
 2. Base body: a full form gives exactly its `parts_only` list. A lower form adds and removes parts.
 3. Hooves: `hoofed` swaps feet for `two_hooves` on a biped and for `four_hooves` on a quadruped (and drops fingers and claws).
-4. Upper body: parts of all upper forms are added, then their removals are applied, then their "always" parts are added again, so the always parts win. A `mammal` always has head, arms, hands, brains, fingers, body, guts, heart, ears and eyes.
+4. Upper body: parts of all upper forms are added, then their removals are applied, then their "always" parts are added again, so the always parts win. A `humanoid` always has head, arms, hands, brains, fingers, body, guts, heart, ears and eyes.
 5. Functional forms: additions, removals, then "late removals" (`construct` and `mist` drop heart, brains, guts and ears after everything else, and `mist` does that for mobs only, never for player races).
 6. The race's own part additions and removals, then the prototype's.
 7. Flag bits (act, off, aff, detection, imm, res, vuln) from the forms, then the bits implied by parts, then the `rideable` rule, then the race's changes, then the prototype's.
@@ -56,7 +56,7 @@ Plus means the form grants it, minus means it takes it away. `off` is the set of
 
 ### Upper bodies
 
-- **mammal**: the human torso, see step 4. Gives the hair slot.
+- **humanoid**: the humanoid torso, see step 4. Gives the hair slot. Golems and earth elementals have it too, so they can wield.
 - **winged**: part wings.
 - **crustacean**: parts eye, eyestalks, pincers, guts, shell, cold_blood. No arms, hands, fingers, head, ears, feet. Off parry. Aff slow. Resists pierce and slash, vulnerable to fire. Crawls.
 
@@ -91,6 +91,7 @@ Plus means the form grants it, minus means it takes it away. `off` is the set of
 | `undead` | `skeletal` |
 | `centaur` | `quadruped` |
 | `animal` | `hoofed` |
+| `mammal` | `humanoid`. The `mammal` race keeps its name. |
 | `bird` (as upper form) | `winged`. `bird` is now a full form. |
 | `edible` | derived (see below) |
 | `other` | `construct` |
