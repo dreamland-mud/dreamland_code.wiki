@@ -73,7 +73,7 @@ clearGuts, codesource, config, configReload, craftRollArmor, craftRollWeapon,
 create_money, date, declineUa, dice, discord, discord_clan, discord_wiznet, div, eval,
 findPlayer, find_profession, finger, fmt, fmtLang, gecho, generateWeapon,
 getCurrentTime, get_area_index, get_char_world, get_mob_index, get_obj_index,
-get_obj_world_unique, get_random_room, get_random_room_vanish, get_room_index, help,
+get_obj_world_unique, get_random_room, get_random_room_vanish, get_room_index, gqLeaders, help,
 helpTitle, imbueMagic, infonet, infonetML, interpolate, isset_bit, itemApplyPoints,
 itemAutoCost, itemCombatPoints, itemCost, itemFlagPoints, itemOneM, itemPoints,
 itemProcPoints, itemScore, itemWeight, itemWindowCurve, loadConfig, logNotice,
@@ -111,6 +111,8 @@ Notes on a few of them:
 - **Scripts:** `.apply(fn, this, argList)`, `.codesource(fn)` (the id of the code source of a function), `.eval`.
 - **Editor buffers:** `ch.edReg([n[, text]])` reads or sets the registers of the line editor, see [OLC-Line-Editor](OLC-Line-Editor).
 - **Additional professions:** `.CraftProfession(name)` wraps a craft profession. `setLevel(ch, level)`, `gainExp(ch, exp)` and `getExpToLevel(ch)` set and test a character's mastery, and `nameMlt` is the plural name with cases.
+- **Global quests:** `.gqLeaders(rows)` is a Map from quest id to a List of `{n, names}` rows, best first. On a player (online or offline): `gqReward(id, gold, qp, exp, practice, reasonEn, reasonRu, reasonUa)` pays now or at the next login and respects `gquest noexp`, `gqVictory(id)` counts a win, `gqSetVictories(id, n)` sets the count, `gqNoExp` reads or sets the opt-out.
+- **Area flags:** `area_flag` on an area prototype (`.get_area_index(file)`) is writable. The change lives in memory only: the area file keeps the old flags and a reboot restores them.
 - **Offline players:** `.Player(name)` wraps a player even when offline. Its setters, `setAttribute` and `eraseAttribute` save the profile at once (saving moves the last-seen time to now `(unverified)`). Fenia fields on the online character are a different store.
 - `.get_char_world(name)` on the root is for the login flow. In scripts use `ch.get_char_world(...)`, which matches English, Russian and Ukrainian names `(unverified)`.
 

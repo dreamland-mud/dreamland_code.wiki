@@ -121,6 +121,7 @@ Dispatch is **per event**, not universal. A behavior method fires only where the
 | mob | `onGive` | `mob, ch, obj` |
 | mob | `onFight` | `mob, victim` |
 | mob | `onShow` | `mob, ch`. Returns a string tag added to the mob line in room lists and matched by `where`. |
+| mob | `onQuestTarget` | `mob, viewer`. Return true when the mob is a quest target for viewer: `scan` lists it with its `onShow` tag, and the `where` role search skips it. |
 | mob | `onDescr` | `mob, ch`. Returns a hint line shown under the mob description on `look`. |
 | mob | any name fired by a Fenia command script with `mob.trigger("Name", ...)` | arguments as that script passes them |
 | item | `onSpec`, `onArea` | `obj` |

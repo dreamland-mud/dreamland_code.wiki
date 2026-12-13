@@ -81,9 +81,11 @@ Fired for the mob the trigger sits on. The first argument is that mob (`mob`). S
 | `onPreOrder` | `mob, master, text` | bool | master gave the mob an order, `text` as typed, before it is read as a command. `true`: the order was taken. Runs after the behavior `onPreOrder` and the global one. |
 | `onPut` | `self, ch, obj, container` | bool | The mob put obj into container. ch is the mob itself. |
 | `onQuest` | `mob, client, cmd, args` | ignored | client ran `quest cmd args` near a questor mob. |
+| `onQuestTarget` | `mob, viewer` | bool | Asked whether the mob is a quest target for viewer (`scan`, `where`). Runs after the behavior form. |
 | `onReturn` | `mob` | bool | The `return` command of a mob that a character has switched into. `true` cancels the return. |
 | `onSafe` | `mob, ch, victim, v` | bool | Asks whether victim is protected from ch. Fires for both sides. `true` means protected. |
 | `onSeize` | `self, ch, victim, obj` | ignored | ch took obj from victim. The mob may be ch or victim. |
+| `onShow` | `mob, viewer` | string | Tag shown before the mob's name in room lists and `scan`, appended after the behavior form's tag. |
 | `onSkill` | `mob, actor, skill, success, victim` | ignored | actor used a skill near the mob. success is 1 or 0. |
 | `onSmell` | `mob, ch, argument` | bool | ch smells the mob. |
 | `onSocial` | `mob, actor, victim, social` | bool | actor used a social near the mob, victim may be null. |
