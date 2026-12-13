@@ -132,7 +132,7 @@ A reader counts as a screen-reader user when the `screenreader` config is set (o
 Rules:
 
 - Only one `{I` gate is active at a time. They do not nest.
-- Never put a `{x` between `{Iw`/`{IW` and `{Ix`. It resets the gate and everything after it prints to everyone. Helpers that start with a coloured bullet (`{W*{x`) break when wrapped as a whole. Gate the value, not the composed line.
+- Never put a `{x` between any `{I` gate (`{Iw`, `{IW`, `{Is`, `{IS`, `{Ii`) and its `{Ix`. It resets the gate and everything after it prints to everyone. Helpers that start with a coloured bullet (`{W*{x`) break when wrapped as a whole. Gate the value, not the composed line.
 - Anything the player must act on (a code to type, a command) stays outside every `{I` span. Only the presentation may branch. See [Accessibility](Accessibility).
 - Inside a `{I` span close a hyperlink with `{hx`, not `{x`.
 - Put newlines inside the gated branch (`{Iw...\n{Ix`), not after the closing `{Ix`. A newline outside the branch prints a stray blank line to the readers who do not see the span.
