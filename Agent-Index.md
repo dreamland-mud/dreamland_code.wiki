@@ -83,6 +83,7 @@
 
 - [Engine-Architecture](Engine-Architecture): A small core library (`src/`) plus about fifty plugins (`plug-ins/`, shared objects) make one process.
 - [Engine-Time-and-Pulses](Engine-Time-and-Pulses): The server runs one loop at 4 pulses per second.
+- [Engine-Weather](Engine-Weather): Weather runs per climate region, mapped from areas in `weather/regions.json`.
 - [Output-Format](Output-Format): Every message a player sees goes through one custom formatter (`MsgFormatter`), not libc printf.
 - [Mechanics-Combat](Mechanics-Combat): Melee and spells run through two damage pipelines that apply protections in a fixed order.
 - [Mechanics-World](Mechanics-World): Rules of the world outside the fight itself: light and darkness, charmed followers and orders, permanent affects, what the server saves to disk and when, limited items, corpses, aggression, religion defaults.

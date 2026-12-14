@@ -248,14 +248,14 @@ ch.act("%1$d of your group are here, counting you.", n);
 
 ### Weather and room flags
 
-`.sky` is 0 clear, 1 cloudy, 2 rain, 3 thunderstorm.
+`room.sky` is 0 clear, 1 cloudy, 2 rain, 3 thunderstorm, for the room's climate region (see [Engine-Weather](Engine-Weather)). The root `.sky` is the default region only.
 
 ```javascript
 if (.isset_bit(ch.in_room.room_flags, .tables.room_flags.indoors))
     ch.act("Go outside first.");
-else if (.sky == 0)
+else if (ch.in_room.sky == 0)
     ch.act("The sky is clear.");
-else if (.sky == 2)
+else if (ch.in_room.sky == 2)
     ch.act("It is raining.");
 ```
 

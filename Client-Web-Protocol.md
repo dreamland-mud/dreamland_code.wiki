@@ -141,7 +141,7 @@ Block fields (listeners in `plug-ins/web/impl.cpp` and `plug-ins/comm/who.cpp`):
 | `sect` | `{i: icon, n: name}`. |
 | `time` | `{h: hour, tod: time of day word, l: light word}`. |
 | `date` | `{d: day, m: month name, y: year, s: season}`. |
-| `w` | `{i: weather icon, m: weather text}`. |
+| `w` | `{i: weather icon, m: weather text}`. The text starts with the climate region: `The North: cloudy, warm wind`. |
 | `group` | `{ln: leader name, leader: member, pc: [member], npc: [member]}`. A member is `{sees, hit, max_hit, health, hit_clr, level, tnl}`. |
 | `det`, `enh`, `pro`, `trv`, `mal`, `cln`, `cd` | Affect columns (detect, enhance, protect, travel, malediction, clan, cooldown): lists of `{n: label, d: ticks left}`. `d` is -1 for permanent. |
 | `affsn` | Flat list of the English names of active affects, used by the autobuff gate. |
