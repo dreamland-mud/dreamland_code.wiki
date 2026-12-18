@@ -80,7 +80,7 @@ evasion  = ev_level * victim level + ev_dex * (-dex defensive) * min(1, victim l
 P        = accuracy^hit_pow / (accuracy^hit_pow + evasion^hit_pow), clamped to p_floor..p_cap
 ```
 
-`classBase` is `20 - interpolate(level, thac00, thac32)` from the profession, never below 1. Effective hitroll is `hitroll * skill% * (1 + strength hit bonus)`. Evasion is halved for a victim below fighting position or with no movement points, and multiplied by `blind_factor` when the attacker is blind and fails blind fighting. The armor use skill adds `armor_use_bonus` armor per victim level on a successful use.
+`classBase` is `20 - interpolate(level, thac00, thac32)` from the profession, never below 1. Effective hitroll is `hitroll * skill% * (1 + strength hit bonus)`. Evasion is halved for a victim below fighting position or with no movement points, multiplied by `blind_factor` when the attacker can't see the victim and fails blind fighting, and divided by it when an awake victim can't see the attacker and fails its own blind fighting. The armor use skill adds `armor_use_bonus` armor per victim level on a successful use.
 
 The roll: one in twenty is an automatic miss (hobbits critical instead) and one in twenty an automatic critical. The other 90% use `P` rescaled, so the overall hit rate equals `P`.
 
