@@ -120,7 +120,7 @@ addgrant <skill> [<flag table> <flags>]
 delaffect <number>
 ```
 
-`<location>` is a name from `apply_flags` (`? apply_flags`): `str dex int wis con cha level age mana hit move gold ac hitroll damroll saving_para saves saving_rod saving_petri saving_breath saving_spell size heal_gain mana_gain learned slevel beats sector_type bitvector weapon_class weapon_attack dice_number dice_size`. `<modifier>` is a number.
+`<location>` is a name from `apply_flags` (`? apply_flags`): `str dex int wis con cha level age mana hit move gold ac hitroll damroll saving_para saves saving_rod saving_petri saving_breath saving_spell size heal_gain mana_gain learned slevel beats mana_cost sector_type bitvector weapon_class weapon_attack dice_number dice_size`. `<modifier>` is a number.
 
 The optional third word names what the modifier or flags apply to:
 
