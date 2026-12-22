@@ -43,7 +43,6 @@ Rules:
 | `fenia.local` | legacy `.f++` scripts for a local server | none by name, see [Local-Setup](Local-Setup) | KOI8-R text |
 | `fight` | combat and item JSON | `fight_core`, `fight`, `loadsave`, `race` | the biggest folder, listed below |
 | `generic-skills` | class skills and spells, one XML each, with the help article inside | `skills_loader` | the skill help id is the handler id, never delete or move it |
-| `gquests` | global quest definitions | `gquest` | the server writes these files |
 | `grammar` | declension rules and argument synonyms | `system` | |
 | `helps` | standalone help articles | `help` | `abc maxhelp` gives the next free id |
 | `hometowns` | hometowns: altar, recall, pit, limits | `hometown` | |

@@ -365,7 +365,6 @@ These are not triggers. The engine looks up a function at a fixed path in `.tmp`
 | `.tmp.language.onOutcome`, `.onEcho`, `.onCheck` | the ancient-language commands: no-effect words, echoes, pronunciation checks |
 | `.tmp.nanny.onConnect`, `.onInput` and `.tmp.intro` (new-client flow) | character creation |
 | `.tmp.corpse.make` | corpse creation on death |
-| `.tmp.gquest.info`, `.progress`, `.notify` | the global quest command |
 | `.tmp.quest.<subcommand>`, `.tmp.quest.requestHint` | the `quest` command and questor requests |
 | `.tmp.questreward.modifier` | personal quest rewards |
 | `.tmp.autobuff.<name>` | the autobuff button and the `buff` command |

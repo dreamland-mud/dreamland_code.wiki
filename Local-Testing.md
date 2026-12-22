@@ -1,6 +1,6 @@
-> **TL;DR:** On a local server you play an immortal with Fenia rights. `load`, `vnum`, `stat`, `goto`, `force` and `advance` cover most checks. To change profession, race, hometown or level of a character, assign the field with `eval`. `api()` prints what a Fenia object can do. `gquest start` runs a global quest with nobody online.
+> **TL;DR:** On a local server you play an immortal with Fenia rights. `load`, `vnum`, `stat`, `goto`, `force` and `advance` cover most checks. To change profession, race, hometown or level of a character, assign the field with `eval`. `api()` prints what a Fenia object can do.
 > **Use when:** you built a local server and want to try a change: spawn a mob or item, become another class, test a quest, watch a trigger fire.
-> **Source of truth:** `dreamland_code/plug-ins/comm/wizard.cpp` (`load`, `vnum`, `stat`, `advance`, `goto`), `dreamland_code/plug-ins/comm/set.cpp`, `dreamland_code/plug-ins/feniaroot/ceval.cpp`, `dreamland_code/plug-ins/feniaroot/ccodesource.cpp`, `dreamland_code/plug-ins/gquest/command/cgquest.cpp`, `dreamland_code/plug-ins/gquest/core/globalquestinfo.cpp`, `dreamland_code/plug-ins/admin/cprofile.cpp`, `dreamland_world/commands/`, `dreamland_world/gquests/`
+> **Source of truth:** `dreamland_code/plug-ins/comm/wizard.cpp` (`load`, `vnum`, `stat`, `advance`, `goto`), `dreamland_code/plug-ins/comm/set.cpp`, `dreamland_code/plug-ins/feniaroot/ceval.cpp`, `dreamland_code/plug-ins/feniaroot/ccodesource.cpp`, `dreamland_code/plug-ins/admin/cprofile.cpp`, `dreamland_world/commands/`
 > **Verified:** 2026-11-02 against dreamland_code a7c4fd10, dreamland_world a35c62ce, dreamland_fenia_public c28874b
 
 Log in as `Kadm` or `Cadmus` first, see [Local-Setup](Local-Setup). Both carry the `coder` attribute, so every command below is allowed. A normal immortal needs level 110 for `eval` or a Fenia security attribute, and the `coder` attribute for `cs load`.
@@ -163,33 +163,7 @@ Never pass a negative vnum to an index lookup, see [Troubleshooting](Troubleshoo
 
 ## Global quests
 
-`gquest` with no arguments prints the syntax. For immortals the main subcommands are:
-
-```text
-gquest list
-gquest start <id> [<min_level> <max_level>] [<minutes>] [<scenario>] [<playerCnt>]
-gquest stop <id>
-gquest time <id> <minutes>
-```
-
-- `<id>` comes from `gquest list`. The stock ids are `gangsters`, `invasion` and `rainbow`.
-- Level limits apply only to quests that use them, such as `gangsters`. Other quests start with the minutes argument.
-- `<minutes>` defaults to 30.
-- `<scenario>` picks a variant. `rainbow` has `rainbow` and `sins`. `invasion` has `bubbles`, `football`, `iceberg` and `locust`.
-- `<playerCnt>` pretends that many players are online, so a quest can start in an empty world.
-
-Examples:
-
-```text
-gquest start gangsters 5 10 29
-gquest start rainbow 30 rainbow 5
-gquest start rainbow 30 sins 5
-gquest start invasion 30 locust 7
-gquest list
-gquest stop gangsters
-```
-
-The first starts bandits for levels 5 to 10 for 29 minutes. The next two start the rainbow or the seven sins for 30 minutes as if five players were online. The fourth starts an invasion as if seven were online. A quest of the rainbow type announces itself after one minute. `gq` works as an abbreviation. The files in `dreamland_world/gquests` are written by the server, so do not edit them by hand.
+Global quests are Fenia scripts since 2026-12-22, and those scripts are private. A local server built from the public repositories has the `gquest` command entry but no script behind it, so no global quest can run there.
 
 ## Clean up after yourself
 
