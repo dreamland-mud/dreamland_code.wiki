@@ -42,7 +42,7 @@ CI is a Drone pipeline on the maintainers' host that rebuilds after each push to
 
 ### dreamland_world
 
-Everything the engine reads at boot that is data rather than code. Top-level folders include `commands`, `helps`, `races`, `professions`, `religions`, `clans`, `socials`, `skill-groups`, `fight`, `config`, `ports`, `gquests`, `languages`, `behaviors` and `wearlocations`. [Data-Configs](Data-Configs) maps each folder to its loader.
+Everything the engine reads at boot that is data rather than code. Top-level folders include `commands`, `helps`, `races`, `professions`, `religions`, `clans`, `socials`, `skill-groups`, `fight`, `config`, `ports`, `languages`, `behaviors` and `wearlocations`. [Data-Configs](Data-Configs) maps each folder to its loader.
 
 Two folders matter for a local server. `areas.local` has 17 sample zones listed in `area.lst.xml`. `fenia.local` has older Fenia examples in a legacy encoding (KOI8-R, unverified). `fenia.examples` has small Fenia examples grouped by entity type (spell, skill command, mob, object, room, behavior, affect, area quest). Do not hand-edit `gquests/*.xml`, the server rewrites those files.
 

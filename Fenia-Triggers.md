@@ -303,7 +303,6 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | `onElementalEffect` | `element, source, victim, power` | an elemental effect hits a character |
 | `onElementalEffectRoom` | `element, source, room, power` | an elemental effect hits a room |
 | `onEquipWornBuff` | `obj, ch` | an item with a `wornbuff` property was worn |
-| `onGangChefLoot` | `ch, killer` | the gang chef's bounty is created |
 | `onGive` | `mob, ch, obj` | ch gave obj to a mob, after every prototype and behavior handler let it pass. The last word for any NPC. |
 | `onHandoff` | `ch, obj, name, host, seconds` | a player got an item that another player, `name` from `host`, dropped or put away `seconds` ago, within 6 hours. |
 | `onHelpMiss` | `ch, query` | a `help` query found nothing at all, after the miss line was printed and the query was logged. Not for numbered queries like `2.word`. The return value is ignored. |
@@ -355,7 +354,6 @@ The mob AI hands decisions to Fenia through global triggers with an `AI` suffix.
 | `onInvisAI` | `ch, flags` |
 | `onRecallAI` | `ch, home` |
 | `onTrackAI` | `ch, target` (check `ch.in_room`, the update does not skip mobs without a room) |
-| `onGangBribeAI`, `onGangChefFightAI`, `onGangFightAI`, `onGangGreetAI`, `onGangSpecAI` | specific to the gangsters scenario |
 
 ## Script slots the engine calls by name
 

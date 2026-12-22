@@ -150,7 +150,7 @@ One row per file. "Read by" names the C++ source (under `plug-ins/`) that declar
 
 ### Files the server writes
 
-Do not hand-edit while a server runs: `config` main file values (`worldTime`), `gquests/*.xml`, `notes/*.xml`, `bugtracker.xml`, and anything an in-game editor owns.
+Do not hand-edit while a server runs: `config` main file values (`worldTime`), `notes/*.xml`, `bugtracker.xml`, and anything an in-game editor owns.
 
 ## Adding a file or a tunable
 
