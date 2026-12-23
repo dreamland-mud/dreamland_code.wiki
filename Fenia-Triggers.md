@@ -318,6 +318,7 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | `onPanicYell` | `ch, victim, msgBlind, msg, label` | a panicked character calls for help |
 | `onPetGrowth` | `pet, key, delta` | a charmed pet grew a parameter on a kill |
 | `onPetName` | `ch, who, word, latin, taken` | `name <who> <word>`, where `who` is the first word as typed (a string, the engine does not look the pet up) and is not a full language name. `latin` is `word` transliterated. `taken` is empty when the name is free, `reserved` when the name lists refuse it, `player` when a player has it. `true` handled it. |
+| `onPierceShields` | `ch, victim, wield` | a player's dagger is about to hurt a mob. `true` sends the blow past the mob's shields (see [Mechanics-Combat](Mechanics-Combat)). Runs on every such blow, so keep the handler cheap. |
 | `onPlayerHelp` | `ch, vict, kind` | a player helped another player, reported once per pair, kind and clock hour. `kind` is `cast` (a defensive spell ran on `vict`, on `vict`'s pet, or as a room-wide spell on `vict` in the caster's group; counted per direction) or `kill` (both stood in one group in the room when a mob died; `ch` is the name that sorts first). The return value is ignored. |
 | `onPortalEnter` | `ch, portal, toRoom` | a character steps into a portal |
 | `onPortalRandomRoom` | `ch, portal, room` | a random-destination portal picked a room |
@@ -334,7 +335,6 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | `onTell` | `mob, ch, msg` | the last step of a player's `tell` to an awake mob in the same room, when nothing took the line: no handler returned true, no area quest step began or ended, and the player is not on a quest step that ends on speech at this mob. It still runs after a handler that answered and returned false or nothing, after `post` handlers and after the C++ behavior `tell`. Return `true` only when the player will get an answer: the engine then points the player's `reply` at the mob. |
 | `onUnknownCommand` | `ch, cmd, args` | a player's input matched no command. `true` answered it, the hint list is skipped. |
 | `onUnseenEntry` | `ch, walker, movetype` | a player in the room cannot see the walker who came in |
-| `onPierceShields` | `ch, victim, wield` | a player's dagger is about to hurt a mob. `true` sends the blow past the mob's shields (see [Mechanics-Combat](Mechanics-Combat)). Runs on every such blow, so keep the handler cheap. |
 | `onWeaponCrit` | `ch, victim, wield, dam` | a critical slash or pierce landed |
 | `onWeaponEffect` | `ch, victim, wield, dam, skillName` | a weapon with a special effect hit |
 | `onWrite` | `ch, nail, target, args` | ch typed `write <target> <args>` and no carried item answers to `target`. `nail` is the first of the wielded, held and second-wielded items when it is a nail or a pierce or slash weapon, otherwise `null`. `args` is the rest of the line, web markup stripped. `true`: ch got an answer. Otherwise the engine says ch does not have that. |
