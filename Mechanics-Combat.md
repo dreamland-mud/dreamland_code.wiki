@@ -20,7 +20,7 @@ Before you add a damage modifier, find the pipeline it belongs to. The class nam
 
 `AssassinateOneHit` is a `SkillDamage`, so it goes through the second pipeline despite its name.
 
-`UndefinedOneHit::calcDamage` builds its own modifier list and calls `protectAll` itself. It never calls the base `OneHit::calcDamage` or `Damage::calcDamage`. The special weapon attacks have their own `calcDamage` and some of them do chain to `Damage::calcDamage`. A modifier added to a base `calcDamage` therefore skips the ordinary round and can apply twice to special attacks. Hook `OneHit::hit()` for melee or `Damage::hit()` for everything.
+`UndefinedOneHit::calcDamage` builds its own modifier list and calls `protectBlow` itself. It never calls the base `OneHit::calcDamage` or `Damage::calcDamage`. The special weapon attacks have their own `calcDamage` and some of them do chain to `Damage::calcDamage`. A modifier added to a base `calcDamage` therefore skips the ordinary round and can apply twice to special attacks. Hook `OneHit::hit()` for melee or `Damage::hit()` for everything.
 
 ### Melee order
 
@@ -28,7 +28,7 @@ Before you add a damage modifier, find the pipeline it belongs to. The class nam
 
 1. `canHit` and movement cost.
 2. To-hit roll (see [To-hit and armor](#to-hit-and-armor)). A miss ends the blow.
-3. `calcDamage`: weapon dice, damroll, strength, skill and class modifiers, then all protections (`protectAll`), then the material immunity of the wielded weapon.
+3. `calcDamage`: weapon dice, damroll, strength, skill and class modifiers, then all protections (`protectBlow`, which is `protectAll` for almost every blow), then the material immunity of the wielded weapon.
 4. `damApplyPosition`: once, after the protections and every other multiplier. Victim asleep or worse: damage x2. Victim resting or sitting (below `POS_FIGHTING`): x1.5. Melee only, spells are excluded on purpose. `orig_dam`, the pre-protection value that vampiric drain reads, gets the same factor.
 5. `canDamage`: the defence chain.
 6. Pre-damage effects, the message, `inflictDamage`, post-damage effects.
@@ -47,7 +47,7 @@ Before you add a damage modifier, find the pipeline it belongs to. The class nam
 | Flat trim | any hit above 10 is multiplied by 4/5 |
 | Armor | see [To-hit and armor](#to-hit-and-armor) |
 
-`Damage::protectAll` is the single list. To add a protection, add a step there. A Fenia `onImmune` handler on the victim, the mob prototype or an affect runs before the table check and can zero the hit.
+`Damage::protectAll` is the main list. To add a protection, add a step there, then decide whether `OneHit::protectBlow` (`plug-ins/fight/onehit.cpp`) needs it too: that is a shorter copy of the chain for a player's dagger against a mob when the Fenia trigger `onPierceShields` returns `true`. It skips the sanctuary family, resistance, alignment protection and table resists, and keeps every other step. A Fenia `onImmune` handler on the victim, the mob prototype or an affect runs before the table check and can zero the hit.
 
 ### Fenia and C++ in one round
 
