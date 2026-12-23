@@ -154,13 +154,13 @@ The locations `learned`, `level` and `slevel` change how well the wearer knows o
 Rules:
 
 - The registry names are `skill` and `skillGroup`. Older documentation wrote `skills` and `skill_groups`, which the editor no longer accepts.
-- A bonus to `learned` applies only to a skill the wearer already has (known at 1% or more). It never gives a skill. To grant one, use `addgrant` or a script.
+- A bonus to `learned` applies only to a skill the wearer already has (known at 1% or more). It never gives a skill. To grant one, use the `grantskills` behavior (see `addgrant` below for why not that).
 - The knowledge of a skill after all bonuses is limited to 0 to 100 percent.
 - Bonuses from several items add up.
 
 ### Grants and flags
 
-`addgrant <skill>` makes the item permanently confer that skill's affect on its wearer, so `affects` and `identify` can name it. It can carry a flag bit too: `addgrant sanctuary affect_flags sanctuary`.
+`addgrant <skill>` makes the item permanently confer that skill's affect on its wearer, so `affects` and `identify` can name it. It does not teach the skill: `addgrant 'cure poison'` lets nobody cast cure poison. A skill or spell the wearer can use comes from the behavior: `behaviors grantskills`, with the list of `skill`, `learned` and messages (`msg`, `msgEn`, `msgUa`) in the item's `grantskills` props. `addgrant` can carry a flag bit too: `addgrant sanctuary affect_flags sanctuary`.
 
 `addaffect weapon_class <class number>` and `addaffect weapon_attack <attack number>` replace the class or blow type of a weapon (the modifier is the table index). The locations `dice_number` and `dice_size` change its damage dice. The location `bitvector` with a modifier of -1 removes the named bits instead of adding them, but only for the `part_flags` table. With any other table (`affect_flags` and so on) the bits are added.
 
