@@ -140,7 +140,9 @@ Rules:
 
 ## Links: `{h`
 
-Links need a web client to be clickable. On telnet the tag disappears and the plain label stays. Close every link with `{hx` or `{x`.
+Links need a web client to be clickable. On telnet the tag disappears and the label stays. Close every link with `{hx` or `{x`: an open `{hc` paints the rest of the string.
+
+The engine paints every `{hc` link dark yellow, on telnet and on the web, and restores the outer colour when the link closes. Write a plain `{hc<command>{x`. An older `{y{hc<command>{x` renders the same. For another colour put it inside the link: `{hc{W<command>{x`. A colour before the link does not reach the label.
 
 | Tag | Web client click | Notes |
 |---|---|---|
