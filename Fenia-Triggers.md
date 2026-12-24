@@ -337,7 +337,7 @@ To register one, store a function: `.tmp.gtrig["onDeath"]["my label"] = function
 | `onUnseenEntry` | `ch, walker, movetype` | a player in the room cannot see the walker who came in |
 | `onWeaponCrit` | `ch, victim, wield, dam` | a critical slash or pierce landed |
 | `onWeaponEffect` | `ch, victim, wield, dam, skillName` | a weapon with a special effect hit |
-| `onWrite` | `ch, nail, target, args` | ch typed `write <target> <args>` and no carried item answers to `target`. `nail` is the first of the wielded, held and second-wielded items when it is a nail or a pierce or slash weapon, otherwise `null`. `args` is the rest of the line, web markup stripped. `true`: ch got an answer. Otherwise the engine says ch does not have that. |
+| `onWrite` | `ch, dagger, target, args` | ch typed `write <target> <args>` and no carried item answers to `target`. `dagger` is the first dagger among the wielded, second-wielded and held items, otherwise `null`. `args` is the rest of the line, web markup stripped. `true`: ch got an answer. Otherwise the engine says ch does not have that. |
 
 `onWeaponEffect`, `onWeaponCrit`, `onElementalEffect`, `onElementalEffectRoom`, `onUnseenEntry` and `onBloodDrink` are called on combat paths and let a death exception travel up to the fight round. A handler that kills its target must not wrap the kill in `try`.
 
