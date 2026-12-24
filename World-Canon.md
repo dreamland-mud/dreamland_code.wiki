@@ -144,7 +144,7 @@ Grouped by the region of the atlas. The last group holds clan halls, suburbs and
 | EN | RU | UA | Levels | Danger |
 |---|---|---|---|---|
 | Aarakokran City | Ааракокран | Ааракокран | 15-30 |  |
-| Anon Walls | Стены Анона | Стіни Анона | 50-65 |  |
+| Anon Walls and Harbour | Стены и гавань Анона | Стіни та гавань Анона | 50-65 |  |
 | Caverns | Пещеры | Печери | 25-45 | deadly |
 | Coven | Шабаш | Шабаш | 25-35 | tough |
 | Drow City | Город Дроу | Місто Дроу | 15-25 | deadly |
