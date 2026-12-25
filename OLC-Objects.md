@@ -49,6 +49,7 @@ edit object [...]
 | `gender m\|f\|n\|p` | Grammatical gender, one value for all languages. |
 | `addaffect`, `addgrant`, `delaffect` | Affects, see below. |
 | `random <best tier>`, `random clear` | Makes a weapon a random weapon, see below. |
+| `weapontype`, `weapontype <id>`, `weapontype clear` | Weapon type from `fight/weapon_names.json`, for example `rapier`. The type adds the hits that weapon skill opens on top of `v3`. Without an argument lists the types of the weapon class. A type of another class is refused. |
 | `behaviors <names>`, `props <behavior> <prop> <value>` | Attach behaviors and set their properties. |
 | `fenia <trigger>` | Opens the trigger editor, see [Fenia-Triggers](Fenia-Triggers). |
 | `oldbehavior`, `oldbehavior clear` | Legacy behavior XML. |

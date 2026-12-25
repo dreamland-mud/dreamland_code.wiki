@@ -116,7 +116,9 @@ One row per file. "Read by" names the C++ source (under `plug-ins/`) that declar
 | `material.json` | `fight_core/material.cpp` | materials: price per kg, density, hardness, `burns` (ignition ease and burn duration, 0 never burns, -1 puts fire out), floats, `vuln` immunity bit, names. Wool at 4 to 5 is deliberate |
 | `item_value.json`, `item_affixes.json`, `item_weight.json`, `pc_baseline.json`, `spell_value.json`, `spell_combat_value.json`, `magic_items.json` | `fight_core/*` | the item power ruler, see [Item-Power](Item-Power) |
 | `weapon_tiers.json`, `weapon_damroll_tiers.json`, `weapon_ave_tiers.json`, `weapon_ave_penalty.json`, `weapon_level_penalty.json`, `weapon_value2.json` | `fight_core/weapontier.cpp`, `weaponcalculator.cpp` | weapon tiers, base hitroll and damroll, average damage per tier and level, per-class multipliers, level penalty and dice. Rows are indexed by the `weapon_class` table order |
-| `weapon_classes.json`, `weapon_names.json` | `fight_core/weapongenerator.cpp` | weapon classes and generated names |
+| `weapon_classes.json`, `weapon_names.json` | `fight_core/weapongenerator.cpp`, `weapons.cpp` | weapon classes, generated names and weapon types: `id` names a type, `attacks` lists the hits it can strike with. A weapon takes a type with `oedit weapontype` |
+| `weapon_strokes.json` | `fight_core/weapons.cpp` | `bars`: weapon skill percent that opens the second and third hit of a type (all above 100 switch extra hits off). `skills`: skills that always strike with one damage type, `one_handed` keeps an opened hit off two-handed weapons |
+| `joust.json` | `fight_core/weapons.cpp` | weight range, in 1/10 lb, of the one-handed spears a Knight can joust with |
 | `weapon_affixes.json` | `fight_core/weaponaffixes.cpp` | weapon flag affixes with prices, tier, alignment window and adjectives |
 | `weapon_defense.json` | `fight_core/weapons.cpp` | defence factors per weapon class in percent |
 | `armor_profiles.json`, `armor_names.json` | `fight_core/armorgenerator.cpp` | armor families and names |
